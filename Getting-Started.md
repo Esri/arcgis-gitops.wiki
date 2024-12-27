@@ -359,7 +359,7 @@ This step runs the workflows to provision the core AWS infrastructure, build the
 
 6.1 Provision core AWS infrastructure.
 
-Click on "Actions" tab in the repository, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 6.2 Build ArGIS Server AMI.
 
