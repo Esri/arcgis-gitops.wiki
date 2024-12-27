@@ -395,6 +395,8 @@ This step creates a failover deployment for the ArcGIS Server site.
 
 7.1 Create and checkout a Git branch for the failover deployment.
 
+Switch back to the codespace browser tab and run the following command:
+
 ```bash
 $ git checkout -b failover
 ```
