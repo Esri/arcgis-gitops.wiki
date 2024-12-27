@@ -58,7 +58,7 @@ $ sudo dpkg -i session-manager-plugin.deb
 
 2.4 Configure the AWS CLI.
 
-Run the following commands and enter the AWS access keys and the default AWS region ID when prompted:
+Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
 ```bash
 $ aws configure
