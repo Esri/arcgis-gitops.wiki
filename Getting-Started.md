@@ -183,6 +183,8 @@ This step copies the required workflows to `.github/workflows` directory, create
 
 4.1 Copy the required workflows to  `.github/workflows` directory.
 
+Switch back to the codespace browser tab and run the following commands:
+
 ```bash
 $ cd /workspaces/gitops-demo
 $ cp -r aws/arcgis-site-core/workflows/* .github/workflows/
