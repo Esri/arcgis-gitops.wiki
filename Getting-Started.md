@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment, disaster recovery, and patching of ArcGIS Server in Amazon Web Services public cloud using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment, disaster recovery, and patching of a highly available ArcGIS Server site in Amazon Web Services public cloud using GitHub Actions.
 
 ## Prerequisites
 
