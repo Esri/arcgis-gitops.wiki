@@ -11,7 +11,7 @@ Before you begin, you need to have the following resources and accounts:
 * Domain name for the ArcGIS Server site
 * SSL/TLS certificate for the ArcGIS Server site domain name
 
-## Step 1: Create Private GitHub repository
+## Step 1: Create Private GitHub Repository
 
 This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
@@ -25,7 +25,7 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 
 ![Create repository](images/getting-started/create-repository.png "Create repository")
 
-## Step 2: Create IAM User and S3 Bucket for Terraform backend
+## Step 2: Create IAM User and S3 Bucket for Terraform Backend
 
 This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
 
@@ -274,11 +274,11 @@ $ aws iam list-attached-user-policies --user-name gitops-demo
 }
 ```
 
-## Step 4: Update Config Files
+## Step 5: Update Config Files
 
 This step updates the configuration files used by the workflows.
 
-4.1 Update image.vars.json file.
+5.1 Update image.vars.json file.
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
@@ -302,7 +302,7 @@ Change "arcgis_version" value to "11.3" and "arcgis_server_patches" array to `["
 }
 ```
 
-4.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager.
+5.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files to the workspace.
 
@@ -318,11 +318,11 @@ $ aws acm import-certificate --certificate fileb://arcgis-server.crt --private-k
 
 > Alternatively, you can provision the SSL certificate using AWS Certificate Manager.
 
-4.3 Update infrastructure.tfvars.json file.
+5.3 Update infrastructure.tfvars.json file.
 
 Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the editor and replace the "ssl_certificate_arn" property by the imported SSL certificate ARN.
 
-4.4 Update application.tfvars.json file.
+5.4 Update application.tfvars.json file.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.3" as the folder name. Right-clik on the new "11.3" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
@@ -338,11 +338,11 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 > The workflows link '~/config/' paths to the repository's '/config/' directory.
 
-4.5 Update backup.tfvars.json and restore.tfvars.json files.
+5.5 Update backup.tfvars.json and restore.tfvars.json files.
 
 Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Server administrator account properties specified in application.tfvars.json file.
 
-4.6 Commit and push the changes to the repository.
+5.6 Commit and push the changes to the repository.
 
 ```bash
 $ git add --all
@@ -350,21 +350,21 @@ $ git commit -m "Update config files"
 $ git push origin main
 ```
 
-## Step 5: Deploy ArcGIS Server
+## Step 6: Deploy ArcGIS Server
 
 This step runs the workflows to provision the core AWS infrastructure, build the ArcGIS Server AMI, provision AWS resources for the deployment, configure ArcGIS Server, test and backup the deployment.
 
-5.1 Provision core AWS infrastructure.
+6.1 Provision core AWS infrastructure.
 
 Click on "Actions" tab in the repository, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ![Run site-core-aws workflow](images/getting-started/run-site-core-aws.png "Run site-core-aws workflow")
 
-5.2 Build ArGIS Server AMI.
+6.2 Build ArGIS Server AMI.
 
 Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server deployment.
 
-5.3 Provision AWS Resources for the deployment.
+6.3 Provision AWS Resources for the deployment.
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
@@ -372,35 +372,35 @@ Retrieve the DNS name of the load balancer created by the workflow and create a 
 
 ![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
 
-5.4 Configure the ArcGIS Server deployment.
+6.4 Configure the ArcGIS Server deployment.
 
 Run "server-linux-aws-application" workflow to configure the ArcGIS Server deployment.
 
 The ArcGIS Server site will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
-5.5 Test the deployment.
+6.5 Test the deployment.
 
 Run "server-linux-aws-test" workflow.
 
-5.6 Backup the deployment.
+6.6 Backup the deployment.
 
 Run "server-linux-aws-backup" workflow.
 
-## Step 6: Create a Failover Deployment
+## Step 7: Create Failover Deployment
 
 This step creates a failover deployment for the ArcGIS Server site.
 
-6.1 Create and checkout a Git branch for the failover deployment.
+7.1 Create and checkout a Git branch for the failover deployment.
 
 ```bash
 $ git checkout -b failover
 ```
 
-6.2 Update the "deployment_id" in the config files.
+7.2 Update the "deployment_id" in the config files.
 
 Replace the "deployment_id" property value with "arcgis-server-failover" in the image.vars.json, infrastructure.tfvars.json, application.tfvars.json, backup.tfvars.json, and restore.tfvars.json files in config/aws/arcgis-server-linux folder.
 
-6.3 Commit and push the changes to the repository.
+7.3 Commit and push the changes to the repository.
 
 ```bash
 $ git add --all
@@ -408,36 +408,36 @@ $ git commit -m "Update deployment_id for failover deployment"
 $ git push origin failover
 ```
 
-6.4 Build ArGIS Server AMI for the failover deployment.
+7.4 Build ArGIS Server AMI for the failover deployment.
 
 Click on "Actions" tab in the repository, select "server-linux-aws-image" workflow on the left sidebar, click "Run workflow" on the right, select "failover" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
 
 ![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-failover.png "Run server-linux-aws-image workflow")
 
-6.5 Provision AWS Resources for the failover deployment.
+7.5 Provision AWS Resources for the failover deployment.
 
 Run "server-linux-aws-infrastructure" workflow with "failover" branch.
 
-6.6 Configure the failover ArcGIS Server deployment.
+7.6 Configure the failover ArcGIS Server deployment.
 
 Run "server-linux-aws-application" workflow  with "failover" branch.
 
-6.7 Restore the deployment from backup.
+7.7 Restore the deployment from backup.
 
 Run "server-linux-aws-restore" workflow with "failover" branch to restore the failover ArcGIS Server deployment from the backup.
 
-## Step 7: Patch the Failover Deployment
+## Step 8: Patch the Failover Deployment
 
 This step installs all the available patches for ArcGIS Server 11.3 in the failover deployment's EC2 instances.
 
-7.1 Update application.tfvars.json file.
+8.1 Update application.tfvars.json file.
 
 Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Change "is_upgrade" value to `true`.
 * Change "arcgis_server_patches" array to `["ArcGIS-113-S-*-Patch-linux.tar"]`.
 
-7.2 Commit and push the changes to the repository.
+8.2 Commit and push the changes to the repository.
 
 ```bash
 $ git add --all
@@ -445,11 +445,11 @@ $ git commit -m "Install ArcGIS Server 11.3 patches"
 $ git push origin failover
 ```
 
-7.3 Update the failover ArcGIS Server deployment.
+8.3 Update the failover ArcGIS Server deployment.
 
 Run "server-linux-aws-application" workflow  with "failover" branch.
 
-7.4 Confirm that the patches are installed.
+8.4 Confirm that the patches are installed.
 
 List the EC2 instances of the failover deployment:
 
@@ -515,23 +515,23 @@ To browse a full list of Esri patches and service packs, visit the Esri Support 
 http://support.esri.com/Downloads
 ```
 
-## Step 8: Clean Up
+## Step 9: Clean Up
 
 This step destroys the AWS resources created by the walkthrough.
 
-8.1 Destroy the failover deployment.
+9.1 Destroy the failover deployment.
 
 Run "server-linux-aws-destroy" workflow with "failover" branch.
 
-8.2 Destroy the primary deployment.
+9.2 Destroy the primary deployment.
 
 Run "server-linux-aws-destroy" workflow with "main" branch.
 
-8.3 Destroy the core AWS infrastructure.
+9.3 Destroy the core AWS infrastructure.
 
 Run "site-core-aws-destroy" workflow with "main" branch.
 
-8.4 Delete the IAM user, policies, and S3 bucket.
+9.4 Delete the IAM user, policies, and S3 bucket.
 
 Detach the IAM policies, delete the access key, and delete the user:
 
