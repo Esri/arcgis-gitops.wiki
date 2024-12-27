@@ -11,9 +11,9 @@ Before you begin, you need to have the following resources and accounts:
 * Domain name for the ArcGIS Server site
 * SSL/TLS certificate for the ArcGIS Server site domain name
 
-## Step 1: Create and Configure GitHub repository
+## Step 1: Create Private GitHub repository
 
-This step creates new private GitHub repository for ArcGIS Enterprise site from a template repository.
+This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
 1.1 Log in to your GitHub.com account.
 
