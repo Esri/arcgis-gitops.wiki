@@ -1,5 +1,3 @@
-# Getting Started with ArcGIS Automation using GitHub Actions
-
 This walkthrough will guide you through the process of initial deployment, disaster recovery, and patching of ArcGIS Server in Amazon Web Services public cloud using GitHub Actions.
 
 ## Prerequisites
