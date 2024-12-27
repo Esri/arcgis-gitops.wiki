@@ -29,7 +29,7 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 
 This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
 
-2.1 Create a new codespace workspace in the new repository.
+2.1 Create a codespace workspace in the new repository.
 
 In the new repository, click the green "Code" button, switch the tab to "Codespaces",  and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
