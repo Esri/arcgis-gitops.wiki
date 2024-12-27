@@ -44,6 +44,7 @@ $ cd /tmp
 $ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 $ unzip awscliv2.zip
 $ sudo ./aws/install
+You can now run: /usr/local/bin/aws --version
 ```
 
 2.3 Install the Session Manager plugin for the AWS CLI.
