@@ -369,7 +369,7 @@ Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
-Retrieve the DNS name of the load balancer created by the workflow and create a CNAME record for it within the DNS server of the ArcGIS Server domain name.
+Retrieve DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for it within the DNS server of the ArcGIS Server domain name.
 
 ![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
 
