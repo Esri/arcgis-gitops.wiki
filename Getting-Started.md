@@ -11,7 +11,7 @@ Before you begin, you need to have the following resources and accounts:
 * Domain name for the ArcGIS Server site
 * SSL/TLS certificate for the ArcGIS Server site domain name
 
-## Step 1: Create Private GitHub repository
+## Step 1: Create Private GitHub Repository
 
 This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
@@ -25,7 +25,7 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 
 ![Create repository](images/getting-started/create-repository.png "Create repository")
 
-## Step 2: Create IAM User and S3 Bucket for Terraform backend
+## Step 2: Create IAM User and S3 Bucket for Terraform Backend
 
 This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
 
@@ -386,7 +386,7 @@ Run "server-linux-aws-test" workflow.
 
 Run "server-linux-aws-backup" workflow.
 
-## Step 7: Create a Failover Deployment
+## Step 7: Create Failover Deployment
 
 This step creates a failover deployment for the ArcGIS Server site.
 
