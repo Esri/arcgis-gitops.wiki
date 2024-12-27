@@ -358,8 +358,6 @@ This step runs the workflows to provision the core AWS infrastructure, build the
 
 Click on "Actions" tab in the repository, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-![Run site-core-aws workflow](images/getting-started/run-site-core-aws.png "Run site-core-aws workflow")
-
 6.2 Build ArGIS Server AMI.
 
 Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server deployment.
@@ -381,6 +379,8 @@ The ArcGIS Server site will be accessible at the deployment FQDN `https://<deplo
 6.5 Test the deployment.
 
 Run "server-linux-aws-test" workflow.
+
+![Workflow runs](images/getting-started/server-linux-aws-workflow-runs.png "Workflow runs")
 
 6.6 Backup the deployment.
 
