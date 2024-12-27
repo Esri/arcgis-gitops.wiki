@@ -100,7 +100,7 @@ Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user
 
 2.7 Create an S3 bucket for Terraform backend.
 
-Run the following commands replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
+Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
 
 ```bash
 $ aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
