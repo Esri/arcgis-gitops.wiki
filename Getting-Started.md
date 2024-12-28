@@ -588,4 +588,4 @@ $ aws ec2 deregister-image --image-id <value>
 
 ## Conclusion
 
-The walkthrough demonstrates only basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
+The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
