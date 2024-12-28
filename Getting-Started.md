@@ -541,6 +541,7 @@ Run "site-core-aws-destroy" workflow with "main" branch.
 Detach the IAM policies, delete the access key, and delete the user:
 
 ```bash
+$ AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 $ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 $ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
 $ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
