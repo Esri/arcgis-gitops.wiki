@@ -528,7 +528,7 @@ This step destroys the AWS resources created by the walkthrough.
 
 Run "server-linux-aws-destroy" workflow with "failover" branch.
 
-9.2 Destroy the primary deployment.
+9.2 Destroy the main deployment.
 
 Run "server-linux-aws-destroy" workflow with "main" branch.
 
