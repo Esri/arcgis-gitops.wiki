@@ -34,7 +34,8 @@ This step installs AWS CLI in a GitHub codespace workspace and uses it to create
 
 In the new repository, click the green "Code" button, switch the tab to "Codespaces",  and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
-![Create codespace](images/getting-started/create-codespace.png "Create codespace")
+| ![Create codespace](images/getting-started/create-codespace.png "Create codespace")
+|-|
 
 2.2 Install AWS CLI v2 in the codespace.
 
@@ -170,13 +171,15 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 
 * Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the Terraform backend S3 bucket name.
 
-![Create secrets and variables](images/getting-started/actions-secrets-and-variables.png "Create secrets and variables")
+| ![Create secrets and variables](images/getting-started/actions-secrets-and-variables.png "Create secrets and variables")
+|-|
 
 3.2 Validate the AWS and ArcGIS Online credentials.
 
 Click on "Actions" tab in the repository, select "validate-settings-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflows. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
 
-![Run validate-settings-aws workflow](images/getting-started/run-validate-settings-aws.png "Run validate-settings-aws workflow")
+| ![Run validate-settings-aws workflow](images/getting-started/run-validate-settings-aws.png "Run validate-settings-aws workflow")
+|-|
 
 ## Step 4: Activate the Required Workflows
 
@@ -372,7 +375,8 @@ Run "server-linux-aws-infrastructure" workflow that creates AWS resources for Ar
 
 Retrieve DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for it within the DNS server of the ArcGIS Server domain name.
 
-![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
+| ![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
+|-|
 
 6.4 Configure the ArcGIS Server deployment.
 
@@ -384,7 +388,8 @@ The ArcGIS Server site will be accessible at the deployment FQDN `https://<deplo
 
 Run "server-linux-aws-test" workflow.
 
-![Workflow runs](images/getting-started/server-linux-aws-workflow-runs.png "Workflow runs")
+| ![Workflow runs](images/getting-started/server-linux-aws-workflow-runs.png "Workflow runs")
+|-|
 
 6.6 Backup the deployment.
 
