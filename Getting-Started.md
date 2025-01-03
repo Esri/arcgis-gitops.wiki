@@ -23,7 +23,7 @@ Open https://github.com/esri/arcgis-gitops URL in web browser, click on `Use thi
 
 Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click "Create repository" button.
 
-![Create repository](images/getting-started/create-repository.png "Create repository")
+[![Create repository](images/getting-started/create-repository.png "Create repository")]
 
 ## Step 2: Create IAM User and S3 Bucket for Terraform Backend
 
