@@ -423,7 +423,8 @@ $ git push origin failover
 
 Click on "Actions" tab in the repository, select "server-linux-aws-image" workflow on the left sidebar, click "Run workflow" on the right, select "failover" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
 
-![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-failover.png "Run server-linux-aws-image workflow")
+| ![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-failover.png "Run server-linux-aws-image workflow")
+|-|
 
 7.5 Provision AWS Resources for the failover deployment.
 
