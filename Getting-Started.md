@@ -180,7 +180,7 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 
 3.2 Validate the AWS and ArcGIS Online credentials.
 
-Click on "Actions" tab in the repository, select "validate-settings-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflows. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
+Click on "Actions" tab in the repository, select "validate-settings-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
 
 | ![Run validate-settings-aws workflow](images/getting-started/run-validate-settings-aws.png "Run validate-settings-aws workflow")
 |-|
