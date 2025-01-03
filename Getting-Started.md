@@ -1,5 +1,9 @@
 This walkthrough will guide you through the process of initial deployment, disaster recovery, and patching of a highly available ArcGIS Server site in Amazon Web Services public cloud using GitHub Actions.
 
+The walkthrough uses [aws/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core) and [aws/arcgis-server-linux](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux) templates.
+
+Duration: about 2 hours
+
 ## Prerequisites
 
 Before you begin, you need to have the following resources and accounts:
