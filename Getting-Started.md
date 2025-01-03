@@ -359,7 +359,7 @@ $ git push origin main
 
 ## Step 6: Deploy ArcGIS Server
 
-This step runs the workflows to provision the core AWS infrastructure, build the ArcGIS Server AMI, provision AWS resources for the deployment, configure ArcGIS Server, test and backup the deployment.
+This step runs the workflows to [provision the core AWS infrastructure](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core/infrastructure-core), [build ArcGIS Server AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/infrastructure), [configure ArcGIS Server](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/backup) the deployment.
 
 6.1 Provision core AWS infrastructure.
 
