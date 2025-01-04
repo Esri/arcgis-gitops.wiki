@@ -401,7 +401,7 @@ Run "server-linux-aws-backup" workflow.
 
 6.7 Open the deployment's CloudWatch dashboard
 
-Open URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-server in a web browser.
+Login to the [AWS Console](https://aws.amazon.com/console/) and open URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-server in a web browser.
 
 ## Step 7: Create Failover Deployment
 
