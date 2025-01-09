@@ -46,16 +46,16 @@ In the new repository, click the green "Code" button, switch the tab to "Codespa
 In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
 
 ```bash
-$ cd /tmp
+cd /tmp
 ```
 ```bash
-$ curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 ```
 ```bash
-$ unzip awscliv2.zip
+unzip awscliv2.zip
 ```
 ```bash
-$ sudo ./aws/install
+sudo ./aws/install
 ```
 Output:
 ```
@@ -67,10 +67,10 @@ You can now run: /usr/local/bin/aws --version
 Run the following commands in the codespace terminal:
 
 ```bash
-$ curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
+curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
 ```
 ```bash
-$ sudo dpkg -i session-manager-plugin.deb
+sudo dpkg -i session-manager-plugin.deb
 ```
 
 ### 2.4 Configure the AWS CLI.
@@ -78,7 +78,7 @@ $ sudo dpkg -i session-manager-plugin.deb
 Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
 ```bash
-$ aws configure
+aws configure
 ```
 
 ### 2.5 Create gitops-demo IAM user for the GitHub Actions workflows.
@@ -86,7 +86,7 @@ $ aws configure
 Run the following command in the codespace terminal:
 
 ```bash
-$ aws iam create-user --user-name gitops-demo
+aws iam create-user --user-name gitops-demo
 ```
 Output:
 ```
@@ -104,7 +104,7 @@ Output:
 ### 2.6 Create access keys for gitops-demo IAM user.
 
 ```bash
-$ aws iam create-access-key --user-name gitops-demo
+aws iam create-access-key --user-name gitops-demo
 ```
 Output:
 ```
@@ -126,7 +126,7 @@ Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user
 Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
 
 ```bash
-$ aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
+aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
 ```
 Output:
 ```
@@ -140,10 +140,10 @@ Output:
 Create "TerraformBackend" IAM policy:
 
 ```bash
-$ cd /workspaces/gitops-demo/aws/iam-policies
+cd /workspaces/gitops-demo/aws/iam-policies
 ```
 ```bash
-$ aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for Terraform S3 backend"
+aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for Terraform S3 backend"
 ```
 Output:
 ```
@@ -174,10 +174,10 @@ Output:
 ### 2.9 Attach "TerraformBackend" policy to "gitops-demo" IAM user:
 
 ```bash
-$ AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
 ```
 
 ## Step 3: Configure GitHub Repository Settings
@@ -221,28 +221,28 @@ This step copies the required workflows to `.github/workflows` directory, create
 Switch back to the codespace browser tab and run the following commands:
 
 ```bash
-$ cd /workspaces/gitops-demo
+cd /workspaces/gitops-demo
 ```
 ```bash
-$ cp -r aws/arcgis-site-core/workflows/* .github/workflows/
+cp -r aws/arcgis-site-core/workflows/* .github/workflows/
 ```
 ```bash
-$ cp -r aws/arcgis-server-linux/workflows/* .github/workflows/
+cp -r aws/arcgis-server-linux/workflows/* .github/workflows/
 ```
 ```bash
-$ git add --all
+git add --all
 ```
 ```bash
-$ git commit -m "Enable workflows"
+git commit -m "Enable workflows"
 ```
 ```bash
-$ git push origin main
+git push origin main
 ```
 
 ### 4.2 List the available workflows in the repository.
 
 ```bash
-$ gh workflow list
+gh workflow list
 ```
 Output:
 ```
@@ -267,52 +267,52 @@ validate-settings-azure           active  134658439
 ### 4.3 Create IAM policies for the workflows and attach them to the IAM user.
 
 ```bash
-$ cd /workspaces/gitops-demo/aws/iam-policies
+cd /workspaces/gitops-demo/aws/iam-policies
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise applications management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise applications management workflows"
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISEnterpriseDestroy --policy-document file://ArcGISEnterpriseDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for destroying resources created by ArcGIS Enterprise infrastructure and application management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseDestroy --policy-document file://ArcGISEnterpriseDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for destroying resources created by ArcGIS Enterprise infrastructure and application management workflows"
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
+aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise infrastructure management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise infrastructure management workflows"
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws workflow"
+aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws workflow"
 ```
 ```bash
-$ aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws-destroy workflow" 
+aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws-destroy workflow" 
 ```
 
 ### 4.4 Attach the policies to the IAM user.
 
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
 ```
 ```bash
-$ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
 ```
 
 ### 4.5 List the attached policies for the IAM user.
 
 ```bash
-$ aws iam list-attached-user-policies --user-name gitops-demo
+aws iam list-attached-user-policies --user-name gitops-demo
 ```
 Output:
 ```
@@ -385,10 +385,10 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Run the following command in the codespace Terminal replacing arcgis-server.crt, arcgis-server.key, and arcgis-server.ca-bundle by the uploaded file names:
 
 ```bash
-$ cd /workspaces/gitops-demo/config/certificates
+cd /workspaces/gitops-demo/config/certificates
 ```
 ```bash
-$ aws acm import-certificate --certificate fileb://arcgis-server.crt --private-key fileb://arcgis-server.key --certificate-chain fileb://arcgis-server.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis-enterprise
+aws acm import-certificate --certificate fileb://arcgis-server.crt --private-key fileb://arcgis-server.key --certificate-chain fileb://arcgis-server.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis-enterprise
 ```
 Output:
 ```
@@ -426,13 +426,13 @@ Update the "admin_username" and "admin_password" properties in backup.tfvars.jso
 ### 5.6 Commit and push the changes to the repository.
 
 ```bash
-$ git add --all
+git add --all
 ```
 ```bash
-$ git commit -m "Update config files"
+git commit -m "Update config files"
 ```
 ```bash
-$ git push origin main
+git push origin main
 ```
 
 ## Step 6: Deploy ArcGIS Server
@@ -486,7 +486,7 @@ This step creates a failover deployment for the ArcGIS Server site.
 Switch back to the codespace browser tab and run the following command:
 
 ```bash
-$ git checkout -b failover
+git checkout -b failover
 ```
 
 ### 7.2 Update the "deployment_id" in the config files.
@@ -496,13 +496,13 @@ Replace the "deployment_id" property value with "arcgis-server-failover" in the 
 ### 7.3 Commit and push the changes to the repository.
 
 ```bash
-$ git add --all
+git add --all
 ```
 ```bash
-$ git commit -m "Update deployment_id for failover deployment"
+git commit -m "Update deployment_id for failover deployment"
 ```
 ```bash
-$ git push origin failover
+git push origin failover
 ```
 
 ### 7.4 Build ArGIS Server AMI for the failover deployment.
@@ -538,13 +538,13 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 ### 8.2 Commit and push the changes to the repository.
 
 ```bash
-$ git add --all
+git add --all
 ```
 ```bash
-$ git commit -m "Install ArcGIS Server 11.3 patches"
+git commit -m "Install ArcGIS Server 11.3 patches"
 ```
 ```bash
-$ git push origin failover
+git push origin failover
 ```
 
 ### 8.3 Update the failover ArcGIS Server deployment.
@@ -556,7 +556,7 @@ Run "server-linux-aws-application" workflow  with "failover" branch.
 List the EC2 instances of the failover deployment:
 
 ```bash
-$ aws ec2 describe-instances --filters "Name=tag:ArcGISDeploymentId,Values=arcgis-server-failover" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+aws ec2 describe-instances --filters "Name=tag:ArcGISDeploymentId,Values=arcgis-server-failover" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
 Output:
 ```
@@ -579,7 +579,7 @@ Output:
 Start an SSH session with any of the EC2 instances using Session Manager:
 
 ```bash
-$ aws ssm start-session --target <instance-id>
+aws ssm start-session --target <instance-id>
 ```
 Output:
 ```
@@ -589,13 +589,13 @@ Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 List the installed ArcGIS Server patches:
 
 ```bash
-$ sudo su arcgis
+sudo su arcgis
 ```
 ```bash
-$ cd /opt/arcgis/server/tools/patchnotification
+cd /opt/arcgis/server/tools/patchnotification
 ```
 ```bash
-$ ./patchnotification -c
+./patchnotification -c
 ```
 
 Output:
@@ -652,73 +652,73 @@ Run "site-core-aws-destroy" workflow with "main" branch.
 Detach the IAM policies, delete the access key, and delete the user:
 
 ```bash
-$ AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
 ```
 ```bash
-$ aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
+aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
 ```
 ```bash
-$ aws iam delete-access-key --user-name gitops-demo --access-key-id <access key ID>
+aws iam delete-access-key --user-name gitops-demo --access-key-id <access key ID>
 ```
 ```bash
-$ aws iam delete-user --user-name gitops-demo
+aws iam delete-user --user-name gitops-demo
 ```
 
 Delete the IAM policies:
 
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore
 ```
 ```bash
-$ aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy
+aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy
 ```
 
 Delete the Terraform backend S3 bucket:
 
 ```bash
-$ aws s3 rm s3://<bucket name> --recursive
+aws s3 rm s3://<bucket name> --recursive
 ```
 ```bash
-$ aws s3api delete-bucket --bucket <bucket name>
+aws s3api delete-bucket --bucket <bucket name>
 ```
 
 List the AMIs of the site.
 
 ```bash
-$ aws ec2 describe-images --filters "Name=tag:ArcGISSiteId,Values=arcgis-enterprise" --query 'Images[*].{ImageId:ImageId, Name:Name}' --output text
+aws ec2 describe-images --filters "Name=tag:ArcGISSiteId,Values=arcgis-enterprise" --query 'Images[*].{ImageId:ImageId, Name:Name}' --output text
 ```
 Output:
 ```
@@ -729,7 +729,7 @@ ami-092804e0f05f7e003   arcgis-server-11.3-rhel8-202412231921
 Deregister the AMIs:
 
 ```bash
-$ aws ec2 deregister-image --image-id <value>
+aws ec2 deregister-image --image-id <value>
 ```
 
 ## Conclusion
