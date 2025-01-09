@@ -19,9 +19,9 @@ Before you begin, you need to have the following resources and accounts:
 
 This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
-### 1.1 Log in to your GitHub.com account.
+### 1.1 Log in to your GitHub.com account
 
-### 1.2 Create new private repository from https://github.com/esri/arcgis-gitops template.
+### 1.2 Create new private repository from https://github.com/esri/arcgis-gitops template
 
 Open https://github.com/esri/arcgis-gitops URL in web browser, click on `Use this template` green button, and select "Create a new repository" from the dropdown menu.
 
@@ -34,14 +34,14 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 
 This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
 
-### 2.1 Create a codespace workspace in the new repository.
+### 2.1 Create a codespace workspace in the new repository
 
 In the new repository, click the green "Code" button, switch the tab to "Codespaces",  and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/getting-started/create-codespace.png "Create codespace")
 |-|
 
-### 2.2 Install AWS CLI v2 in the codespace.
+### 2.2 Install AWS CLI v2 in the codespace
 
 In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
 
@@ -62,7 +62,7 @@ Output:
 You can now run: /usr/local/bin/aws --version
 ```
 
-### 2.3 Install the Session Manager plugin for the AWS CLI.
+### 2.3 Install the Session Manager plugin for the AWS CLI
 
 Run the following commands in the codespace terminal:
 
@@ -73,7 +73,7 @@ curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64
 sudo dpkg -i session-manager-plugin.deb
 ```
 
-### 2.4 Configure the AWS CLI.
+### 2.4 Configure the AWS CLI
 
 Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
@@ -81,7 +81,7 @@ Run the following commands and enter the AWS account administrator's access keys
 aws configure
 ```
 
-### 2.5 Create gitops-demo IAM user for the GitHub Actions workflows.
+### 2.5 Create gitops-demo IAM user for the GitHub Actions workflows
 
 Run the following command in the codespace terminal:
 
@@ -101,7 +101,7 @@ Output:
 }
 ```
 
-### 2.6 Create access keys for gitops-demo IAM user.
+### 2.6 Create access keys for gitops-demo IAM user
 
 ```bash
 aws iam create-access-key --user-name gitops-demo
@@ -121,7 +121,7 @@ Output:
 
 Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user.
 
-### 2.7 Create an S3 bucket for Terraform backend.
+### 2.7 Create an S3 bucket for Terraform backend
 
 Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
 
@@ -135,7 +135,7 @@ Output:
 }
 ```
 
-### 2.8 Grant gitops-demo IAM user access to the Terraform backend S3 bucket.
+### 2.8 Grant gitops-demo IAM user access to the Terraform backend S3 bucket
 
 Create "TerraformBackend" IAM policy:
 
@@ -171,7 +171,7 @@ Output:
 
 > Before creating the policy, you can modify the policy document to restrict access to the specific S3 bucket instead of all buckets.
 
-### 2.9 Attach "TerraformBackend" policy to "gitops-demo" IAM user:
+### 2.9 Attach "TerraformBackend" policy to "gitops-demo" IAM user
 
 ```bash
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -184,7 +184,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/Terr
 
 This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve AWS and ArcGIS Online credentials and other properties.
 
-### 3.1 Configure secrets and variables for GitHub Actions in the repository settings.
+### 3.1 Configure secrets and variables for GitHub Actions in the repository settings
 
 Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
@@ -205,7 +205,7 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 | ![Create secrets and variables](images/getting-started/actions-secrets-and-variables.png "Create secrets and variables")
 |-|
 
-### 3.2 Validate the AWS and ArcGIS Online credentials.
+### 3.2 Validate the AWS and ArcGIS Online credentials
 
 Click on "Actions" tab in the repository, select "validate-settings-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
 
@@ -216,7 +216,7 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 
 This step copies the required workflows to `.github/workflows` directory, creates IAM policies for the workflows, attaches them to the IAM user, and lists the available workflows in the repository.
 
-### 4.1 Copy the required workflows to  `.github/workflows` directory.
+### 4.1 Copy the required workflows to `.github/workflows` directory
 
 Switch back to the codespace browser tab and run the following commands:
 
@@ -239,7 +239,7 @@ git commit -m "Enable workflows"
 git push origin main
 ```
 
-### 4.2 List the available workflows in the repository.
+### 4.2 List the available workflows in the repository
 
 ```bash
 gh workflow list
@@ -264,7 +264,7 @@ validate-settings-aws             active  134658438
 validate-settings-azure           active  134658439
 ```
 
-### 4.3 Create IAM policies for the workflows and attach them to the IAM user.
+### 4.3 Create IAM policies for the workflows and attach them to the IAM user
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -288,7 +288,7 @@ aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcG
 aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws-destroy workflow" 
 ```
 
-### 4.4 Attach the policies to the IAM user.
+### 4.4 Attach the policies to the IAM user
 
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
@@ -309,7 +309,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
 ```
 
-### 4.5 List the attached policies for the IAM user.
+### 4.5 List the attached policies for the IAM user
 
 ```bash
 aws iam list-attached-user-policies --user-name gitops-demo
@@ -354,7 +354,7 @@ Output:
 
 This step updates the configuration files used by the workflows.
 
-### 5.1 Update image.vars.json file.
+### 5.1 Update image.vars.json file
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
@@ -378,7 +378,7 @@ Change "arcgis_version" value to "11.3" and "arcgis_server_patches" array to `["
 }
 ```
 
-### 5.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager.
+### 5.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files to the workspace.
 
@@ -399,11 +399,11 @@ Output:
 
 > Alternatively, you can provision the SSL certificate using AWS Certificate Manager.
 
-### 5.3 Update infrastructure.tfvars.json file.
+### 5.3 Update infrastructure.tfvars.json file
 
 Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the editor and replace the "ssl_certificate_arn" property by the imported SSL certificate ARN.
 
-### 5.4 Update application.tfvars.json file.
+### 5.4 Update application.tfvars.json file
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.3" as the folder name. Right-clik on the new "11.3" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
@@ -419,11 +419,11 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 > The workflows link '~/config/' paths to the repository's '/config/' directory.
 
-### 5.5 Update backup.tfvars.json and restore.tfvars.json files.
+### 5.5 Update backup.tfvars.json and restore.tfvars.json files
 
 Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Server administrator account properties specified in application.tfvars.json file.
 
-### 5.6 Commit and push the changes to the repository.
+### 5.6 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -439,15 +439,15 @@ git push origin main
 
 This step runs the workflows to [provision the core AWS infrastructure](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core/infrastructure-core), [build ArcGIS Server AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/infrastructure), [configure ArcGIS Server](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux/backup) the deployment.
 
-### 6.1 Provision core AWS infrastructure.
+### 6.1 Provision core AWS infrastructure
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 6.2 Build ArGIS Server AMI.
+### 6.2 Build ArGIS Server AMI
 
 Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server deployment.
 
-### 6.3 Provision AWS Resources for the deployment.
+### 6.3 Provision AWS Resources for the deployment
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
@@ -456,20 +456,20 @@ Retrieve DNS name of the load balancer created by the workflow from the workflow
 | ![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
 |-|
 
-### 6.4 Configure the ArcGIS Server deployment.
+### 6.4 Configure the ArcGIS Server deployment
 
 Run "server-linux-aws-application" workflow to configure the ArcGIS Server deployment.
 
 The ArcGIS Server site will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
-### 6.5 Test the deployment.
+### 6.5 Test the deployment
 
 Run "server-linux-aws-test" workflow.
 
 | ![Workflow runs](images/getting-started/server-linux-aws-workflow-runs.png "Workflow runs")
 |-|
 
-### 6.6 Backup the deployment.
+### 6.6 Backup the deployment
 
 Run "server-linux-aws-backup" workflow.
 
@@ -481,7 +481,7 @@ Sign in to the [AWS Console](https://aws.amazon.com/console/) and open URL https
 
 This step creates a failover deployment for the ArcGIS Server site.
 
-### 7.1 Create and checkout a Git branch for the failover deployment.
+### 7.1 Create and checkout a Git branch for the failover deployment
 
 Switch back to the codespace browser tab and run the following command:
 
@@ -489,11 +489,11 @@ Switch back to the codespace browser tab and run the following command:
 git checkout -b failover
 ```
 
-### 7.2 Update the "deployment_id" in the config files.
+### 7.2 Update the "deployment_id" in the config files
 
 Replace the "deployment_id" property value with "arcgis-server-failover" in the image.vars.json, infrastructure.tfvars.json, application.tfvars.json, backup.tfvars.json, and restore.tfvars.json files in config/aws/arcgis-server-linux folder.
 
-### 7.3 Commit and push the changes to the repository.
+### 7.3 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -505,22 +505,22 @@ git commit -m "Update deployment_id for failover deployment"
 git push origin failover
 ```
 
-### 7.4 Build ArGIS Server AMI for the failover deployment.
+### 7.4 Build ArGIS Server AMI for the failover deployment
 
 Click on "Actions" tab in the repository, select "server-linux-aws-image" workflow on the left sidebar, click "Run workflow" on the right, select "failover" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
 
 | ![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-failover.png "Run server-linux-aws-image workflow")
 |-|
 
-### 7.5 Provision AWS Resources for the failover deployment.
+### 7.5 Provision AWS Resources for the failover deployment
 
 Run "server-linux-aws-infrastructure" workflow with "failover" branch.
 
-### 7.6 Configure the failover ArcGIS Server deployment.
+### 7.6 Configure the failover ArcGIS Server deployment
 
 Run "server-linux-aws-application" workflow  with "failover" branch.
 
-### 7.7 Restore the deployment from backup.
+### 7.7 Restore the deployment from backup
 
 Run "server-linux-aws-restore" workflow with "failover" branch to restore the failover ArcGIS Server deployment from the backup.
 
@@ -528,14 +528,14 @@ Run "server-linux-aws-restore" workflow with "failover" branch to restore the fa
 
 This step installs all the available patches for ArcGIS Server 11.3 in the failover deployment's EC2 instances.
 
-### 8.1 Update application.tfvars.json file.
+### 8.1 Update application.tfvars.json file
 
 Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Change "is_upgrade" value to `true`.
 * Change "arcgis_server_patches" array to `["ArcGIS-113-S-*-Patch-linux.tar"]`.
 
-### 8.2 Commit and push the changes to the repository.
+### 8.2 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -547,11 +547,11 @@ git commit -m "Install ArcGIS Server 11.3 patches"
 git push origin failover
 ```
 
-### 8.3 Update the failover ArcGIS Server deployment.
+### 8.3 Update the failover ArcGIS Server deployment
 
 Run "server-linux-aws-application" workflow  with "failover" branch.
 
-### 8.4 Confirm that the patches are installed.
+### 8.4 Confirm that the patches are installed
 
 List the EC2 instances of the failover deployment:
 
@@ -635,19 +635,19 @@ http://support.esri.com/Downloads
 
 This step destroys the AWS resources created by the walkthrough.
 
-### 9.1 Destroy the failover deployment.
+### 9.1 Destroy the failover deployment
 
 Run "server-linux-aws-destroy" workflow with "failover" branch.
 
-### 9.2 Destroy the main deployment.
+### 9.2 Destroy the main deployment
 
 Run "server-linux-aws-destroy" workflow with "main" branch.
 
-### 9.3 Destroy the core AWS infrastructure.
+### 9.3 Destroy the core AWS infrastructure
 
 Run "site-core-aws-destroy" workflow with "main" branch.
 
-### 9.4 Delete the IAM user, policies, and S3 bucket.
+### 9.4 Delete the IAM user, policies, and S3 bucket
 
 Detach the IAM policies, delete the access key, and delete the user:
 
