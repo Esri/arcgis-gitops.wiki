@@ -68,6 +68,8 @@ Run the following commands in the codespace terminal:
 
 ```bash
 $ curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
+```
+```bash
 $ sudo dpkg -i session-manager-plugin.deb
 ```
 
@@ -85,6 +87,9 @@ Run the following command in the codespace terminal:
 
 ```bash
 $ aws iam create-user --user-name gitops-demo
+```
+Output:
+```text
 {
     "User": {
         "Path": "/",
