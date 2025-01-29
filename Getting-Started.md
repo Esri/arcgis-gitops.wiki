@@ -23,7 +23,7 @@ This step creates new private GitHub repository for ArcGIS Enterprise site from 
 
 ### 1.2 Create new private repository from https://github.com/esri/arcgis-gitops template
 
-Open https://github.com/esri/arcgis-gitops URL in web browser, click on `Use this template` green button, and select "Create a new repository" from the dropdown menu.
+Open https://github.com/esri/arcgis-gitops URL in a web browser, click on `Use this template` green button, and select "Create a new repository" from the dropdown menu.
 
 Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click "Create repository" button.
 
