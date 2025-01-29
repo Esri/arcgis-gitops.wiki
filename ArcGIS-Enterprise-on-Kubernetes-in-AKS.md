@@ -443,25 +443,25 @@ Run "enterprise-k8s-azure-backup" workflow.
 | ![Workflow runs](images/arcgis-aks/workflow-runs.png "Workflow runs")
 |-|
 
-## Step 9: Clean Up
+## Step 8: Clean Up
 
 This step destroys the Azure resources created by the walkthrough.
 
-### 9.1 Destroy the deployment
+### 8.1 Destroy the deployment
 
 Run "enterprise-k8s-azure-destroy" workflow with "Delete namespace" option checked.
 
-### 9.2 Destroy the AKS cluster
+### 8.2 Destroy the AKS cluster
 
 Run "site-k8s-cluster-azure-destroy" workflow.
 
-### 9.3 Destroy the core Azure infrastructure
+### 8.3 Destroy the core Azure infrastructure
 
 Run "site-core-azure-destroy" workflow.
 
 > Rerun the workflow if it failed the first time.
 
-### 9.4 Delete the Terraform backend Azure storage account
+### 8.4 Delete the Terraform backend Azure storage account
 
 Run the following command in the codespace terminal to delete "arcgis-gitops" resource group:
 
