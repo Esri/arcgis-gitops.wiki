@@ -459,8 +459,6 @@ Run "site-k8s-cluster-azure-destroy" workflow.
 
 Run "site-core-azure-destroy" workflow.
 
-> Rerun the workflow if it failed the first time.
-
 ### 8.4 Delete the Terraform backend Azure storage account
 
 Run the following command in the codespace terminal to delete "arcgis-gitops" resource group:
