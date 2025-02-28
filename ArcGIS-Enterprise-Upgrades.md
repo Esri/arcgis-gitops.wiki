@@ -146,7 +146,7 @@ gh pr create --base <upgrade branch> --head config-update --title "Update deploy
 
 Review the changes and merge the pull request.
 
-### 3. Deploy the upgrade branch
+## 3. Deploy the upgrade branch
 
 Create a new upgrade deployment using the upgrade branch.
 
