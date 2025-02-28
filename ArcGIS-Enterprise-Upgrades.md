@@ -1,5 +1,3 @@
-# ArcGIS Enterprise Upgrades with GitOps (DRAFT)
-
 > This document is a draft and is not yet finalized.
 
 Reliable and repeatable upgrades are a key part of managing ArcGIS Enterprise deployments.
