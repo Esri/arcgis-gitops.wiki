@@ -1,4 +1,4 @@
-> This document is a draft and is not yet finalized.
+> This document is a draft.
 
 Reliable and repeatable upgrades are a key part of managing ArcGIS Enterprise deployments.
 
