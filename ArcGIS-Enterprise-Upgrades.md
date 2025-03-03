@@ -154,13 +154,13 @@ Review the changes and merge the pull request.
 
 New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the core AWS resources and Chef automation resources.
 
-> The the update can be rolled back by running "site-core-aws" and "site-automation-chef-aws" workflows with the main branch.
+> To make sure that the workflow runs do not destroy any critical resources, first run the workflows with terraform_command set to "plan" and check the the logs for the changes that will be performed when terraform_command is set to "apply".
+
+> The the updates can be rolled back by running "site-core-aws" and "site-automation-chef-aws" workflows with the main branch.
 
 ### 3.1 Update the core AWS resources
 
 Run "site-core-aws" workflow with the upgrade branch to update the core AWS resources such as VPC, subnets, security groups, and IAM roles.
-
-> To make sure that the workflow run does not destroy any critical resources, first run the workflow with terraform_command set to "plan" and check the the log for the changes that will be performed when terraform_command is set to "apply".
 
 ### 3.2 Update the Chef automation resources
  
