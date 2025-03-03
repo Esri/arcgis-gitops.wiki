@@ -30,7 +30,7 @@ Follow Backups and Disaster Recovery procedures for [Linux](https://github.com/E
 
 The standby upgrade deployment is a replica of the primary deployment that will be upgraded to the target ArcGIS Enterprise version. The upgrade deployment should be created using the latest stable version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates.
 
-This document assumes that the primary deployment matches the latest commit on the main branch of the site's repository.
+This guide assumes that the primary deployment matches the latest commit on the main branch of the site's repository.
 
 ### 2.1 Clone arcgis-gitops repository release branch
 
