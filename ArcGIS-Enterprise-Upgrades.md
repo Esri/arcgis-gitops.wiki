@@ -46,7 +46,7 @@ git clone --branch <release branch> https://github.com/Esri/arcgis-gitops.git
 
 ### 2.2 Create a branch for the upgrade in the site's repository
 
-Login to GitHub, clone the private sites's repository, and create a new branch for the upgrade in the deployment repository. The branch name should reflect the target upgrade version, for example `v11.4`.
+Login to GitHub, clone the private sites's repository, and create a new branch for the upgrade in the deployment repository.
 
 ```bash
 git clone git@github.com:MyOrg/MySite.git
