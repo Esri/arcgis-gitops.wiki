@@ -160,6 +160,8 @@ New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-wind
 
 Run "site-core-aws" workflow with the upgrade branch to update the core AWS resources such as VPC, subnets, security groups, and IAM roles.
 
+> To make sure that the workflow run does not destroy any critical resources, first run the workflow with terraform_command set to "plan" and check the the log for the changes that will be performed when terraform_command is set to "apply".
+
 ### 3.2 Update the Chef automation resources
  
  Run "site-automation-chef-aws" workflow with the upgrade branch to update Chef automation resources such as Chef Cookbooks for ArcGIS and CINC client.
