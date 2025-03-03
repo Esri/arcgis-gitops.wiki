@@ -18,8 +18,6 @@ Each release of the templates supports a range of ArcGIS Enterprise versions, wh
 
 > New deployments created using the latest version of the templates with default settings also may introduce changes in infrastructure and application configuration that do not match those of the original deployment. However, the new templates should provide an option to keep backward compatibility with the original deployment settings for the ArcGIS Enterprise versions supported by the templates.
 
-> This document assumes that the active production environment is corresponds to the main branch of the site's repository.
-
 ![Upgrade sequence](images/upgrades/upgrade-sequence.png "Upgrade sequence")
 
 ## 1. Test Disaster Recovery Plan
@@ -31,6 +29,8 @@ Follow Backups and Disaster Recovery procedures for [Linux](https://github.com/E
 ## 2. Create Standby Upgrade Deployment
 
 The standby upgrade deployment is a replica of the primary deployment that will be upgraded to the target ArcGIS Enterprise version. The upgrade deployment should be created using the latest stable version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates.
+
+> This document assumes that the active production environment is corresponds to the main branch of the site's repository.
 
 ### 2.1 Clone arcgis-gitops repository release branch
 
