@@ -8,7 +8,7 @@ This document describes the upgrade procedure for base ArcGIS Enterprise site on
 
 ## Upgrade Considerations
 
-Upgrading ArcGIS Enterprise is a complex process that may require upgrading the infrastructure, operating system, and third-party software besides upgrading the ArcGIS Enterprise software. Even if the upgrades are not required, it is recommended to keep all the software and infrastructure up to date.
+Upgrading ArcGIS Enterprise is a complex process that may involve updating or modifying core infrastructure components, such as networking, configuration management software, deployment infrastructure, operating systems, and third-party software, in addition to the ArcGIS Enterprise software itself. Even if these upgrades are not strictly necessary, it is advisable to keep all software and infrastructure up to date.
 
 This guide covers scenarios where the original deployment was created using an earlier version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates.
 
@@ -17,6 +17,8 @@ Each release of the templates supports a range of ArcGIS Enterprise versions, wh
 > If the deployment was not created using the templates, migration to the GitOps templates is also possible if certain settings of the original deployment match those used by the templates (see [settings that must match between environments](https://enterprise.arcgis.com/en/portal/latest/administer/linux/overview-backup-restore-web-gis.htm#ESRI_SECTION1_725C61114E944C719484098ED0C80DC0)), that allows using WebGISDR tool to transfer data between the deployments.
 
 > New deployments created using the latest version of the templates with default settings also may introduce changes in infrastructure and application configuration that do not match those of the original deployment. However, the new templates should provide an option to keep backward compatibility with the original deployment settings for the ArcGIS Enterprise versions supported by the templates.
+
+> This document assumes that the active production environment is corresponds to the main branch of the site's repository.
 
 ![Upgrade sequence](images/upgrades/upgrade-sequence.png "Upgrade sequence")
 
@@ -78,9 +80,9 @@ git commit -m "Updated deployment templates"
 git push origin <upgrade branch>
 ```
 
-### 2.4 Merge configuration from the primary deployment into the upgrade branch
+### 2.4 Merge configuration from the main branch into the upgrade branch
 
-Enable the workflows and update the deployment configuration to match the original deployment settings.
+Enable the workflows and update the deployment configuration to match the primary deployment settings.
 
 Create a branch to merge the configuration from the primary deployment into the upgrade branch.
 
@@ -104,20 +106,22 @@ or for Linux:
 cp -r aws/arcgis-enterprise-base-linux/workflows/* .github/workflows/
 ```
 
+> If the workflows were modified/customized, the relevant changes also must be merged into the upgrade branch. In particular, check the scheduled workflows that may require changes in the schedule settings.
+
 Copy the configuration files from the original deployment to the config update branch.
 
 ```bash
-git checkout <primary deployment branch> config/aws/arcgis-site-core/
+git checkout main config/aws/arcgis-site-core/
 ```
 
 ```bash
-git checkout <primary deployment branch> config/aws/arcgis-enterprise-base-windows/
+git checkout main config/aws/arcgis-enterprise-base-windows/
 ```
 
 or for Linux:
 
 ```bash
-git checkout <primary deployment branch> config/aws/arcgis-enterprise-base-linux/
+git checkout main config/aws/arcgis-enterprise-base-linux/
 ```
 
 Change "deployment_id" in all the JSON config files to a new deployment id, for example `arcgis-enterprise-11.4`.
@@ -146,49 +150,63 @@ gh pr create --base <upgrade branch> --head config-update --title "Update deploy
 
 Review the changes and merge the pull request.
 
-## 3. Deploy the upgrade branch
+## 3. Update the core AWS resource and the Chef automation resources
+
+New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the core AWS resources and Chef automation resources.
+
+> The the update can be rolled back by running "site-core-aws" and "site-automation-chef-aws" workflows with the main branch.
+
+### 3.1 Update the core AWS resources
+
+Run "site-core-aws" workflow with the upgrade branch to update the core AWS resources such as VPC, subnets, security groups, and IAM roles.
+
+### 3.2 Update the Chef automation resources
+ 
+ Run "site-automation-chef-aws" workflow with the upgrade branch to update Chef automation resources such as Chef Cookbooks for ArcGIS and CINC client.
+
+## 4. Deploy the upgrade branch
 
 Create a new upgrade deployment using the upgrade branch.
 
 This step runs the workflows to [build AMIs](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/image), [provision AWS resources](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/infrastructure), and [configure applications](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/application) of the upgrade deployment.
 
-### 3.1 Build AMI
+### 4.1 Build AMI
 
 Run "enterprise-base-linux-aws-image" workflow with the upgrade branch to create EC2 AMIs for the upgrade deployment.
 
-### 3.2 Provision AWS Resources
+### 4.2 Provision AWS Resources
 
 Run "enterprise-base-linux-aws-infrastructure" workflow with the upgrade branch to provision AWS resources for the upgrade deployment.
 
-### 3.3 Configure Applications
+### 4.3 Configure Applications
 
 Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to configure the deployment's applications.
 
-## 4. Run full backup and restore
+## 5. Run full backup and restore
 
 Backup the primary deployment and restore it to the upgrade deployment.
 
 > Base ArcGIS Enterprise deployment disaster recovery relies on WebGISDR tool that may take a long time to complete the backup and restore processes.
 
-### 4.1 Backup the primary deployment
+### 5.1 Backup the primary deployment
 
 Run "enterprise-base-linux-aws-backup" workflow with the primary branch to create a full backup of the primary deployment.
 
-### 4.2 Restore the backup to the upgrade deployment
+### 5.2 Restore the backup to the upgrade deployment
 
 Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch to restore the backup to the upgrade deployment.
 
-## 5. Upgrade the upgrade deployment
+## 6. Upgrade the upgrade deployment
 
 Backup the primary deployment and restore it to the upgrade deployment using incremental backup/restore.
 
 > These steps should be performed during a scheduled maintenance window.
 
-### 5.1 Deactivate the primary deployment
+### 6.1 Deactivate the primary deployment
 
 Deactivate the primary deployment to prevent any changes to the data during the upgrade process.
 
-### 5.2 Incremental backup and restore
+### 6.2 Incremental backup and restore
 
 In the backup.tfvars.json config file in the primary deployment's branch, change "backup_restore_mode" property value to "incremental".
 
@@ -196,7 +214,7 @@ Commit and push the changes to the primary branch.
 
 Run "enterprise-base-linux-aws-backup" workflow with the primary branch to create an incremental backup of the primary deployment.
 
-### 5.3 Restore the incremental backup to the upgrade deployment
+### 6.3 Restore the incremental backup to the upgrade deployment
 
 In the restore.tfvars.json config file in the upgrade deployment's branch, change "backup_restore_mode" property value to "incremental".
 
@@ -204,7 +222,7 @@ Commit and push the changes to the upgrade branch.
 
 Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch to restore the incremental backup to the upgrade deployment.
 
-### 5.4 Upgrade the upgrade deployment
+### 6.4 Upgrade the upgrade deployment
 
 Add Portal for ArcGIS and ArcGIS Server authorization files for the new ArcGIS Enterprise version to `config/authorization/<ArcGIS version>` directory of the upgrade branch and set "portal_authorization_file_path" and "server_authorization_file_path" properties in application.tfvars.json file to the file paths.
 
@@ -216,14 +234,31 @@ Commit the changes to the upgrade branch and push the branch to GitHub.
 
 Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to upgrade the applications in the upgrade deployment.
 
-### 5.5 Activate the upgrade deployment
+### 6.5 Activate the upgrade deployment
 
 Activate the upgrade deployment to make it the primary deployment.
 
+### 6.6 Merge the upgrade branch into the main branch
+
+Create a backup branch from the main branch.
+
+```bash
+git checkout main
+```
+
+```bash
+git branch <backup-branch>
+```
+
+After the upgrade is completed successfully, merge the upgrade branch into the main branch.
+
+```bash
+git merge <upgrade branch>
+```
+
 ## Conclusion
 
-Upgrading an ArcGIS Enterprise deployment using the GitOps templates involves a series of well-defined steps to ensure a smooth and reliable transition to the new version.
-By adhering to these steps and performing the upgrade during a scheduled maintenance window, you can achieve a successful upgrade with minimal disruption to your ArcGIS Enterprise deployment.
+Upgrading an ArcGIS Enterprise deployment using the GitOps templates involves a series of well-defined steps to ensure a smooth and reliable transition to the new version. By adhering to these steps and performing the upgrade during a scheduled maintenance window, you can achieve a successful upgrade with minimal disruption to your ArcGIS Enterprise deployment.
 
 Always ensure that you have a reliable backup and recovery plan in place before starting the upgrade process.
 
