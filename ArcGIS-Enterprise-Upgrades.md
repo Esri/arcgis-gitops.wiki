@@ -244,19 +244,19 @@ Activate the upgrade deployment to make it the primary deployment.
 
 After the upgrade is completed successfully, reset the main branch to the upgrade branch.
 
-Switch to the branch you want to overwrite.
+Checkout the main branch.
 
 ```bash
 git checkout main
 ```
 
-Reset it hard to the other branch.
+Reset it hard to the upgrade branch.
 
 ```bash
 git reset --hard <upgrade-branch>
 ```
 
-Push the changes to remote, forcefully.
+Push the branch to the repository.
 
 ```bash
 git push origin main --force
