@@ -56,6 +56,18 @@ git clone git@github.com:MyOrg/MySite.git
 cd MySite
 ```
 
+Create a backup branch (for example "v11.3") from the main branch.
+
+```bash
+git checkout main
+```
+
+```bash
+git branch <backup-branch>
+```
+
+Create and checkout an upgrade brunch.
+
 ```bash
 git checkout -b <upgrade branch>
 ```
@@ -240,17 +252,7 @@ Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to 
 
 Activate the upgrade deployment to make it the primary deployment.
 
-### 6.6 Merge the upgrade branch into the main branch
-
-Create a backup branch from the main branch.
-
-```bash
-git checkout main
-```
-
-```bash
-git branch <backup-branch>
-```
+### 6.6 Rebase the main branch
 
 After the upgrade is completed successfully, rebase the main branch to the upgrade branch.
 
