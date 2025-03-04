@@ -28,25 +28,13 @@ Follow Backups and Disaster Recovery procedures for [Linux](https://github.com/E
 
 ## 2. Create Standby Upgrade Deployment
 
-The standby upgrade deployment is a replica of the primary deployment that will be upgraded to the target ArcGIS Enterprise version. The upgrade deployment should be created using the latest stable version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates.
+The standby upgrade deployment is a replica of the primary deployment that will be upgraded to the target ArcGIS Enterprise version. The upgrade deployment should be created using the latest stable version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates from [arcgis-gitops](https://github.com/Esri/arcgis-gitops) repository.
 
 This guide assumes that the primary deployment matches the latest commit on the main branch of the site's repository.
 
-### 2.1 Clone arcgis-gitops repository release branch
+### 2.1 Clone the site's repository
 
-Replace `<release branch>` by the [arcgis-gitops repository](https://github.com/Esri/arcgis-gitops) release branch name (for example `v0.2.0`) and run the following commands to clone the branch to a temporary directory.
-
-```bash
-cd /tmp
-```
-
-```bash
-git clone --branch <release branch> https://github.com/Esri/arcgis-gitops.git
-```
-
-### 2.2 Create a branch for the upgrade in the site's repository
-
-Login to GitHub, clone the private sites's repository, and create a new branch for the upgrade in the deployment repository.
+Login to GitHub and clone the private sites's repository. Replace "MyOrg" and "MySite" with the actual GitHub organization and repository names.
 
 ```bash
 git clone git@github.com:MyOrg/MySite.git
@@ -56,14 +44,34 @@ git clone git@github.com:MyOrg/MySite.git
 cd MySite
 ```
 
-Create a backup branch (for example "v11.3") from the main branch.
-
-```bash
-git checkout main
-```
+Create a backup branch (for example "arcgis-11.3") from the main branch.
 
 ```bash
 git branch <backup-branch>
+```
+
+### 2.2 Create and checkout the upgrade branch
+
+Add the arcgis-gitops repository as "upstream" remote.
+
+```bash
+git remote add upstream https://github.com/Esri/arcgis-gitops.git
+```
+
+```bash
+git fetch upstream
+```
+
+Replace `<release branch>` by the arcgis-gitops repository's release branch name (for example `v0.2.0`) and run the following commands to checkout the release branch.
+
+```bash
+git checkout <release branch>
+```
+
+Push the release branch to the site's repository.
+
+```bash
+git push origin <release branch>
 ```
 
 Create and checkout an upgrade brunch.
@@ -72,31 +80,11 @@ Create and checkout an upgrade brunch.
 git checkout -b <upgrade branch>
 ```
 
-### 2.3 Copy the new arcgis-gitops release to the upgrade branch
-
-Copy the content of the arcgis-gitops repository to the upgrade branch.
-
-```bash
-rsync -av /tmp/arcgis-gitops/ ./ --exclude .git --delete
-```
-
-```bash
-git add --all
-```
-
-```bash
-git commit -m "Updated deployment templates"
-```
-
-```bash
-git push origin <upgrade branch>
-```
-
-### 2.4 Merge configuration from the main branch into the upgrade branch
+### 2.3 Merge configuration from the main branch into the upgrade branch
 
 Enable the workflows and update the deployment configuration to match the primary deployment settings.
 
-Create a branch to merge the configuration from the primary deployment into the upgrade branch.
+Create "config-update" branch to merge the configuration from the primary deployment into the upgrade branch leveraging the GitHub merge tool.
 
 ```bash
 git checkout -b config-update
