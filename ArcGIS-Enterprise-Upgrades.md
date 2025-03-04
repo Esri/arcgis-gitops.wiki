@@ -152,19 +152,23 @@ Review the changes and merge the pull request.
 
 ## 3. Update the core AWS resource and the Chef automation resources
 
-New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the core AWS resources and Chef automation resources.
+New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the IAM policies, core AWS resources, and Chef automation resources.
 
 > To make sure that the workflow runs do not destroy any critical resources, first run the workflows with terraform_command set to "plan" and check the the logs for the changes that will be performed when terraform_command is set to "apply".
 
 > The the updates can be rolled back by running "site-core-aws" and "site-automation-chef-aws" workflows with the main branch.
 
-### 3.1 Update the core AWS resources
+### 3.1 Update the IAM policies
+
+Compare the IAM policies in the upgrade branch with policies in the AWS account and update the policies if required.
+
+### 3.2 Update the core AWS resources
 
 Run "site-core-aws" workflow with the upgrade branch to update the core AWS resources such as VPC, subnets, security groups, and IAM roles.
 
-### 3.2 Update the Chef automation resources
- 
- Run "site-automation-chef-aws" workflow with the upgrade branch to update Chef automation resources such as Chef Cookbooks for ArcGIS and CINC client.
+### 3.3 Update the Chef automation resources
+
+Run "site-automation-chef-aws" workflow with the upgrade branch to update Chef automation resources such as Chef Cookbooks for ArcGIS and CINC client.
 
 ## 4. Deploy the upgrade branch
 
