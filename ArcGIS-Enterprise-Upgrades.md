@@ -240,17 +240,29 @@ Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to 
 
 Activate the upgrade deployment to make it the primary deployment.
 
-### 6.6 Rebase the main branch
+### 6.6 Reset the main branch
 
-After the upgrade is completed successfully, rebase the main branch to the upgrade branch.
+After the upgrade is completed successfully, reset the main branch to the upgrade branch.
 
-```
-git checkout <upgrade-branch>
-```
+Switch to the branch you want to overwrite.
 
 ```bash
-git rebase origin/main
+git checkout main
 ```
+
+Reset it hard to the other branch.
+
+```bash
+git reset --hard <upgrade-branch>
+```
+
+Push the changes to remote, forcefully.
+
+```bash
+git push origin main --force
+```
+
+> Note that this will rewrite history of the main branch.
 
 ## Conclusion
 
