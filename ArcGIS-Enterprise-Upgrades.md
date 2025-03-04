@@ -252,10 +252,14 @@ git checkout main
 git branch <backup-branch>
 ```
 
-After the upgrade is completed successfully, merge the upgrade branch into the main branch.
+After the upgrade is completed successfully, rebase the main branch to the upgrade branch.
+
+```
+git checkout <upgrade-branch>
+```
 
 ```bash
-git merge <upgrade branch>
+git rebase origin/main
 ```
 
 ## Conclusion
