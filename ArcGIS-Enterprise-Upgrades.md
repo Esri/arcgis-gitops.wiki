@@ -26,7 +26,7 @@ A reliable upgrade process requires a working Business Continuity/Disaster Recov
 
 Follow Backups and Disaster Recovery procedures for [Linux](https://github.com/Esri/arcgis-gitops/blob/main/aws/arcgis-enterprise-base-linux/README.md#backups-and-disaster-recovery) and [Windows](https://github.com/Esri/arcgis-gitops/blob/main/aws/arcgis-enterprise-base-windows/README.md#backups-and-disaster-recovery) deployments defined by the templates.
 
-## 2. Create Standby Upgrade Deployment
+## 2. Create an Upgrade Branch
 
 The standby upgrade deployment is a replica of the primary deployment that will be upgraded to the target ArcGIS Enterprise version. The upgrade deployment should be created using the latest stable version of the arcgis-enterprise-base-linux or arcgis-enterprise-base-windows templates from [arcgis-gitops](https://github.com/Esri/arcgis-gitops) repository.
 
@@ -179,7 +179,7 @@ Run "site-core-aws" workflow with the upgrade branch to update the core AWS reso
 
 Run "site-automation-chef-aws" workflow with the upgrade branch to update Chef automation resources such as Chef Cookbooks for ArcGIS and CINC client.
 
-## 4. Deploy the upgrade branch
+## 4. Create Standby Upgrade Deployment
 
 Create a new upgrade deployment using the upgrade branch.
 
