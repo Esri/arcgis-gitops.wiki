@@ -74,12 +74,15 @@ Push the release branch to the site's repository.
 git push origin <release branch>
 ```
 
-Create and checkout an upgrade brunch.
+Create an upgrade brunch and push it to the site's repository.
 
 ```bash
 git checkout -b <upgrade branch>
 ```
 
+```bash
+git push origin <upgrade branch>
+```
 ### 2.3 Merge configuration from the main branch into the upgrade branch
 
 Enable the workflows and update the deployment configuration to match the primary deployment settings.
