@@ -117,10 +117,14 @@ cp -r aws/arcgis-enterprise-base-linux/workflows/* .github/workflows/
 
 > If the workflows were modified/customized, the relevant changes also must be merged into the upgrade branch. In particular, check the scheduled workflows that may require changes in the schedule settings.
 
-Copy the configuration files from the original deployment to the config update branch.
+Copy the configuration and authorization files from the main branch to the config update branch.
 
 ```bash
 git checkout main config/aws/arcgis-site-core/
+```
+
+```bash
+git checkout main config/authorization
 ```
 
 ```bash
