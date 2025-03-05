@@ -127,7 +127,7 @@ or for Linux:
 git checkout main config/aws/arcgis-enterprise-base-linux/
 ```
 
-Change "deployment_id" in all the JSON config files to a new deployment id, for example `arcgis-enterprise-11.4`.
+Change "deployment_id" in all the JSON config files to a new deployment id, for example `arcgis-enterprise-114`.
 
 > If the templates were modified/customized, the relevant changes also must be merged into the upgrade branch.
 
