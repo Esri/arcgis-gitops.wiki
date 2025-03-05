@@ -245,9 +245,9 @@ Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch to rest
 
 Add Portal for ArcGIS and ArcGIS Server authorization files for the new ArcGIS Enterprise version to `config/authorization/<ArcGIS version>` directory of the upgrade branch and set "portal_authorization_file_path" and "server_authorization_file_path" properties in application.tfvars.json file to the file paths.
 
-Optionally, set "arcgis_data_store_patches", "arcgis_portal_patches", "arcgis_server_patches", and "arcgis_web_adaptor_patches" properties in application.tfvars.json file to the lists of patch file names that must be installed with the upgrade.
+Change "arcgis_version" property in application.tfvars.json file to the new ArcGIS Enterprise version and "is_upgrade" property to `true`.
 
-Change "is_upgrade" property in application.tfvars.json file to `true`.
+Optionally, set "arcgis_data_store_patches", "arcgis_portal_patches", "arcgis_server_patches", and "arcgis_web_adaptor_patches" properties in application.tfvars.json file to the lists of patch file names that must be installed with the upgrade.
 
 Commit the changes to the upgrade branch and push the branch to GitHub.
 
