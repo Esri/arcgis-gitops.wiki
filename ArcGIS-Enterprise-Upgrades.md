@@ -205,7 +205,7 @@ Backup the primary deployment and restore it to the upgrade deployment.
 
 ### 5.1 Backup the primary deployment
 
-Run "enterprise-base-linux-aws-backup" workflow with the primary branch to create a full backup of the primary deployment.
+Run "enterprise-base-linux-aws-backup" workflow with the main branch to create a full backup of the primary deployment.
 
 ### 5.2 Restore the backup to the upgrade deployment
 
