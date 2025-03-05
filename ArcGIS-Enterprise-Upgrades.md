@@ -50,6 +50,12 @@ Create a backup branch (for example "arcgis-11.3") from the main branch.
 git branch <backup-branch>
 ```
 
+Push the backup branch to the repository.
+
+```bash
+git push origin <backup-branch>
+```
+
 ### 2.2 Create and checkout the upgrade branch
 
 Add the arcgis-gitops repository as "upstream" remote.
