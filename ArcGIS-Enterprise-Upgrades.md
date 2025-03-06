@@ -150,7 +150,7 @@ Compare the IAM policies specified for the new release of the templates with pol
 
 Run "site-core-aws" workflow with the upgrade branch to update the core AWS resources such as VPC, subnets, and IAM roles.
 
-> To make sure that the workflow runs do not destroy any critical resources, first run the workflows with terraform_command set to "plan" and check the logs for the changes that will be performed when the workflow runs with terraform_command is set to "apply".
+> To make sure that the workflow runs do not destroy any critical resources, first run the workflows with terraform_command set to "plan" and check the logs for the changes that will be performed when the workflow runs with terraform_command set to "apply".
 
 ### 2.3 Update the Chef automation resources
 
