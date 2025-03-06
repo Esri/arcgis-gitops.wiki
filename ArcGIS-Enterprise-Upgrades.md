@@ -232,7 +232,7 @@ Run "enterprise-base-linux-aws-destroy" workflow with the main branch to delete 
 
 ### 5.3 Copy the upgrade branch to the main branch
 
-> The upgrade branch cannot be simply merged into the main branch, because the branches do not have common history. Instead, either the main branch must be reset to the upgrade branch, or content of the upgrade brunch copied to the main branch. Copying the content preserves history of the main branch.
+> The upgrade branch cannot be simply merged into the main branch, because the branches do not have common history. Instead, either the main branch must be reset to the upgrade branch, or content of the upgrade branch copied to the main branch. Copying the content preserves history of the main branch.
 
 Checkout the main branch.
 
