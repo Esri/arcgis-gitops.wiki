@@ -162,23 +162,23 @@ Replicate the primary deployment to a standby upgrade deployment created using t
 
 ### 3.1 Build AMI
 
-Run "enterprise-base-linux-aws-image" workflow with the upgrade branch to [build EC2 AMIs](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/image) for the standby upgrade deployment.
+Run "enterprise-base-windows-aws-image"/"enterprise-base-linux-aws-image" workflow with the upgrade branch to [build EC2 AMIs](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/image) for the standby upgrade deployment.
 
 ### 3.2 Provision AWS Resources
 
-Run "enterprise-base-linux-aws-infrastructure" workflow with the upgrade branch to [provision AWS resources](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/infrastructure) for the standby upgrade deployment.
+Run "enterprise-base-windows-aws-infrastructure"/"enterprise-base-linux-aws-infrastructure" workflow with the upgrade branch to [provision AWS resources](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/infrastructure) for the standby upgrade deployment.
 
 ### 3.3 Configure Applications
 
-Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to [configure the deployment's applications](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/application).
+Run "enterprise-base-windows-aws-application"/"enterprise-base-linux-aws-application" workflow with the upgrade branch to [configure the deployment's applications](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux/application).
 
 ### 3.4 Backup the primary deployment
 
-Run "enterprise-base-linux-aws-backup" workflow with the main branch and "backup_restore_mode" workflow input set to "full" to create a full backup of the primary deployment.
+Run "enterprise-base-windows-aws-backup"/"enterprise-base-linux-aws-backup" workflow with the main branch and "backup_restore_mode" workflow input set to "full" to create a full backup of the primary deployment.
 
 ### 3.5 Restore the backup to the upgrade deployment
 
-Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch and "backup_restore_mode" workflow input set to "full" to restore the backup to the upgrade deployment.
+Run "enterprise-base-windows-aws-restore"/"enterprise-base-linux-aws-restore" workflow with the upgrade branch and "backup_restore_mode" workflow input set to "full" to restore the backup to the upgrade deployment.
 
 ## 4. Upgrade the Standby Deployment
 
@@ -196,11 +196,11 @@ Deactivate the primary deployment or change it to read-only mode to prevent any 
 
 ### 4.2 Incremental backup and restore
 
-Run "enterprise-base-linux-aws-backup" workflow with the primary branch and "backup_restore_mode" workflow input set to "incremental" to create an incremental backup of the primary deployment.
+Run "enterprise-base-windows-aws-backup"/"enterprise-base-linux-aws-backup" workflow with the primary branch and "backup_restore_mode" workflow input set to "incremental" to create an incremental backup of the primary deployment.
 
 ### 4.3 Restore the incremental backup to the upgrade deployment
 
-Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch and "backup_restore_mode" workflow input set to "incremental" to restore the incremental backup to the upgrade deployment.
+Run "enterprise-base-windows-aws-restore"/"enterprise-base-linux-aws-restore" workflow with the upgrade branch and "backup_restore_mode" workflow input set to "incremental" to restore the incremental backup to the upgrade deployment.
 
 ### 4.4 Run in-place upgrade in the standby deployment
 
@@ -212,7 +212,7 @@ Optionally, set "arcgis_data_store_patches", "arcgis_portal_patches", "arcgis_se
 
 Commit the changes to the upgrade branch and push the branch to GitHub.
 
-Run "enterprise-base-linux-aws-application" workflow with the upgrade branch to in-place upgrade the applications in the upgrade deployment to the new ArcGIS Enterprise version.
+Run "enterprise-base-windows-aws-application"/"enterprise-base-linux-aws-application" workflow with the upgrade branch to in-place upgrade the applications in the upgrade deployment to the new ArcGIS Enterprise version.
 
 ### 4.5 Activate the upgrade deployment
 
@@ -224,11 +224,11 @@ After the upgrade is completed successfully, perform the following steps to comp
 
 ### 5.1 Test the upgraded deployment
 
-Run "enterprise-base-linux-aws-test" workflow with the upgrade branch to test the upgraded deployment.
+Run "enterprise-base-windows-aws-test"/"enterprise-base-linux-aws-test" workflow with the upgrade branch to test the upgraded deployment.
 
 ### 5.2 Delete the old deployment
 
-Run "enterprise-base-linux-aws-destroy" workflow with the main branch to delete the old deployment.
+Run "enterprise-base-windows-aws-destroy"/"enterprise-base-linux-aws-destroy" workflow with the main branch to delete the old deployment.
 
 ### 5.3 Copy the upgrade branch to the main branch
 
