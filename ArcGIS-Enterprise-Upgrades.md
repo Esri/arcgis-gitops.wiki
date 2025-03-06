@@ -138,7 +138,7 @@ Create a pull request to merge the config-update branch to the upgrade branch. R
 
 ## 2. Update the Core AWS Resources and the Chef Automation Resources
 
-New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the IAM policies, core AWS resources, and Chef automation resources.
+New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the IAM policies, the core AWS resources, and the Chef automation resources.
 
 > Note that these updates may affect all deployments in the site, not just the primary base ArcGIS Enterprise deployment.
 
