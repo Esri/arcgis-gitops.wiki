@@ -184,7 +184,7 @@ Run "enterprise-base-linux-aws-restore" workflow with the upgrade branch and "ba
 
 Upgrade the standby deployment to the target ArcGIS Enterprise version. The upgrade process involves deactivating the primary deployment, creating an incremental backup of the primary deployment, restoring the backup to the upgrade deployment, and running an in-place upgrade in the upgrade deployment.
 
-These steps should be performed during a scheduled maintenance window.
+These steps involve the system downtime and should be performed during a scheduled maintenance window.
 
 ![Upgrade sequence](images/upgrades/upgrade-sequence.png "Upgrade sequence")
 
@@ -230,9 +230,9 @@ Run "enterprise-base-linux-aws-test" workflow with the upgrade branch to test th
 
 Run "enterprise-base-linux-aws-destroy" workflow with the main branch to delete the old deployment.
 
-### 5.3 Reset the main branch
+### 5.3 Copy the upgrade branch to the main branch
 
-> The upgrade branch cannot be simply merged into the main branch, because the branches do not have common history. Instead, the main branch must either be reset to the upgrade branch, or its content copied to the main branch. Copying the content preserves the history of the main branch.
+> The upgrade branch cannot be simply merged into the main branch, because the branches do not have common history. Instead, either the main branch must be reset to the upgrade branch, or content of the upgrade brunch copied to the main branch. Copying the content preserves history of the main branch.
 
 Checkout the main branch.
 
@@ -240,19 +240,33 @@ Checkout the main branch.
 git checkout main
 ```
 
-Reset it hard to the upgrade branch.
+Create upgrade-merge branch from the main branch.
 
 ```bash
-git reset --hard <upgrade-branch>
+git checkout -b upgrade-merge
 ```
 
-Push the branch to the repository.
+Copy the content of the upgrade branch to the upgrade-merge branch.
 
 ```bash
-git push origin main --force
+git checkout upgrade -- .
 ```
 
-> Note that this will rewrite history of the main branch.
+Commit and push the changes to the upgrade-merge branch.
+
+```bash
+git add --all
+```
+
+```bash
+git commit -m "Upgrade to ArcGIS Enterprise <version>"
+```
+
+```bash
+git push origin upgrade-merge
+```
+
+Create a pull request to merge the upgrade-merge branch to the main branch. Review the changes, merge the pull request, and delete the upgrade-merge branch.
 
 ## Conclusion
 
@@ -260,4 +274,4 @@ Upgrading an ArcGIS Enterprise deployment using the GitOps templates involves a 
 
 Always ensure that you have a reliable backup and recovery plan in place before starting the upgrade process.
 
-For further details and troubleshooting, refer to the official [Upgrade ArcGIS Enterprise](https://enterprise.arcgis.com/en/get-started/latest/windows/upgrade-arcgis-enterprise.htm) documentation.
+For further details and troubleshooting, refer to the [Upgrade ArcGIS Enterprise](https://enterprise.arcgis.com/en/get-started/latest/windows/upgrade-arcgis-enterprise.htm) documentation.
