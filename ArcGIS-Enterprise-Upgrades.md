@@ -246,6 +246,12 @@ Create upgrade-merge branch from the main branch.
 git checkout -b upgrade-merge
 ```
 
+Remove all the files in the branch.
+
+```bash
+git rm -rf .
+```
+
 Copy the content of the upgrade branch to the upgrade-merge branch.
 
 ```bash
