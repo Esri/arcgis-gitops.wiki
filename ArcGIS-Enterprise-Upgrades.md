@@ -114,7 +114,7 @@ Copy the configuration and authorization files from the main branch to the confi
 git checkout main config/
 ```
 
-Change "deployment_id" in all the JSON config files to a new deployment id, for example `arcgis-enterprise-114`.
+Change "deployment_id" in all the JSON config files of the deployment's config directory (config/aws/arcgis-enterprise-base-linux/ or config/aws/arcgis-enterprise-base-windows/) to a new deployment id, for example `arcgis-enterprise-114`.
 
 > If the templates were modified/customized, the relevant changes also must be merged into the config-update branch.
 
@@ -209,6 +209,8 @@ Add Portal for ArcGIS and ArcGIS Server authorization files for the new ArcGIS E
 Change "arcgis_version" property in application.tfvars.json file to the new ArcGIS Enterprise version and "is_upgrade" property to `true`.
 
 Optionally, set "arcgis_data_store_patches", "arcgis_portal_patches", "arcgis_server_patches", and "arcgis_web_adaptor_patches" properties in application.tfvars.json file to the lists of patch file names that must be installed with the upgrade.
+
+Update "arcgis_version" and the "*-patches" properties in image.vars.json to match the values in application.tfvars.json file. Though the image.vars.json file is not used in the upgrade process, it is recommended to keep the values in sync for consistency.
 
 Commit the changes to the upgrade branch and push the branch to GitHub.
 
