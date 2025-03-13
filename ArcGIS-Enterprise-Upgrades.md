@@ -116,6 +116,8 @@ git checkout main config/
 
 Change "deployment_id" in all the JSON config files of the deployment's config directory (config/aws/arcgis-enterprise-base-linux/ or config/aws/arcgis-enterprise-base-windows/) to a new deployment id, for example `arcgis-enterprise-114`.
 
+Change "is_upgrade" property in application.tfvars.json configuration file to `false`. 
+
 > If the templates were modified/customized, the relevant changes also must be merged into the config-update branch.
 
 > Consider upgrading the operating system along with the application upgrades by changing the "os" property in image.vars.json and application.tfvars.json configuration files.
