@@ -144,13 +144,13 @@ Create a pull request to merge the config-update branch to the upgrade branch. R
 
 ## 2. Create the Core AWS Resources for the Standby Site
 
-New versions of the arcgis-enterprise-base-linux and arcgis-enterprise-base-windows templates may require changes in the IAM policies, the core AWS resources, and the Chef automation resources.
-
-> Note that these updates may affect all deployments in the site, not just the primary base ArcGIS Enterprise deployment.
+New versions of the templates may require changes in the IAM policies, the core AWS resources, and the Chef automation resources.
 
 ### 2.1 Update the IAM policies
 
 Compare the IAM policies specified for the new release of the templates with policies in the AWS account. Update the policies if required.
+
+> To prevent the upgrade process from accidental changes to the primary site, consider using environment secrets and separate IAM users with different policies for primary and standby sites. The IAM policies should the use conditions for ArcGISSiteId tag values to restrict access to the resources of the sites.
 
 ### 2.2 Create the core AWS resources
 
