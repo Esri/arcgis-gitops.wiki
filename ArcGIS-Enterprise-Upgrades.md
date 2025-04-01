@@ -4,7 +4,7 @@ This document describes the upgrade procedure for base ArcGIS Enterprise site on
 
 ## Upgrade Considerations
 
-Upgrading ArcGIS Enterprise is a complex process that may involve updating or modifying core infrastructure components, such as networking, configuration management software, deployment infrastructure, operating systems, and third-party software, in addition to the ArcGIS Enterprise software itself. Even if these upgrades are not strictly necessary, it is advisable to keep all software and infrastructure up to date.
+Upgrading ArcGIS Enterprise is a complex process that may involve updating or modifying core infrastructure resources, such as networking, configuration management software, deployment infrastructure, operating systems, and third-party software, in addition to the ArcGIS Enterprise software itself. Even if these upgrades are not strictly necessary, it is advisable to keep all software and infrastructure up to date.
 
 The [upgrade process for ArcGIS Enterprise](https://enterprise.arcgis.com/en/get-started/latest/windows/upgrade-arcgis-enterprise.htm) is described in the ArcGIS Enterprise documentation.
 
