@@ -305,6 +305,10 @@ git commit -m "Update config files"
 git push origin main
 ```
 
+### 5.6 Verify the site configuration
+
+Click on "Actions" tab in the repository, select "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
+
 ## Step 6: Create Kubernetes Cluster in AKS
 
 This step runs the workflows to [provision the core Microsoft Azure infrastructure](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core/infrastructure-core) and create an [Azure Kubernetes Service (AKS) cluster](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core/k8s-cluster).
@@ -318,24 +322,24 @@ Click on "Actions" tab in the repository, refresh the web page, select "site-cor
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
 ```bash
-az resource list --resource-group arcgis-enterprise-infrastructure-core --query "[].{type:type name:name}" --output tsv
+az resource list --resource-group arcgis-infrastructure-core --query "[].{type:type name:name}" --output tsv
 ```
 
 Output:
 
 ```text
-Microsoft.Network/publicIPAddresses     arcgis-enterprise-nat
-Microsoft.Network/networkSecurityGroups arcgis-enterprise-internal
-Microsoft.KeyVault/vaults       arcgis-enterprise
+Microsoft.Network/publicIPAddresses     arcgis-nat
+Microsoft.Network/networkSecurityGroups arcgis-internal
+Microsoft.KeyVault/vaults       arcgis
 Microsoft.Storage/storageAccounts       siteced309d2da222641
-Microsoft.Network/networkSecurityGroups arcgis-enterprise-bastion
-Microsoft.Network/virtualNetworks       arcgis-enterprise
-Microsoft.Network/natGateways   arcgis-enterprise
-Microsoft.Network/networkSecurityGroups arcgis-enterprise-private
+Microsoft.Network/networkSecurityGroups arcgis-bastion
+Microsoft.Network/virtualNetworks       arcgis
+Microsoft.Network/natGateways   arcgis
+Microsoft.Network/networkSecurityGroups arcgis-private
 Microsoft.Network/privateDnsZones       privatelink.blob.core.windows.net
-Microsoft.Network/publicIPAddresses     arcgis-enterprise-bastion
+Microsoft.Network/publicIPAddresses     arcgis-bastion
 Microsoft.Network/privateDnsZones/virtualNetworkLinks   privatelink.blob.core.windows.net/blob-private-dns-zone-vnet-link
-Microsoft.Network/bastionHosts  arcgis-enterprise-bastion
+Microsoft.Network/bastionHosts  arcgis-bastion
 Microsoft.Network/privateEndpoints      siteced309d2da222641-private-endpoint
 Microsoft.Network/networkInterfaces     siteced309d2da222641-private-endpoint.nic.418e4e78-1bdf-48e9-a892-15bf61f46e1d
 ```
@@ -347,32 +351,32 @@ Run "site-k8s-cluster-azure" workflow to create an AKS cluster that meets ArcGIS
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
 ```bash
-az resource list --resource-group arcgis-enterprise-k8s-cluster --query "[].{type:type name:name}" --output tsv
+az resource list --resource-group arcgis-k8s-cluster --query "[].{type:type name:name}" --output tsv
 ```
 
 Output:
 
 ```text
-Microsoft.ContainerService/managedClusters      arcgis-enterprise
+Microsoft.ContainerService/managedClusters      arcgis
 Microsoft.ManagedIdentity/userAssignedIdentities        azure-alb-identity
 Microsoft.Monitor/accounts      arcgis-enterprise
-Microsoft.ServiceNetworking/trafficControllers  arcgis-enterprise
+Microsoft.ServiceNetworking/trafficControllers  arcgis
 Microsoft.Network/privateDnsZones       privatelink.azurecr.io
-Microsoft.ContainerRegistry/registries  arcgisenterprise214c33f19674fa7f
+Microsoft.ContainerRegistry/registries  arcgis214c33f19674fa7f
 Microsoft.AlertsManagement/prometheusRuleGroups UXRecordingRulesRuleGroup - arcgis-enterprise
-Microsoft.Dashboard/grafana     arcgis-enterprise
-Microsoft.AlertsManagement/prometheusRuleGroups NodeRecordingRulesRuleGroup - arcgis-enterprise
-Microsoft.AlertsManagement/prometheusRuleGroups KubernetesRecordingRulesRuleGroup - arcgis-enterprise
-Microsoft.Network/privateEndpoints      arcgisenterprise214c33f19674fa7f-private-endpoint
+Microsoft.Dashboard/grafana     arcgis
+Microsoft.AlertsManagement/prometheusRuleGroups NodeRecordingRulesRuleGroup - arcgis
+Microsoft.AlertsManagement/prometheusRuleGroups KubernetesRecordingRulesRuleGroup - arcgis
+Microsoft.Network/privateEndpoints      arcgis214c33f19674fa7f-private-endpoint
 Microsoft.Network/privateDnsZones/virtualNetworkLinks   privatelink.azurecr.io/acr-private-dns-zone-vnet-link
-Microsoft.Network/networkInterfaces     arcgisenterprise214c33f19674fa7f-private-en.nic.43d62ffc-619a-4dff-85af-0806094bd618
-Microsoft.ServiceNetworking/trafficControllers/associations     arcgis-enterprise/arcgis-enterprise
+Microsoft.Network/networkInterfaces     arcgis214c33f19674fa7f-private-en.nic.43d62ffc-619a-4dff-85af-0806094bd618
+Microsoft.ServiceNetworking/trafficControllers/associations     arcgis/arcgis
 ```
 
 Retrieve the AKS cluster access credentials into the .kube/config file so kubectl can use them:
 
 ```bash
-az aks get-credentials --resource-group arcgis-enterprise-k8s-cluster --name arcgis-enterprise --overwrite-existing
+az aks get-credentials --resource-group arcgis-k8s-cluster --name arcgis --overwrite-existing
 ```
 
 Test connection to the AKS cluster:
@@ -391,10 +395,10 @@ aks-default-21074325-vmss000002   Ready    <none>   13m   v1.30.7
 aks-default-21074325-vmss000003   Ready    <none>   13m   v1.30.7
 ```
 
-Replace `<user object id` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis-enterprise" Azure Managed Grafana instance:
+Replace `<user object id` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis" Azure Managed Grafana instance:
 
 ```bash
-az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-enterprise-k8s-cluster/providers/Microsoft.Dashboard/grafana/arcgis-enterprise"
+az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/arcgis"
 ```
 
 > If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of client ID with `--assignee` parameter.
@@ -402,7 +406,7 @@ az role assignment create --assignee-object-id "<user object id>" --assignee-pri
 Retrieve the Grafana endpoint URL from the workflow run log or from the output of the following command:
 
 ```bash
-az grafana show --resource-group arcgis-enterprise-k8s-cluster --name arcgis-enterprise
+az grafana show --resource-group arcgis-k8s-cluster --name arcgis
 ```
 
 Open the URL in a web browser and login to Grafana with the Azure Entra ID user.
