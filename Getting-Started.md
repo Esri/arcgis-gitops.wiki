@@ -11,7 +11,7 @@ Before you begin, you need to have the following resources and accounts:
 * GitHub.com user account
 * Amazon Web Services (AWS) account administrator credentials
 * ArcGIS Online user account credentials to download ArcGIS Server installation media from [MyEsri](https://my.esri.com)
-* Software authorization file for ArcGIS Server 11.3
+* Software authorization file for ArcGIS Server 11.4
 * Domain name for the ArcGIS Server site
 * SSL/TLS certificate for the ArcGIS Server site domain name
 
@@ -48,17 +48,22 @@ In the codespace, click on the "Terminal" tab in the bottom panel, and run the f
 ```bash
 cd /tmp
 ```
+
 ```bash
 curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
 ```
+
 ```bash
 unzip awscliv2.zip
 ```
+
 ```bash
 sudo ./aws/install
 ```
+
 Output:
-```
+
+```text
 You can now run: /usr/local/bin/aws --version
 ```
 
@@ -69,6 +74,7 @@ Run the following commands in the codespace terminal:
 ```bash
 curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
 ```
+
 ```bash
 sudo dpkg -i session-manager-plugin.deb
 ```
@@ -88,8 +94,10 @@ Run the following command in the codespace terminal:
 ```bash
 aws iam create-user --user-name gitops-demo
 ```
+
 Output:
-```
+
+```json
 {
     "User": {
         "Path": "/",
@@ -106,8 +114,10 @@ Output:
 ```bash
 aws iam create-access-key --user-name gitops-demo
 ```
+
 Output:
-```
+
+```json
 {
     "AccessKey": {
         "UserName": "gitops-demo",
@@ -128,8 +138,10 @@ Run the following command replacing `<bucket name>` with a globally unique name 
 ```bash
 aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
 ```
+
 Output:
-```
+
+```json
 {
     "Location": "<bucket name>.s3.amazonaws.com/"
 }
@@ -142,11 +154,14 @@ Create "TerraformBackend" IAM policy:
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
 ```
+
 ```bash
-aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for Terraform S3 backend"
+aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for Terraform S3 backend"
 ```
+
 Output:
-```
+
+```json
 {
     "Policy": {
         "PolicyName": "TerraformBackend",
@@ -162,7 +177,7 @@ Output:
         "Tags": [
             {
                 "Key": "ArcGISSiteId",
-                "Value": "arcgis-enterprise"
+                "Value": "arcgis"
             }
         ]
     }
@@ -176,6 +191,7 @@ Output:
 ```bash
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
 ```
@@ -223,18 +239,23 @@ Switch back to the codespace browser tab and run the following commands:
 ```bash
 cd /workspaces/gitops-demo
 ```
+
 ```bash
 cp -r aws/arcgis-site-core/workflows/* .github/workflows/
 ```
+
 ```bash
 cp -r aws/arcgis-server-linux/workflows/* .github/workflows/
 ```
+
 ```bash
 git add --all
 ```
+
 ```bash
 git commit -m "Enable workflows"
 ```
+
 ```bash
 git push origin main
 ```
@@ -244,8 +265,10 @@ git push origin main
 ```bash
 gh workflow list
 ```
+
 Output:
-```
+
+```text
 NAME                              STATE   ID       
 server-linux-aws-application      active  134673774
 server-linux-aws-backup           active  134673775
@@ -269,23 +292,29 @@ validate-settings-azure           active  134658439
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise applications management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise applications management workflows"
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISEnterpriseDestroy --policy-document file://ArcGISEnterpriseDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for destroying resources created by ArcGIS Enterprise infrastructure and application management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseDestroy --policy-document file://ArcGISEnterpriseDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for destroying resources created by ArcGIS Enterprise infrastructure and application management workflows"
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
+aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for ArcGIS Enterprise infrastructure management workflows"
+aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise infrastructure management workflows"
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws workflow"
+aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws workflow"
 ```
+
 ```bash
-aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-core-aws-destroy workflow" 
+aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws-destroy workflow" 
 ```
 
 ### 4.4 Attach the policies to the IAM user
@@ -293,18 +322,23 @@ aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
 ```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
 ```
@@ -314,8 +348,10 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 ```bash
 aws iam list-attached-user-policies --user-name gitops-demo
 ```
+
 Output:
-```
+
+```json
 {
     "AttachedPolicies": [
         {
@@ -358,20 +394,20 @@ This step updates the configuration files used by the workflows.
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-Change "arcgis_version" value to "11.3" and "arcgis_server_patches" array to `["ArcGIS-113-S-FSST-Patch-linux.tar"]`.
+Change "arcgis_version" value to "11.4" and "arcgis_server_patches" array to `["ArcGIS-114-S-SA-Patch-linux.tar"]`.
 
 ```json
 {
     "arcgis_server_patches": [
-        "ArcGIS-113-S-FSST-Patch-linux.tar"
+        "ArcGIS-114-S-SA-Patch-linux.tar"
     ],
-    "arcgis_version": "11.3",
-    "deployment_id": "arcgis-server",
+    "arcgis_version": "11.4",
+    "deployment_id": "server",
     "instance_type": "m6i.2xlarge",
     "os": "rhel8",
     "root_volume_size": 100,
     "run_as_user": "arcgis",
-    "site_id": "arcgis-enterprise",
+    "site_id": "arcgis",
     "skip_create_ami": false,
     "install_webadaptor": false,
     "webadaptor_name": "arcgis"
@@ -387,11 +423,14 @@ Run the following command in the codespace Terminal replacing arcgis-server.crt,
 ```bash
 cd /workspaces/gitops-demo/config/certificates
 ```
+
 ```bash
-aws acm import-certificate --certificate fileb://arcgis-server.crt --private-key fileb://arcgis-server.key --certificate-chain fileb://arcgis-server.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis-enterprise
+aws acm import-certificate --certificate fileb://arcgis-server.crt --private-key fileb://arcgis-server.key --certificate-chain fileb://arcgis-server.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis
 ```
+
 Output:
-```
+
+```json
 {
     "CertificateArn": "arn:aws:acm:us-west-2:012345678900:certificate/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
 }
@@ -405,13 +444,13 @@ Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the edito
 
 ### 5.4 Update application.tfvars.json file
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.3" as the folder name. Right-clik on the new "11.3" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-clik on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "11.3".
+* Change "arcgis_version" value to "11.4".
   
-* Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.3/<authorization file name>"`.
+* Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
 
 * Set "deployment_fqdn" property to the ArcGIS Server deployment fully qualified domain name.
 
@@ -423,17 +462,29 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Server administrator account properties specified in application.tfvars.json file.
 
-### 5.6 Commit and push the changes to the repository
+### 5.6 Update site-index.json file
+
+Replace the "deployments" property value in config/aws/site-index.json file by `["arcgis-server-linux"]`.
+
+### 5.7 Commit and push the changes to the repository
 
 ```bash
 git add --all
 ```
+
 ```bash
 git commit -m "Update config files"
 ```
+
 ```bash
 git push origin main
 ```
+
+### 5.8 Verify the configuration files
+
+Run "verify-site-config-aws" workflow to verify the site configuration.
+
+Click on "Actions" tab in the repository, select "verify-site-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 6: Deploy ArcGIS Server
 
@@ -443,11 +494,11 @@ This step runs the workflows to [provision the core AWS infrastructure](https://
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 6.2 Build ArGIS Server AMI
+### 6.2 Build ArcGIS Server AMI
 
 Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server deployment.
 
-### 6.3 Provision AWS Resources for the deployment
+### 6.3 Provision AWS Resources for the ArcGIS Server deployment
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
@@ -477,100 +528,110 @@ Run "server-linux-aws-backup" workflow.
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-server in a web browser.
 
-## Step 7: Create Failover Deployment
+## Step 7: Create a Staging Site
 
-This step creates a failover deployment for the ArcGIS Server site.
+This step creates a staging ArcGIS Server site that is an exact replica of the primary ArcGIS Server site.
 
-### 7.1 Create and checkout a Git branch for the failover deployment
+### 7.1 Create and checkout a Git branch for the staging site
 
 Switch back to the codespace browser tab and run the following command:
 
 ```bash
-git checkout -b failover
+git checkout -b staging
 ```
 
-### 7.2 Update the "deployment_id" in the config files
+### 7.2 Update the "site_id" in the config files
 
-Replace the "deployment_id" property value with "arcgis-server-failover" in the image.vars.json, infrastructure.tfvars.json, application.tfvars.json, backup.tfvars.json, and restore.tfvars.json files in config/aws/arcgis-server-linux folder.
+Replace the "site_id" property value with "stage" in all the JSON config files in config/aws/arcgis-site-core and config/aws/arcgis-server-linux directories.
 
 ### 7.3 Commit and push the changes to the repository
 
 ```bash
 git add --all
 ```
+
 ```bash
-git commit -m "Update deployment_id for failover deployment"
-```
-```bash
-git push origin failover
+git commit -m "Updated site_id for staging site"
 ```
 
-### 7.4 Build ArGIS Server AMI for the failover deployment
+```bash
+git push origin staging
+```
 
-Click on "Actions" tab in the repository, select "server-linux-aws-image" workflow on the left sidebar, click "Run workflow" on the right, select "failover" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
+### 7.4 Provision core AWS infrastructure for the staging site
 
-| ![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-failover.png "Run server-linux-aws-image workflow")
+Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, select "staging" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
+
+### 7.5 Build AMI for the staging ArcGIS Server deployment
+
+Click on "Actions" tab in the repository, select "server-linux-aws-image" workflow on the left sidebar, click "Run workflow" on the right, select "staging" branch in "Use workflow from" dropdown list, and click "Run workflow" button.
+
+| ![Run server-linux-aws-image workflow](images/getting-started/run-server-linux-aws-image-staging.png "Run server-linux-aws-image workflow")
 |-|
 
-### 7.5 Provision AWS Resources for the failover deployment
+### 7.6 Provision AWS Resources for the staging ArcGIS Server deployment
 
-Run "server-linux-aws-infrastructure" workflow with "failover" branch.
+Run "server-linux-aws-infrastructure" workflow with "staging" branch.
 
-### 7.6 Configure the failover ArcGIS Server deployment
+### 7.7 Configure the staging ArcGIS Server deployment
 
-Run "server-linux-aws-application" workflow  with "failover" branch.
+Run "server-linux-aws-application" workflow with "staging" branch.
 
-### 7.7 Restore the deployment from backup
+### 7.7 Restore the staging ArcGIS Server deployment from backup
 
-Run "server-linux-aws-restore" workflow with "failover" branch to restore the failover ArcGIS Server deployment from the backup.
+Run "server-linux-aws-restore" workflow with "staging" branch to restore the staging ArcGIS Server deployment from the backup.
 
-## Step 8: Patch the Failover Deployment
+## Step 8: Patch the staging ArcGIS Server deployment
 
-This step installs all the available patches for ArcGIS Server 11.3 in the failover deployment's EC2 instances.
+This step installs all the available patches for ArcGIS Server 11.4 in the staging deployment's EC2 instances.
 
 ### 8.1 Update application.tfvars.json file
 
 Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Change "is_upgrade" value to `true`.
-* Change "arcgis_server_patches" array to `["ArcGIS-113-S-*-Patch-linux.tar"]`.
+* Change "arcgis_server_patches" array to `["ArcGIS-114-S-*-Patch-linux.tar"]`.
 
 ### 8.2 Commit and push the changes to the repository
 
 ```bash
 git add --all
 ```
+
 ```bash
-git commit -m "Install ArcGIS Server 11.3 patches"
-```
-```bash
-git push origin failover
+git commit -m "Install ArcGIS Server 11.4 patches"
 ```
 
-### 8.3 Update the failover ArcGIS Server deployment
+```bash
+git push origin staging
+```
 
-Run "server-linux-aws-application" workflow  with "failover" branch.
+### 8.3 Update the staging ArcGIS Server deployment
+
+Run "server-linux-aws-application" workflow  with "staging" branch.
 
 ### 8.4 Confirm that the patches are installed
 
-List the EC2 instances of the failover deployment:
+List the EC2 instances of the staging deployment:
 
 ```bash
-aws ec2 describe-instances --filters "Name=tag:ArcGISDeploymentId,Values=arcgis-server-failover" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=stage" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
+
 Output:
-```
+
+```json
 [
     [
         {
             "Instance": "i-01234567890abcdef",
-            "Name": "arcgis-enterprise/arcgis-server-failover/node"
+            "Name": "stage/server/node"
         }
     ],
     [
         {
             "Instance": "i-01234567890abcde0",
-            "Name": "arcgis-enterprise/arcgis-server-failover/primary"
+            "Name": "stage/server/primary"
         }
     ]
 ]
@@ -581,8 +642,10 @@ Start an SSH session with any of the EC2 instances using Session Manager:
 ```bash
 aws ssm start-session --target <instance-id>
 ```
+
 Output:
-```
+
+```text
 Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
@@ -591,15 +654,18 @@ List the installed ArcGIS Server patches:
 ```bash
 sudo su arcgis
 ```
+
 ```bash
 cd /opt/arcgis/server/tools/patchnotification
 ```
+
 ```bash
 ./patchnotification -c
 ```
 
 Output:
-```
+
+```text
 Unable to access display.  Switching to console mode.
 ================================================================================
                       ArcGIS Enterprise Patch Notification
@@ -607,7 +673,7 @@ Unable to access display.  Switching to console mode.
 
 Installed Components
 
-    ArcGIS Server                                 11.3
+    ArcGIS Server                                 11.4
 
 ================================================================================
 
@@ -619,10 +685,10 @@ Available Updates
 ================================================================================
 
 Installed Patches
-    - ArcGIS Server 11.3 Offline Utility Network Patch 1
+    - ArcGIS Server 11.4 Offline Utility Network Patch 1
       Installed: 12/26/24, 6:37 PM
 
-    - ArcGIS Server 11.3 Feature Service Shared Templates Patch
+    - ArcGIS Server 11.4 Feature Service Shared Templates Patch
       Installed: 12/24/24, 12:35 AM
 
 
@@ -635,9 +701,9 @@ http://support.esri.com/Downloads
 
 This step destroys the AWS resources created by the walkthrough.
 
-### 9.1 Destroy the failover deployment
+### 9.1 Destroy the staging deployment
 
-Run "server-linux-aws-destroy" workflow with "failover" branch.
+Run "server-linux-aws-destroy" workflow with "stage" branch.
 
 ### 9.2 Destroy the main deployment
 
@@ -645,6 +711,7 @@ Run "server-linux-aws-destroy" workflow with "main" branch.
 
 ### 9.3 Destroy the core AWS infrastructure
 
+Run "site-core-aws-destroy" workflow with "stage" branch.
 Run "site-core-aws-destroy" workflow with "main" branch.
 
 ### 9.4 Delete the IAM user, policies, and S3 bucket
@@ -654,30 +721,39 @@ Detach the IAM policies, delete the access key, and delete the user:
 ```bash
 AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
 ```
+
 ```bash
 aws iam detach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
 ```
+
 ```bash
 aws iam delete-access-key --user-name gitops-demo --access-key-id <access key ID>
 ```
+
 ```bash
 aws iam delete-user --user-name gitops-demo
 ```
@@ -687,21 +763,27 @@ Delete the IAM policies:
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore
 ```
+
 ```bash
 aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy
 ```
@@ -711,6 +793,7 @@ Delete the Terraform backend S3 bucket:
 ```bash
 aws s3 rm s3://<bucket name> --recursive
 ```
+
 ```bash
 aws s3api delete-bucket --bucket <bucket name>
 ```
@@ -718,12 +801,14 @@ aws s3api delete-bucket --bucket <bucket name>
 List the AMIs of the site.
 
 ```bash
-aws ec2 describe-images --filters "Name=tag:ArcGISSiteId,Values=arcgis-enterprise" --query 'Images[*].{ImageId:ImageId, Name:Name}' --output text
+aws ec2 describe-images --filters "Name=tag:ArcGISSiteId,Values=arcgis" --query 'Images[*].{ImageId:ImageId, Name:Name}' --output text
 ```
+
 Output:
-```
-ami-0e273f4e36c0dfc9c   arcgis-server-11.3-rhel8-202412240027
-ami-092804e0f05f7e003   arcgis-server-11.3-rhel8-202412231921
+
+```text
+ami-0e273f4e36c0dfc9c   arcgis-server-11.4-rhel8-202412240027
+ami-092804e0f05f7e003   arcgis-server-11.4-rhel8-202412231921
 ```
 
 Deregister the AMIs:
