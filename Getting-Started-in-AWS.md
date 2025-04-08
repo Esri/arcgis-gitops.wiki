@@ -9,7 +9,7 @@ Duration: about 30 minutes
 Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
-* Access keys for an AWS user with permissions to create S3 buckets and IAM users (AmazonS3FullAccess and IAMFullAccess policies)
+* Access keys of an AWS user with permissions to create S3 buckets and IAM users (AmazonS3FullAccess and IAMFullAccess policies)
 * ArcGIS Online user account credentials (required to download installation media from [MyEsri](https://my.esri.com))
 
 ## Step 1: Create Private GitHub Repository
@@ -178,9 +178,9 @@ This step configures and validates secrets and variables in the repository setti
 
 Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
-* Click on "New repository secret" button, enter `AWS_ACCESS_KEY_ID` into the "Name" field, enter the gitops-demo user's AWS Access Key ID into the "Value" field, and click "Add secret" button.
+* Click on "New repository secret" button, enter `AWS_ACCESS_KEY_ID` into the "Name" field, enter the gitops-demo user's AWS access key ID into the "Value" field, and click "Add secret" button.
 
-* Add `AWS_SECRET_ACCESS_KEY` secret with the AWS Secret Access Key.
+* Add `AWS_SECRET_ACCESS_KEY` secret with the gitops-demo user's AWS secret access key.
 
 * Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
 
@@ -188,7 +188,7 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
 
 Switch the "Secrets"/"Variables" tab to "Variables".
 
-* Click on "New repository variable" button, enter `AWS_DEFAULT_REGION` into the "Name" field, enter the AWS Region ID into the "Value" field, and click "Add variable" button.
+* Click on "New repository variable" button, enter `AWS_DEFAULT_REGION` into the "Name" field, enter the AWS region ID into the "Value" field, and click "Add variable" button.
 
 * Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the Terraform backend S3 bucket name.
 
@@ -204,7 +204,7 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 
 ## Step 4: Provision the AWS Resources
 
-This step copies the required workflows to `.github/workflows` directory, creates IAM policies for the workflows, attaches them to the IAM user, and lists the available workflows in the repository.
+This step runs "site-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise site.
 
 ### 4.1 Enable the required workflows
 
