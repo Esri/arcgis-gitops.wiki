@@ -1,0 +1,269 @@
+This walkthrough will guide you through the process of provisioning core resources for ArcGIS Enterprise Site in Amazon Web Services public cloud using GitHub Actions.
+
+The walkthrough uses [aws/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core) template.
+
+Duration: about 30 minutes
+
+## Prerequisites
+
+Before you begin, you need to have the following resources and accounts:
+
+* GitHub.com user account
+* Access keys for an AWS user with permissions to create S3 buckets and IAM users (AmazonS3FullAccess and IAMFullAccess policies)
+* ArcGIS Online user account credentials (to download ArcGIS Server installation media from [MyEsri](https://my.esri.com))
+
+## Step 1: Create Private GitHub Repository
+
+This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
+
+### 1.1 Log in to your GitHub.com account
+
+### 1.2 Create new private repository from https://github.com/esri/arcgis-gitops template
+
+Open https://github.com/esri/arcgis-gitops URL in a web browser, click on `Use this template` green button, and select "Create a new repository" from the dropdown menu.
+
+Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click "Create repository" button.
+
+| ![Create repository](images/getting-started-aws/create-repository.png "Create repository")
+|-|
+
+## Step 2: Create IAM User and S3 Bucket for Terraform Backend
+
+This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
+
+### 2.1 Create a codespace workspace in the new repository
+
+In the new repository, click the green "Code" button, switch the tab to "Codespaces",  and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+
+| ![Create codespace](images/getting-started-aws/create-codespace.png "Create codespace")
+|-|
+
+### 2.2 Install AWS CLI v2 in the codespace
+
+In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
+
+```bash
+cd /tmp
+```
+
+```bash
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+```
+
+```bash
+unzip awscliv2.zip
+```
+
+```bash
+sudo ./aws/install
+```
+
+Output:
+
+```text
+You can now run: /usr/local/bin/aws --version
+```
+
+### 2.3 Install the Session Manager plugin for the AWS CLI
+
+Run the following commands in the codespace terminal:
+
+```bash
+curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
+```
+
+```bash
+sudo dpkg -i session-manager-plugin.deb
+```
+
+### 2.4 Configure the AWS CLI
+
+Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
+
+```bash
+aws configure
+```
+
+### 2.5 Create gitops-demo IAM user for the GitHub Actions workflows
+
+Run the following command in the codespace terminal:
+
+```bash
+aws iam create-user --user-name gitops-demo
+```
+
+Output:
+
+```json
+{
+    "User": {
+        "Path": "/",
+        "UserName": "gitops-demo",
+        "UserId": "AIDAZXXXXX",
+        "Arn": "arn:aws:iam::012345678900:user/gitops-demo",
+        "CreateDate": "2024-12-22T19:46:10+00:00"
+    }
+}
+```
+
+### 2.6 Create access keys for gitops-demo IAM user
+
+```bash
+aws iam create-access-key --user-name gitops-demo
+```
+
+Output:
+
+```json
+{
+    "AccessKey": {
+        "UserName": "gitops-demo",
+        "AccessKeyId": "AKIAZXXXXXXXXXXXX",
+        "Status": "Active",
+        "SecretAccessKey": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "CreateDate": "2024-12-22T19:50:16+00:00"
+    }
+}
+```
+
+Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user.
+
+### 2.7 Create an S3 bucket for Terraform backend
+
+Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
+
+```bash
+aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
+```
+
+Output:
+
+```json
+{
+    "Location": "<bucket name>.s3.amazonaws.com/"
+}
+```
+
+### 2.8 Create IAM policies for the workflows and attach them to the IAM user
+
+```bash
+cd /workspaces/gitops-demo/aws/iam-policies
+```
+
+```bash
+aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for Terraform S3 backend"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws workflow"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws-destroy workflow" 
+```
+
+### 2.9 Attach the policies to the IAM user
+
+```bash
+export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+```
+
+```bash
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend --user-name gitops-demo
+```
+
+```bash
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
+```
+
+```bash
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
+```
+
+## Step 3: Configure GitHub Repository Settings
+
+This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve AWS and ArcGIS Online credentials and other properties.
+
+### 3.1 Configure secrets and variables for GitHub Actions in the repository settings
+
+Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
+
+* Click on "New repository secret" button, enter `AWS_ACCESS_KEY_ID` into the "Name" field, enter the gitops-demo user's AWS Access Key ID into the "Value" field, and click "Add secret" button.
+
+* Add `AWS_SECRET_ACCESS_KEY` secret with the AWS Secret Access Key.
+
+* Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
+
+* Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
+
+Switch the "Secrets"/"Variables" tab to "Variables".
+
+* Click on "New repository variable" button, enter `AWS_DEFAULT_REGION` into the "Name" field, enter the AWS Region ID into the "Value" field, and click "Add variable" button.
+
+* Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the Terraform backend S3 bucket name.
+
+| ![Create secrets and variables](images/getting-started-aws/actions-secrets-and-variables.png "Create secrets and variables")
+|-|
+
+### 3.2 Validate the AWS and ArcGIS Online credentials
+
+Click on "Actions" tab in the repository, select "validate-settings-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
+
+| ![Run validate-settings-aws workflow](images/getting-started-aws/run-validate-settings-aws.png "Run validate-settings-aws workflow")
+|-|
+
+## Step 4: Provision the AWS Resources
+
+This step copies the required workflows to `.github/workflows` directory, creates IAM policies for the workflows, attaches them to the IAM user, and lists the available workflows in the repository.
+
+### 4.1 Enable the required workflows
+
+Switch back to the codespace browser tab and run the following commands to copy the required workflows to `.github/workflows` directory:
+
+```bash
+cd /workspaces/gitops-demo
+```
+
+```bash
+cp -r aws/arcgis-site-core/workflows/* .github/workflows/
+```
+
+```bash
+git add --all
+```
+
+```bash
+git commit -m "Enable workflows"
+```
+
+```bash
+git push origin main
+```
+
+### 4.2 List the available workflows in the repository
+
+```bash
+gh workflow list
+```
+
+Output:
+
+```text
+NAME                              STATE   ID       
+site-automation-chef-aws-destroy  active  134673781
+site-automation-chef-aws          active  134673782
+site-core-aws-destroy             active  134673783
+site-core-aws                     active  134673784
+site-k8s-cluster-aws-destroy      active  134673785
+site-k8s-cluster-aws              active  134673786
+validate-settings-aws             active  134658438
+validate-settings-azure           active  134658439
+```
+
+### 4.3 Run site-core-aws workflow
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+## Conclusion
+
+The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
