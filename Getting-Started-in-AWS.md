@@ -10,15 +10,15 @@ Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
 * Access keys for an AWS user with permissions to create S3 buckets and IAM users (AmazonS3FullAccess and IAMFullAccess policies)
-* ArcGIS Online user account credentials (to download ArcGIS Server installation media from [MyEsri](https://my.esri.com))
+* ArcGIS Online user account credentials (required to download installation media from [MyEsri](https://my.esri.com))
 
 ## Step 1: Create Private GitHub Repository
 
 This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
-### 1.1 Log in to your GitHub.com account
+### 1.1 Log in to the GitHub.com account
 
-### 1.2 Create new private repository from https://github.com/esri/arcgis-gitops template
+### 1.2 Create new private repository from template
 
 Open https://github.com/esri/arcgis-gitops URL in a web browser, click on `Use this template` green button, and select "Create a new repository" from the dropdown menu.
 
@@ -27,7 +27,7 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 | ![Create repository](images/getting-started-aws/create-repository.png "Create repository")
 |-|
 
-## Step 2: Create IAM User and S3 Bucket for Terraform Backend
+## Step 2: Create IAM User, IAM policies, and S3 Bucket for Terraform Backend
 
 This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
 
@@ -64,19 +64,7 @@ Output:
 You can now run: /usr/local/bin/aws --version
 ```
 
-### 2.3 Install the Session Manager plugin for the AWS CLI
-
-Run the following commands in the codespace terminal:
-
-```bash
-curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
-```
-
-```bash
-sudo dpkg -i session-manager-plugin.deb
-```
-
-### 2.4 Configure the AWS CLI
+### 2.3 Configure the AWS CLI
 
 Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
@@ -84,7 +72,7 @@ Run the following commands and enter the AWS account administrator's access keys
 aws configure
 ```
 
-### 2.5 Create gitops-demo IAM user for the GitHub Actions workflows
+### 2.4 Create gitops-demo IAM user for the GitHub Actions workflows
 
 Run the following command in the codespace terminal:
 
@@ -106,7 +94,7 @@ Output:
 }
 ```
 
-### 2.6 Create access keys for gitops-demo IAM user
+### 2.5 Create access keys for gitops-demo IAM user
 
 ```bash
 aws iam create-access-key --user-name gitops-demo
@@ -128,7 +116,7 @@ Output:
 
 Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user.
 
-### 2.7 Create an S3 bucket for Terraform backend
+### 2.6 Create an S3 bucket for Terraform backend
 
 Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
 
@@ -144,7 +132,9 @@ Output:
 }
 ```
 
-### 2.8 Create IAM policies for the workflows and attach them to the IAM user
+### 2.7 Create IAM policies for the workflows
+
+Create IAM policies for aws/arcgis-site-core template workflows:
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -162,7 +152,7 @@ aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcG
 aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws-destroy workflow" 
 ```
 
-### 2.9 Attach the policies to the IAM user
+### 2.8 Attach the policies to the IAM user
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
