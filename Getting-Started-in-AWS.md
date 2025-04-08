@@ -190,7 +190,7 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 
 * Click on "New repository variable" button, enter `AWS_DEFAULT_REGION` into the "Name" field, enter the AWS region ID into the "Value" field, and click "Add variable" button.
 
-* Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the Terraform backend S3 bucket name.
+* Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the name of Terraform backend S3 bucket created at the step 2.6.
 
 | ![Create secrets and variables](images/getting-started-aws/actions-secrets-and-variables.png "Create secrets and variables")
 |-|
