@@ -265,6 +265,10 @@ git push origin main
 
 ### 4.2 List the available workflows in the repository
 
+Ensure that the workflows are enabled and available in the repository. You can list the available workflows using the GitHub CLI or by clicking on "Actions" tab in the repository.
+
+Run the following command in the codespace terminal:
+
 ```bash
 gh workflow list
 ```
