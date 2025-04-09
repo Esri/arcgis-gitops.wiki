@@ -15,7 +15,8 @@ Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
-* ArcGIS Online user account credentials (required to download installation media from [MyEsri](https://my.esri.com))
+* (For Windows and Linux platforms) ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
+* (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
 
 ## Step 1: Create Private GitHub Repository
 
@@ -212,17 +213,18 @@ This step configures and validates secrets and variables in the repository setti
 Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
 * Click on "New repository secret" button, enter `AWS_ACCESS_KEY_ID` into the "Name" field, enter the gitops-demo user's AWS access key ID into the "Value" field, and click "Add secret" button.
-
 * Add `AWS_SECRET_ACCESS_KEY` secret with the gitops-demo user's AWS secret access key.
-
 * Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
-
 * Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
+
+For ArcGIS Enterprise on Kubernetes:
+
+* Add `CONTAINER_REGISTRY_USER` secret with Docker Hub user name.
+* Add `CONTAINER_REGISTRY_PASSWORD` secret with Docker Hub user password.
 
 Switch the "Secrets"/"Variables" tab to "Variables".
 
 * Click on "New repository variable" button, enter `AWS_DEFAULT_REGION` into the "Name" field, enter the AWS region ID into the "Value" field, and click "Add variable" button.
-
 * Add `TERRAFORM_BACKEND_S3_BUCKET` variable with the name of Terraform backend S3 bucket created at the step 2.6.
 
 | ![Create secrets and variables](images/getting-started-aws/actions-secrets-and-variables.png "Create secrets and variables")
