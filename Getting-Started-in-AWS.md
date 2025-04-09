@@ -1,15 +1,20 @@
-This walkthrough will guide you through the process of provisioning core resources for ArcGIS Enterprise Site in Amazon Web Services public cloud using GitHub Actions.
+This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Amazon Web Services (AWS) public cloud. In particular, the walkthrough will:
+
+1. Create a private GitHub repository for the site
+2. Create IAM User, IAM policies, and S3 bucket for Terraform backend
+3. Configure the private GitHub repository settings
+4. Provision core AWS resources for the site
 
 The walkthrough uses [aws/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core) template.
 
-Duration: about 30 minutes
+Duration: about 1 hour
 
 ## Prerequisites
 
 Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create S3 buckets and IAM users (AmazonS3FullAccess and IAMFullAccess policies)
+* Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
 * ArcGIS Online user account credentials (required to download installation media from [MyEsri](https://my.esri.com))
 
 ## Step 1: Create Private GitHub Repository
@@ -17,6 +22,8 @@ Before you begin, you need to have the following resources and accounts:
 This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
 ### 1.1 Log in to the GitHub.com account
+
+Open [GitHub.com](https://github.com) URL in a web browser and log in to your GitHub.com account.
 
 ### 1.2 Create new private repository from template
 
@@ -74,6 +81,8 @@ aws configure
 
 ### 2.4 Create gitops-demo IAM user for the GitHub Actions workflows
 
+Create gitops-demo IAM user for the GitHub Actions workflows. The user will be used by the workflows to create and manage AWS resources.
+
 Run the following command in the codespace terminal:
 
 ```bash
@@ -95,6 +104,8 @@ Output:
 ```
 
 ### 2.5 Create access keys for gitops-demo IAM user
+
+Create access keys for the gitops-demo IAM user. The access keys will be used by the workflows to authenticate with AWS.
 
 ```bash
 aws iam create-access-key --user-name gitops-demo
@@ -118,6 +129,8 @@ Note the `AccessKeyId` and `SecretAccessKey` values for the gitops-demo IAM user
 
 ### 2.6 Create an S3 bucket for Terraform backend
 
+Create a private S3 bucket for Terraform backend. The bucket will be used by the workflows to store Terraform state files.
+
 Run the following command replacing `<bucket name>` with a globally unique name and `<region ID>` with the AWS region ID:
 
 ```bash
@@ -133,6 +146,8 @@ Output:
 ```
 
 ### 2.7 Create IAM policies for the workflows
+
+The workflows require IAM policies to allow the gitops-demo IAM user to create and manage AWS resources. The policies are defined in the `aws/iam-policies` directory of the repository.
 
 Create IAM policies for aws/arcgis-site-core template workflows:
 
@@ -152,7 +167,17 @@ aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcG
 aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file://ArcGISSiteCoreDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws-destroy workflow" 
 ```
 
+```bash
+aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file://ArcGISSiteK8sCluster.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-k8s-cluster-aws workflow"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-k8s-cluster-aws-destroy workflow"
+```
+
 ### 2.8 Attach the policies to the IAM user
+
+The policies created in the previous step need to be attached to the gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -168,6 +193,14 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
+```
+
+```bash
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster --user-name gitops-demo
+```
+
+```bash
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sClusterDestroy --user-name gitops-demo
 ```
 
 ## Step 3: Configure GitHub Repository Settings
@@ -202,7 +235,7 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 | ![Run validate-settings-aws workflow](images/getting-started-aws/run-validate-settings-aws.png "Run validate-settings-aws workflow")
 |-|
 
-## Step 4: Provision the AWS Resources
+## Step 4: Provision Core AWS Resources for the Site
 
 This step runs "site-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise site.
 
@@ -252,7 +285,25 @@ validate-settings-azure           active  134658439
 
 ### 4.3 Run site-core-aws workflow
 
+Run GitHub Actions workflow site-core-aws to create networking, storage, and identity AWS resource shared across multiple deployments of an ArcGIS Enterprise site.
+
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 4.4 Run site-automation-chef-aws workflow
+
+Run GitHub Actions workflow site-automation-chef-aws to create resources required for ArcGIS Enterprise deployments configuration management using Chef Cookbooks for ArcGIS.
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+> This step is not required for AcrGIS Enterprise on Kubernetes deployments.
+
+### 4.5 Run site-k8s-cluster-aws workflow
+
+Run GitHub Actions workflow site-k8s-cluster-aws to deploy an Amazon EKS cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.  
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+> This step is not required for ArcGIS Enterprise on Windows and Linux deployments.
 
 ## Conclusion
 
