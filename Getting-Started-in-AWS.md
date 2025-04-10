@@ -39,7 +39,7 @@ Select the repository owner, enter "gitops-demo" as repository name and "Getting
 
 ## Step 2: Create IAM User, IAM policies, and S3 Bucket for Terraform Backend
 
-This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the workflows.
+This step installs AWS CLI in a GitHub codespace workspace and uses it to create an IAM user and a private S3 bucket for Terraform backend that will be used by the GitHub Actions workflows.
 
 ### 2.1 Create a codespace workspace in the new repository
 
@@ -82,7 +82,7 @@ Run the following commands and enter the AWS account administrator's access keys
 aws configure
 ```
 
-### 2.4 Create gitops-demo IAM user for the GitHub Actions workflows
+### 2.4 Create gitops-demo IAM user for the workflows
 
 Create gitops-demo IAM user for the GitHub Actions workflows. The user will be used by the workflows to create and manage AWS resources.
 
@@ -152,7 +152,7 @@ Output:
 
 The workflows require IAM policies to allow the gitops-demo IAM user to create and manage AWS resources. The policies are defined in the `aws/iam-policies` directory of the repository.
 
-Create IAM policies for aws/arcgis-site-core template workflows:
+Change the current directory and create the IAM policies:
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -180,7 +180,7 @@ aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-documen
 
 ### 2.8 Attach the policies to the IAM user
 
-Attach the policies required for running the GitHub Actions workflows used by this walkthrough to gitops-demo IAM user.
+Attach the policies required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -200,7 +200,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 3: Configure GitHub Repository Settings
 
-This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve AWS and ArcGIS Online credentials and other properties.
+This step configures and validates secrets and variables in the repository settings used by the workflows to retrieve AWS and ArcGIS Online credentials and other properties.
 
 ### 3.1 Configure secrets and variables for GitHub Actions in the repository settings
 
