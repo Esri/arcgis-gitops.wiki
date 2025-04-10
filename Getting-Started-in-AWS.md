@@ -150,9 +150,7 @@ Output:
 
 ### 2.7 Create IAM policies for the workflows
 
-The workflows require IAM policies to allow the gitops-demo IAM user to create and manage AWS resources. The policies are defined in the `aws/iam-policies` directory of the repository.
-
-Change the current directory and create the IAM policies:
+Create TerraformBackend, ArcGISSiteCore, ArcGISSiteCoreDestroy, ArcGISSiteK8sCluster, and ArcGISSiteK8sClusterDestroy IAM policies using the JSON files from `aws/iam-policies` directory of the repository.
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -171,11 +169,11 @@ aws iam create-policy --policy-name ArcGISSiteCoreDestroy --policy-document file
 ```
 
 ```bash
-aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file://ArcGISSiteK8sCluster.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-k8s-cluster-aws workflow"
+aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file://ArcGISSiteK8sCluster.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws workflow"
 ```
 
 ```bash
-aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis-enterprise --description "The policy for site-k8s-cluster-aws-destroy workflow"
+aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws-destroy workflow"
 ```
 
 ### 2.8 Attach the policies to the IAM user
