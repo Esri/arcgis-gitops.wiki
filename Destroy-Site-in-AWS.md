@@ -105,6 +105,8 @@ This step will delete the IAM user, IAM policies, and S3 bucket for Terraform ba
 
 Delete the IAM user gitops-demo created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
 
+First, attempting access keys and policies attached to the user.
+
 List policies attached to gitops-demo user:
 
 ```bash
@@ -115,6 +117,18 @@ Detach all the listed IAM policies from gitops-demo user:
 
 ```bash
 aws iam detach-user-policy --policy-arn <policy arn> --user-name gitops-demo
+```
+
+List the access keys of gitops-demo user:
+
+```bash
+aws iam list-access-keys --user-name gitops-demo
+```
+
+Delete the access keys of gitops-demo user:
+
+```bash
+aws iam delete-access-key --user-name gitops-demo --access-key-id <access key id>
 ```
 
 Delete the IAM user:
