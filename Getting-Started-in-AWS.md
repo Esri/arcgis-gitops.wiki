@@ -1,13 +1,15 @@
-This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Amazon Web Services (AWS) public cloud. In particular, the walkthrough will:
+This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Amazon Web Services (AWS) public cloud.
+
+In particular, the walkthrough will:
 
 1. Create a private GitHub repository for the site
-2. Create IAM User, IAM policies, and S3 bucket for Terraform backend
+2. Create IAM user, IAM policies, and S3 bucket for Terraform backend
 3. Configure the private GitHub repository settings
 4. Provision core AWS resources for the site
 
 The walkthrough uses [aws/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core) template.
 
-Duration: about 1 hour
+Duration: about 30 minutes
 
 ## Prerequisites
 
@@ -178,7 +180,7 @@ aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-documen
 
 ### 2.8 Attach the policies to the IAM user
 
-The policies created in the previous step need to be attached to the gitops-demo IAM user.
+Attach the policies required for running the GitHub Actions workflows used by this walkthrough to gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -193,15 +195,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 ```
 
 ```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
-```
-
-```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster --user-name gitops-demo
-```
-
-```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sClusterDestroy --user-name gitops-demo
 ```
 
 ## Step 3: Configure GitHub Repository Settings
