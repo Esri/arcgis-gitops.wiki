@@ -249,12 +249,10 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Change "arcgis_version" value to "11.4".
-  
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
-
 * Set "deployment_fqdn" property to the ArcGIS Server deployment fully qualified domain name.
-
 * Set "admin_username", "admin_password", and "admin_email" to the ArcGIS Server administrator account properties.
+* Set "server_role" property to "".
 
 > The workflows link '~/config/' paths to the repository's '/config/' directory.
 
