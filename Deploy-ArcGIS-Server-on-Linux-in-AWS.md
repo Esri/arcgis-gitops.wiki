@@ -214,7 +214,7 @@ Change "arcgis_version" value to "11.4".
 
 ### 3.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager
 
-Upload the SSL certificate files to the config/certificates directory in the workspace.
+Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files.
 
@@ -248,7 +248,7 @@ Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the edito
 
 ### 3.4 Update application.tfvars.json file
 
-Upload the ArcGIS Server 11.4 authorization file to the "config/authorization/11.4" directory in the codespace workspace.
+Upload the ArcGIS Server 11.4 authorization file to the "/workspaces/gitops-demo/config/authorization/11.4" directory in the codespace workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
