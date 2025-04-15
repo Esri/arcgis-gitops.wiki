@@ -32,7 +32,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
-| ![Create codespace](images/getting-started/create-codespace.png "Create codespace")
+| ![Create codespace](images/arcgis-server-linux-aws/create-codespace.png "Create codespace")
 |-|
 
 > Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
@@ -309,7 +309,7 @@ Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
-| ![Run server-linux-aws-infrastructure workflow](images/getting-started/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
+| ![Run server-linux-aws-infrastructure workflow](images/arcgis-server-linux-aws/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
 |-|
 
 After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
@@ -330,7 +330,7 @@ The ArcGIS Server deployment will be accessible at the deployment FQDN `https://
 
 Run "server-linux-aws-test" workflow.
 
-| ![Workflow runs](images/getting-started/server-linux-aws-workflow-runs.png "Workflow runs")
+| ![Workflow runs](images/arcgis-server-linux-aws/server-linux-aws-workflow-runs.png "Workflow runs")
 |-|
 
 ### 4.5 Backup the deployment
