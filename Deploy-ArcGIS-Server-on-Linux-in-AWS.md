@@ -63,7 +63,7 @@ Output:
 You can now run: /usr/local/bin/aws --version
 ```
 
-### 1.5 Configure the AWS CLI
+### 1.4 Configure the AWS CLI
 
 Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
