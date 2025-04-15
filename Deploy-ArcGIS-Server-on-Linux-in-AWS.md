@@ -200,6 +200,8 @@ This step updates the configuration files used by the workflows.
 
 ### 3.1 Update image.vars.json file
 
+Update config/aws/arcgis-server-linux/image.vars.json config file to specify the ArcGIS Server version and patches to be installed.
+
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
 Change "arcgis_version" value to "11.4" and "arcgis_server_patches" array to `["ArcGIS-114-S-SA-Patch-linux.tar"]`.
@@ -224,7 +226,9 @@ Change "arcgis_version" value to "11.4" and "arcgis_server_patches" array to `["
 
 ### 3.2 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files to the "config/certificates" folder in the workspace.
+Copy the SSL certificate files to the config/certificates directory in the workspace.
+
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files.
 
 Run the following command in the codespace Terminal replacing arcgis-server.crt, arcgis-server.key, and arcgis-server.ca-bundle by the uploaded file names:
 
@@ -255,6 +259,8 @@ Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the edito
 * Replace the "ssl_certificate_arn" property by the imported SSL certificate ARN.
 
 ### 3.4 Update application.tfvars.json file
+
+Copy the ArcGIS Server 11.4 authorization file to "11.4" subdirectory of the "config/authorization" directory in the workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
