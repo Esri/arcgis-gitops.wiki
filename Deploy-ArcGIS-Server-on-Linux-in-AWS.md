@@ -147,6 +147,12 @@ aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-docu
 
 ### 2.4 Attach the policies to the IAM user
 
+Attach the policies required for running the workflows used by this walkthrough to gitops-demo IAM user.
+
+```bash
+export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+```
+
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication --user-name gitops-demo
 ```
