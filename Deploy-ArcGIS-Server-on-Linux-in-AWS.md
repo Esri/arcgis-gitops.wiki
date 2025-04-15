@@ -15,16 +15,17 @@ Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS.md) walkthrough f
 
 You will need the following resources and accounts:
 
-* GitHub.com user account.
-* Software authorization file for ArcGIS Server 11.4.
-* Domain name for the ArcGIS Server site.
-* SSL/TLS certificate for the ArcGIS Server site domain name.
+* GitHub.com user account
+* Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
+* Software authorization file for ArcGIS Server 11.4
+* Domain name for the ArcGIS Server site
+* SSL/TLS certificate for the ArcGIS Server site domain name
 
-## Step 1: Create Codespace
+## Step 1: Create and Configure a Codespace Workspace
 
-This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
+This step creates a codespace workspace in the "gitops-demo" repository, installs AWS CLI v2, and configures it with the AWS account access keys.
 
-### 1.1 Log in to your GitHub.com account
+### 1.1 Log in to GitHub.com account
 
 Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository form the "Your repositories" list.
 
