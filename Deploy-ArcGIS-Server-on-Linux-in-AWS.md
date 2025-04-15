@@ -254,7 +254,7 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 * Set "admin_username", "admin_password", and "admin_email" to the ArcGIS Server administrator account properties.
 * Set "server_role" property to "".
 
-> The workflows link '~/config/' paths to the repository's '/config/' directory.
+> The workflows link '~/config/' paths to the repository's 'config/' directory.
 
 ### 3.5 Update backup.tfvars.json and restore.tfvars.json files
 
