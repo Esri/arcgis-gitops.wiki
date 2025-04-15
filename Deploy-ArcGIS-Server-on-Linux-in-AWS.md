@@ -11,7 +11,7 @@ Before you begin this walkthrough:
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
 * The core resources for the ArcGIS Enterprise site must be provisioned in the AWS account.
 
-Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS.md) walkthrough for detailed instructions.
+Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for detailed instructions.
 
 You will need the following resources and accounts:
 
@@ -36,7 +36,7 @@ In the "gitops-demo" repository, click the green "Code" button, switch to the "C
 | ![Create codespace](images/arcgis-server-linux-aws/create-codespace.png "Create codespace")
 |-|
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
+> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
 
 ### 1.3 Install AWS CLI v2 in the codespace
 
