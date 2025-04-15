@@ -242,7 +242,7 @@ Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the edito
 
 ### 3.4 Update application.tfvars.json file
 
-Upload the ArcGIS Server 11.4 authorization file to "11.4" subdirectory of the "config/authorization" directory in the workspace.
+Upload the ArcGIS Server 11.4 authorization file to the "config/authorization/11.4" directory in the codespace workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
@@ -253,6 +253,7 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 * Set "deployment_fqdn" property to the ArcGIS Server deployment fully qualified domain name.
 * Set "admin_username", "admin_password", and "admin_email" to the ArcGIS Server administrator account properties.
 * Set "server_role" property to "".
+* Set "portal_password", "portal_username", and "portal_url" properties to `null`.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
