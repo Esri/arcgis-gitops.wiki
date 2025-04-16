@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment of a standalone highly available ArcGIS Server in Amazon Web Services (AWS) using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment of a standalone highly available ArcGIS Server on Red Hat Enterprise Linux operating system in Amazon Web Services (AWS) using GitHub Actions.
 
 The walkthrough uses [aws/arcgis-server-linux](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-server-linux) template.
 
