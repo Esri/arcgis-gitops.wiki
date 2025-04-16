@@ -9,6 +9,17 @@ In particular, the walkthrough will:
 
 Duration: about 30 minutes
 
+## Prerequisites
+
+Before you begin this walkthrough:
+
+* Destroy the all the deployments in the ArcGIS Enterprise site.
+
+You will need the following resources and accounts:
+
+* GitHub.com user account
+* Access keys of an AWS user with permissions to delete IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
+
 ## Step 1. Create and configure a codespace workspace
 
 This step will create a codespace workspace in the private GitHub repository and configure it to use AWS CLI to destroy the resources created by [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.

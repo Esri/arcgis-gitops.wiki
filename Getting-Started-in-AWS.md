@@ -150,7 +150,7 @@ Output:
 
 ### 2.7 Create IAM policies for the workflows
 
-Create TerraformBackend, ArcGISSiteCore, ArcGISSiteCoreDestroy, ArcGISSiteK8sCluster, and ArcGISSiteK8sClusterDestroy IAM policies using the JSON files from `aws/iam-policies` directory of the repository.
+Create IAM policies using the JSON files from `aws/iam-policies` directory of the repository.
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -158,6 +158,22 @@ cd /workspaces/gitops-demo/aws/iam-policies
 
 ```bash
 aws iam create-policy --policy-name TerraformBackend --policy-document file://TerraformBackend.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for Terraform S3 backend"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise applications management workflows"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISEnterpriseDestroy --policy-document file://ArcGISEnterpriseDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for destroying resources created by ArcGIS Enterprise infrastructure and application management workflows"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise infrastructure management workflows"
 ```
 
 ```bash
@@ -174,6 +190,10 @@ aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file:
 
 ```bash
 aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws-destroy workflow"
+```
+
+```bash
+aws iam create-policy --policy-name ArcGISEnterpriseK8s --policy-document file://ArcGISEnterpriseK8s.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise on Kubernetes workflows"
 ```
 
 ### 2.8 Attach the policies to the IAM user

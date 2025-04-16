@@ -127,25 +127,7 @@ validate-settings-aws             active  134658438
 validate-settings-azure           active  134658439
 ```
 
-### 2.3 Create IAM policies for the workflows and attach them to the IAM user
-
-```bash
-cd /workspaces/gitops-demo/aws/iam-policies
-```
-
-```bash
-aws iam create-policy --policy-name ArcGISEnterpriseApplication --policy-document file://ArcGISEnterpriseApplication.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise applications management workflows"
-```
-
-```bash
-aws iam create-policy --policy-name ArcGISEnterpriseImage --policy-document file://ArcGISEnterpriseImage.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for creating EC2 AMIs for ArcGIS Enterprise deployments"
-```
-
-```bash
-aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-document file://ArcGISEnterpriseInfrastructure.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise infrastructure management workflows"
-```
-
-### 2.4 Attach the policies to the IAM user
+### 2.3 Attach the policies to the IAM user
 
 Attach the policies required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
@@ -164,8 +146,6 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
-
-### 2.5 List the attached policies for the IAM user
 
 ```bash
 aws iam list-attached-user-policies --user-name gitops-demo
