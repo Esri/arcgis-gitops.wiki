@@ -177,6 +177,10 @@ aws iam create-policy --policy-name ArcGISEnterpriseInfrastructure --policy-docu
 ```
 
 ```bash
+aws iam create-policy --policy-name ArcGISEnterpriseK8s --policy-document file://ArcGISEnterpriseK8s.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise on Kubernetes workflows"
+```
+
+```bash
 aws iam create-policy --policy-name ArcGISSiteCore --policy-document file://ArcGISSiteCore.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-core-aws workflow"
 ```
 
@@ -190,10 +194,6 @@ aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file:
 
 ```bash
 aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws-destroy workflow"
-```
-
-```bash
-aws iam create-policy --policy-name ArcGISEnterpriseK8s --policy-document file://ArcGISEnterpriseK8s.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for ArcGIS Enterprise on Kubernetes workflows"
 ```
 
 ### 2.8 Attach the policies to the IAM user
