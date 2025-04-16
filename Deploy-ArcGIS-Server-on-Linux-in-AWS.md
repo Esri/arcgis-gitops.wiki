@@ -16,7 +16,7 @@ Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for 
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
+* Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization file for ArcGIS Server 11.4
 * Domain name for the ArcGIS Server site
 * SSL/TLS certificate for the ArcGIS Server site domain name
