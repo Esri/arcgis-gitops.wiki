@@ -798,25 +798,6 @@ aws s3 rm s3://<bucket name> --recursive
 aws s3api delete-bucket --bucket <bucket name>
 ```
 
-List the AMIs of the site.
-
-```bash
-aws ec2 describe-images --filters "Name=tag:ArcGISSiteId,Values=arcgis" --query 'Images[*].{ImageId:ImageId, Name:Name}' --output text
-```
-
-Output:
-
-```text
-ami-0e273f4e36c0dfc9c   arcgis-server-11.4-rhel8-202412240027
-ami-092804e0f05f7e003   arcgis-server-11.4-rhel8-202412231921
-```
-
-Deregister the AMIs:
-
-```bash
-aws ec2 deregister-image --image-id <value>
-```
-
 ## Conclusion
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
