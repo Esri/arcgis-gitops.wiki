@@ -93,7 +93,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Enable workflows"
+git commit -m "Enable arcgis-server-linux workflows"
 ```
 
 ```bash
