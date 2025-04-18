@@ -230,7 +230,7 @@ Open config/aws/arcgis-enterprise-base-linux/infrastructure.tfvars.json file in 
 
 Upload the ArcGIS Server and Portal for ArcGIS 11.4 authorization files to the "/workspaces/gitops-demo/config/authorization/11.4" directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files and click "Open" button to upload the files to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
 Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the editor and update the following properties:
 
@@ -306,7 +306,7 @@ Run "enterprise-base-linux-backup" workflow.
 
 ### 4.6 Open the deployment's CloudWatch dashboard
 
-Sign in to the [AWS Console](https://aws.amazon.com/console/) and open URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-base-linux in a web browser.
+Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-base-linux in a web browser.
 
 ## Conclusion
 
