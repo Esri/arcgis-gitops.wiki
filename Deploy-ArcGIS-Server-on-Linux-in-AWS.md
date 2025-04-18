@@ -31,7 +31,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 ### 1.2 Create a codespace workspace in the new repository
 
-In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/arcgis-server-linux-aws/create-codespace.png "Create codespace")
 |-|
@@ -279,6 +279,8 @@ This step runs the workflows [build ArcGIS Server AMI](https://github.com/Esri/a
 
 Run "server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Server deployment.
 
+Wait for the workflow to complete.
+
 ### 4.2 Provision AWS Resources for the ArcGIS Server deployment
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
@@ -298,7 +300,7 @@ Create a CNAME record for the load balancer DNS name in the DNS server managing 
 
 Run "server-linux-aws-application" workflow to configure the ArcGIS Server deployment.
 
-The ArcGIS Server deployment will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
+After the workflow run is complete, the ArcGIS Server deployment will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
 ### 4.4 Test the deployment
 

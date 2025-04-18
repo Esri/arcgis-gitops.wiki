@@ -9,7 +9,7 @@ Duration: about 15 minutes
 Before you begin this walkthrough:
 
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* A standalone highly available ArcGIS Server on Red Hat Enterprise Linux operating system must be deployed in the site using [Deploy ArcGIS Server on Linux in AWS](Deploy-ArcGIS-Server-on-Linux-in-AWS) walkthrough.
+* A standalone highly available ArcGIS Server on Linux operating system must be deployed in the site using [Deploy ArcGIS Server on Linux in AWS](Deploy-ArcGIS-Server-on-Linux-in-AWS) walkthrough.
 
 You will need the following resources and accounts:
 
@@ -26,7 +26,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 ### 1.2 Create a codespace workspace in the new repository
 
-In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
 > Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
 

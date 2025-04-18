@@ -31,7 +31,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 ### 1.2 Create a codespace workspace in the new repository
 
-In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/arcgis-enterprise-base-linux-aws/create-codespace.png "Create codespace")
 |-|
@@ -277,6 +277,8 @@ This step runs the workflows [build base ArcGIS Enterprise AMI](https://github.c
 
 Run "enterprise-base-linux-image" workflow that creates EC2 AMI for the base ArcGIS Enterprise deployment.
 
+Wait for the workflow run to complete.
+
 ### 4.2 Provision AWS Resources for the base ArcGIS Enterprise deployment
 
 Run "enterprise-base-linux-infrastructure" workflow that creates AWS resources for the base ArcGIS Enterprise deployment.
@@ -293,7 +295,7 @@ Create a CNAME record for the load balancer DNS name in the DNS server managing 
 
 Run "enterprise-base-linux-application" workflow to configure the base ArcGIS Enterprise deployment.
 
-The base ArcGIS Enterprise deployment will be accessible at `https://<deployment FQDN>/portal`.
+After the workflow run is complete, the base ArcGIS Enterprise deployment will be accessible at `https://<deployment FQDN>/portal`.
 
 ### 4.4 Test the deployment
 
