@@ -222,9 +222,8 @@ Output:
 
 Open config/aws/arcgis-enterprise-base-linux/infrastructure.tfvars.json file in the editor and update the following properties:
 
-* Set "alb_deployment_id" property to `null`.
-* Set "deployment_fqdn" property to the base ArcGIS Enterprise deployment fully qualified domain name.
-* Replace the "ssl_certificate_arn" property by the imported SSL certificate ARN.
+* Replace the "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
+* Replace the "ssl_certificate_arn" property value by the imported SSL certificate ARN.
 
 ### 3.4 Update application.tfvars.json file
 
@@ -237,8 +236,8 @@ Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the
 * Change "arcgis_version" value to "11.4".
 * Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<server authorization file name>"`.
-* Set "deployment_fqdn" property to the ArcGIS Enterprise deployment fully qualified domain name.
-* Set "admin_username", "admin_password", "admin_full_name", "admin_description", "admin_email", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
+* Replace "deployment_fqdn" property to the ArcGIS Enterprise deployment fully qualified domain name.
+* Replace "admin_username", "admin_password", "admin_full_name", "admin_description", "admin_email", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
