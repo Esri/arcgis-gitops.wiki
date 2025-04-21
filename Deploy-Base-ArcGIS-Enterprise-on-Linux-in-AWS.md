@@ -112,34 +112,7 @@ git commit -m "Enable arcgis-enterprise-base-linux workflows"
 git push origin main
 ```
 
-### 2.2 List the available workflows in the repository
-
-```bash
-gh workflow list
-```
-
-Output:
-
-```text
-NAME                                 STATE   ID       
-enterprise-base-linux-application    active  134673774
-enterprise-base-linux-backup         active  134673775
-enterprise-base-linux-destroy        active  134673776
-enterprise-base-linux-image          active  134673777
-enterprise-base-linux-infrastructure active  134673778
-enterprise-base-linux-restore        active  134673779
-enterprise-base-linux-test           active  134673780
-site-automation-chef-aws-destroy     active  134673781
-site-automation-chef-aws             active  134673782
-site-core-aws-destroy                active  134673783
-site-core-aws                        active  134673784
-site-k8s-cluster-aws-destroy         active  134673785
-site-k8s-cluster-aws                 active  134673786
-validate-settings-aws                active  134658438
-validate-settings-azure              active  134658439
-```
-
-### 2.3 Attach the policies to the IAM user
+### 2.2 Attach the policies to the IAM user
 
 Attach the policies required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
@@ -157,39 +130,6 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
-```
-
-```bash
-aws iam list-attached-user-policies --user-name gitops-demo
-```
-
-Output:
-
-```json
-{
-    "AttachedPolicies": [
-        {
-            "PolicyName": "ArcGISEnterpriseInfrastructure",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISEnterpriseInfrastructure"
-        },
-        {
-            "PolicyName": "ArcGISEnterpriseApplication",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISEnterpriseApplication"
-        },
-        {
-            "PolicyName": "ArcGISEnterpriseImage",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISEnterpriseImage"
-        },
-        {
-            "PolicyName": "TerraformBackend",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/TerraformBackend"
-        },
-        {
-            "PolicyName": "ArcGISSiteCore",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISSiteCore"
-        }
-    ]
-}
 ```
 
 ## Step 3: Update Config Files
@@ -239,7 +179,7 @@ Open config/aws/arcgis-enterprise-base-linux/infrastructure.tfvars.json file in 
 
 ### 3.4 Update application.tfvars.json file
 
-Upload the ArcGIS Server and Portal for ArcGIS 11.4 authorization files to the "/workspaces/gitops-demo/config/authorization/11.4" directory in the codespace workspace.
+Upload the ArcGIS Server and Portal for ArcGIS 11.4 authorization files to the "config/authorization/11.4/" directory in the codespace workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
