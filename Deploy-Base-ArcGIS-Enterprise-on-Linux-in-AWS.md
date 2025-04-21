@@ -227,13 +227,13 @@ This step runs the workflows [build base ArcGIS Enterprise AMI](https://github.c
 
 ### 4.1 Build base ArcGIS Enterprise AMI
 
-Run "enterprise-base-linux-image" workflow that creates EC2 AMI for the base ArcGIS Enterprise deployment.
+Run "enterprise-base-linux-aws-image" workflow that creates EC2 AMI for the base ArcGIS Enterprise deployment.
 
 Wait for the workflow run to complete.
 
 ### 4.2 Provision AWS Resources for the base ArcGIS Enterprise deployment
 
-Run "enterprise-base-linux-infrastructure" workflow that creates AWS resources for the base ArcGIS Enterprise deployment.
+Run "enterprise-base-linux-aws-infrastructure" workflow that creates AWS resources for the base ArcGIS Enterprise deployment.
 
 After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
 
@@ -245,17 +245,17 @@ Create a CNAME record for the load balancer DNS name in the DNS server managing 
 
 ### 4.3 Configure the base ArcGIS Enterprise deployment
 
-Run "enterprise-base-linux-application" workflow to configure the base ArcGIS Enterprise deployment.
+Run "enterprise-base-linux-aws-application" workflow to configure the base ArcGIS Enterprise deployment.
 
 After the workflow run is complete, the base ArcGIS Enterprise deployment will be accessible at `https://<deployment FQDN>/portal`.
 
 ### 4.4 Test the deployment
 
-Run "enterprise-base-linux-test" workflow.
+Run "enterprise-base-linux-aws-test" workflow.
 
-### Apply workaround for BUG-000171297
+### 4.5 Apply workaround for BUG-000171297
 
-The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-linux-backup" and "enterprise-base-linux-backup" workflow fails to run with Portal for ArcGIS 11.4 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
+The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-linux-aws-backup" and "enterprise-base-linux-aws-restore" workflow fails to run with Portal for ArcGIS 11.4 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
 
 Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory on the primary EC2 instance of the deployment.
 
@@ -283,15 +283,11 @@ Copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framewo
 cp /opt/arcgis/portal/framework/lib/azure-storage-file-datalake.jar /opt/arcgis/portal/tools/webgisdr/lib
 ```
 
-### 4.5 Backup the deployment
+### 4.6 Backup the deployment
 
-List the EC2 instances of the staging deployment:
+Run "enterprise-base-linux-aws-backup" workflow.
 
-
-
-Run "enterprise-base-linux-backup" workflow.
-
-### 4.6 Open the deployment's CloudWatch dashboard
+### 4.7 Open the deployment's CloudWatch dashboard
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-base-linux in a web browser.
 
