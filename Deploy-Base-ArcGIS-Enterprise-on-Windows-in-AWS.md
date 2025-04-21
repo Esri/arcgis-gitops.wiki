@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment of a standalone highly available base ArcGIS Enterprise on Red Hat Enterprise Windows operating system in Amazon Web Services (AWS) using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment of a standalone highly available base ArcGIS Enterprise on Windows Server 2022 operating system in Amazon Web Services (AWS) using GitHub Actions.
 
 The walkthrough uses [aws/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows) template.
 
