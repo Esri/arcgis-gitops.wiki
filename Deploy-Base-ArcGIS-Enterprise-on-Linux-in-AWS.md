@@ -64,7 +64,19 @@ Output:
 You can now run: /usr/local/bin/aws --version
 ```
 
-### 1.4 Configure the AWS CLI
+### 1.4 Install the Session Manager plugin for the AWS CLI
+
+Run the following commands in the codespace terminal:
+
+```bash
+curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "session-manager-plugin.deb"
+```
+
+```bash
+sudo dpkg -i session-manager-plugin.deb
+```
+
+### 1.5 Configure the AWS CLI
 
 Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
 
@@ -301,7 +313,41 @@ After the workflow run is complete, the base ArcGIS Enterprise deployment will b
 
 Run "enterprise-base-linux-test" workflow.
 
+### Apply workaround for BUG-000171297
+
+The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-linux-backup" and "enterprise-base-linux-backup" workflow fails to run with Portal for ArcGIS 11.4 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
+
+Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory on the primary EC2 instance of the deployment.
+
+List the EC2 instances of the deployment:
+
+```bash
+aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-linux"--query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+```
+
+Start an SSH session with the "arcgis/enterprise-base-linux/primary" EC2 instance using Session Manager:
+
+```bash
+aws ssm start-session --target <instance-id>
+```
+
+Output:
+
+```text
+Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+Copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory.
+
+```bash
+cp /opt/arcgis/portal/framework/lib/azure-storage-file-datalake.jar /opt/arcgis/portal/tools/webgisdr/lib
+```
+
 ### 4.5 Backup the deployment
+
+List the EC2 instances of the staging deployment:
+
+
 
 Run "enterprise-base-linux-backup" workflow.
 
