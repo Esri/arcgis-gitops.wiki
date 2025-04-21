@@ -16,7 +16,7 @@ Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for 
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
+* Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, EC2 instances, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, AmazonEC2ReadOnlyAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization files for ArcGIS Server and Portal for ArcGIS 11.4
 * Domain name for the ArcGIS Enterprise site
 * SSL/TLS certificate for the ArcGIS Enterprise site domain name
@@ -264,7 +264,7 @@ Before using these workflows, you need to copy the azure-storage-file-datalake.j
 List the EC2 instances of the deployment:
 
 ```bash
-aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-windows"--query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis" --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-windows" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
 
 Start an SSM session with the "arcgis/enterprise-base-windows/primary" EC2 instance using Session Manager:
@@ -279,7 +279,7 @@ Output:
 Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 ```
 
-Copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory.
+Run the following command in the SSM session to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory.
 
 ```bash
 Copy-Item "C:\Program Files\ArcGIS\Portal\framework\lib\azure-storage-file-datalake.jar" "C:\Program Files\ArcGIS\Portal\tools\webgisdr\lib"
