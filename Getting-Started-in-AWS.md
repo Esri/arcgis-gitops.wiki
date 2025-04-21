@@ -198,7 +198,7 @@ aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-documen
 
 ### 2.8 Attach the policies to the IAM user
 
-Attach the policies required for running the workflows used by this walkthrough to gitops-demo IAM user.
+Attach the policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
