@@ -265,7 +265,7 @@ List the EC2 instances of the deployment:
 aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-linux"--query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
 
-Start an SSH session with the "arcgis/enterprise-base-linux/primary" EC2 instance using Session Manager:
+Start an SSM session with the "arcgis/enterprise-base-linux/primary" EC2 instance using Session Manager:
 
 ```bash
 aws ssm start-session --target <instance-id>
