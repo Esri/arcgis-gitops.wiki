@@ -257,7 +257,7 @@ Run "enterprise-base-linux-aws-test" workflow.
 
 The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-linux-aws-backup" and "enterprise-base-linux-aws-restore" workflow fails to run with Portal for ArcGIS 11.4 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
 
-Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory on the primary EC2 instance of the deployment.
+Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework/lib directory into the tools/webgisdr/lib directory on the primary EC2 instance of the deployment.
 
 List the EC2 instances of the deployment:
 
