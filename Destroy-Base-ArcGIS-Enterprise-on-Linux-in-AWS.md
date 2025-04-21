@@ -118,4 +118,4 @@ git push origin main
 
 ## Conclusion
 
-This walkthrough demonstrated how to destroy a deployment of standalone highly available base ArcGIS Enterprise in AWS that was deployed with [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy--Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
+This walkthrough demonstrated how to destroy a deployment of standalone highly available base ArcGIS Enterprise in AWS that was deployed with [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
