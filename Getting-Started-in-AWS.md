@@ -323,6 +323,9 @@ Click on "Actions" tab in the repository, refresh the web page, select "site-k8s
 
 > This step is not required for ArcGIS Enterprise on Windows and Linux deployments.
 
+| ![arcgis-site-core template workflows](images/getting-started-aws/arcgis-site-core-workflows.png "arcgis-site-core template workflows")
+|-|
+
 ## Conclusion
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
