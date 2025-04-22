@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of destroying deployments of
 
 The walkthrough uses [aws/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-k8s) template.
 
-Duration: about 15 minutes
+Duration: about 10 minutes
 
 ## Prerequisites
 
@@ -14,7 +14,6 @@ Before you begin this walkthrough:
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to update IAM users (IAMFullAccess AWS managed IAM policy)
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -30,52 +29,6 @@ In the "gitops-demo" repository, click the green "Code" button, switch to the "C
 
 > Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
 
-### 1.3 Install AWS CLI v2 in the codespace
-
-In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
-
-```bash
-cd /tmp
-```
-
-```bash
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-```
-
-```bash
-unzip awscliv2.zip
-```
-
-```bash
-sudo ./aws/install
-```
-
-Output:
-
-```text
-You can now run: /usr/local/bin/aws --version
-```
-
-### 1.4 Configure the AWS CLI
-
-Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
-
-```bash
-aws configure
-```
-
-### 1.5 Attach policies to the IAM user
-
-Attach the policies required for running the workflows to gitops-demo IAM user.
-
-```bash
-export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
-```
-
-```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseK8sDestroy --user-name gitops-demo
-```
-
 ## Step 2: Destroy the ArcGIS Enterprise on Kubernetes Deployment
 
 This step cleans up the AWS resources used by the ArcGIS Enterprise on Kubernetes deployment.
@@ -88,7 +41,7 @@ Run "enterprise-k8s-aws-backup" workflow in the GitHub Actions tab of the reposi
 
 ### 2.2 Destroy the deployment
 
-Run "enterprise-k8s-aws-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
+Run the "enterprise-k8s-aws-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
 > Note that the workflow does not destroy the deployment's backups.
 
@@ -98,7 +51,7 @@ This step updates the configuration files in the "gitops-demo" repository to rem
 
 ### 3.1 Remove the deployment from the site index
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder and then on "aws" subfolder. Double-click on "site-index.json" file to open it in the editor.
+In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on "aws" subfolder. Double-click on "site-index.json" file to open it in the editor.
 
 Remove "arcgis-enterprise-k8s" entry from the "deployments" property array in `config/aws/site-index.json` file.
 
