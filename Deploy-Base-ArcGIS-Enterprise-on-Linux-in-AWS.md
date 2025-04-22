@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of initial deployment of a s
 
 The walkthrough uses [aws/arcgis-enterprise-base-linux](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-linux) template.
 
-Duration: about 2 hours
+Duration: about 3 hours
 
 ## Prerequisites
 
@@ -283,9 +283,16 @@ Run the following command in the SSM session to copy the azure-storage-file-data
 sudo cp /opt/arcgis/portal/framework/lib/azure-storage-file-datalake.jar /opt/arcgis/portal/tools/webgisdr/lib/
 ```
 
+```bash
+sudo chown arcgis:arcgis /opt/arcgis/portal/tools/webgisdr/lib/azure-storage-file-datalake.jar
+```
+
 ### 4.6 Backup the deployment
 
 Run "enterprise-base-linux-aws-backup" workflow.
+
+| ![arcgis-enterprise-base-linux template workflows](images/arcgis-enterprise-base-linux-aws/arcgis-enterprise-base-linux-workflows.png "arcgis-enterprise-base-linux template workflows")
+|-|
 
 ### 4.7 Open the deployment's CloudWatch dashboard
 
