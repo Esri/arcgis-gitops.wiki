@@ -217,9 +217,9 @@ Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the edito
 > The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
 > The primary administrator password must be at least eight characters in length. It must contain at least one alphabet letter (uppercase or lowercase), at least one digit, and at least one special character. All special characters are allowed.
 
-### 3.5 Update backup.tfvars.json and restore.tfvars.json config files
+### 3.5 Update backup.vars.json and restore.vars.json config files
 
-Change the "passcode" property value in backup.tfvars.json and restore.tfvars.json config files to a passcode that will be used when restoring the backup.
+Change the "passcode" property value in backup.vars.json and restore.vars.json config files to a passcode that will be used when restoring the backup.
 
 ### 3.6 Update site-index.json file
 
