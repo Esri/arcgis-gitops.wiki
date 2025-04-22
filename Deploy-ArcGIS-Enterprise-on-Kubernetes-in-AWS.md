@@ -123,7 +123,7 @@ Update config/aws/arcgis-enterprise-k8s/image.vars.json config file to specify t
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-Change "arcgis_version" value to "11.4".
+* Change "arcgis_version" value to "11.4".
 
 ### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
 
@@ -163,8 +163,10 @@ Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and
 The Helm Charts are used to deploy the ArcGIS Enterprise components in the Kubernetes cluster.
 Each ArcGIS Enterprise on Kubernetes version requires its own Helm Charts version.
 
+Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.4.2_193012.tgz to "aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" directory in the workspace.
+
 In the EXPLORER sidebar of the codespace window, navigate to
-"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and
+"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and
 select "Upload..." from the context menu. In the file selector dialog window navigate
 to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.4.2_193012.tgz
 file and click "Open" button to upload the file to the workspace.
@@ -200,6 +202,8 @@ cd /workspaces/arcgis-aks
 ```
 
 ### 3.4 Update organization.tfvars.json config file
+
+Upload the ArcGIS Enterprise on Kubernetes 11.4 authorization file to "config/authorization/11.4/" directory in the codespace workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.4" as the folder name. Right-click on the new "11.4" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
