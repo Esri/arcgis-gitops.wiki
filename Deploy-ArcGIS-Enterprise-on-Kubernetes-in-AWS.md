@@ -281,7 +281,7 @@ Run "enterprise-k8s-aws-backup" workflow.
 
 ### 4.6 Open the deployment's CloudWatch dashboard
 
-Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-k8s in a web browser.
+Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=enterprise-k8s in a web browser.
 
 ## Conclusion
 
