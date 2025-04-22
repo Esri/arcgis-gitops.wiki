@@ -58,7 +58,7 @@ You can now run: /usr/local/bin/aws --version
 
 ### 1.4 Configure the AWS CLI
 
-Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
+Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
 
 ```bash
 aws configure
@@ -86,7 +86,7 @@ Before destroying the deployment, it is recommended to create a backup of the de
 
 Run "enterprise-base-linux-aws-backup" workflow in the GitHub Actions tab of the repository with the main branch to backup the deployment.
 
-### 2.2 Destroy the base ArcGIS Enterprise deployment
+### 2.2 Destroy the deployment
 
 Run "enterprise-base-linux-aws-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
@@ -118,4 +118,4 @@ git push origin main
 
 ## Conclusion
 
-This walkthrough demonstrated how to destroy a deployment of standalone highly available base ArcGIS Enterprise in AWS that was deployed with [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
+This walkthrough demonstrated how to destroy a deployment of highly available base ArcGIS Enterprise on Linux in AWS that was deployed with [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
