@@ -285,8 +285,16 @@ Run the following command in the SSM session to copy the azure-storage-file-data
 sudo cp /opt/arcgis/portal/framework/lib/azure-storage-file-datalake.jar /opt/arcgis/portal/tools/webgisdr/lib/
 ```
 
+Run the following command in the SSM session to change the ownership of the copied file to arcgis user and group:
+
 ```bash
 sudo chown arcgis:arcgis /opt/arcgis/portal/tools/webgisdr/lib/azure-storage-file-datalake.jar
+```
+
+Exit the SSM session:
+
+```bash
+exit
 ```
 
 ### 4.6 Backup the deployment
