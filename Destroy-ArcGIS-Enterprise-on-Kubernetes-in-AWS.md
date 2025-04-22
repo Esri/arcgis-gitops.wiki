@@ -17,7 +17,7 @@ You will need the following resources and accounts:
 
 ## Step 1: Create and Configure a Codespace Workspace
 
-This step creates a codespace workspace in the "gitops-demo" repository, installs AWS CLI v2, and configures it with the AWS account access keys.
+This step creates a codespace workspace in the "gitops-demo" repository.
 
 ### 1.1 Log in to GitHub.com account
 
