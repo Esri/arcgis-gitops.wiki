@@ -291,7 +291,11 @@ Open config/azure/arcgis-enterprise-k8s/organization.tfvars.json file in the edi
 
 Change the "passcode" property value in backup.tfvars.json and restore.tfvars.json config files to a passcode that will be used when restoring the backup.
 
-### 5.5 Commit and push the changes to the repository
+### 5.5 Update site-index.json file
+
+Replace the "deployments" property value in config/azure/site-index.json file by `["arcgis-enterprise-k8s"]`.
+
+### 5.6 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -305,7 +309,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 5.6 Verify the site configuration
+### 5.7 Verify the site configuration
 
 Click on "Actions" tab in the repository, select "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
 

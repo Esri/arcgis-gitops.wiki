@@ -66,7 +66,7 @@ You can now run: /usr/local/bin/aws --version
 
 ### 1.4 Configure the AWS CLI
 
-Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
+Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
 
 ```bash
 aws configure

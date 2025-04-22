@@ -36,7 +36,7 @@ In the "gitops-demo" repository, click the green "Code" button, switch to the "C
 | ![Create codespace](images/arcgis-enterprise-base-windows-aws/create-codespace.png "Create codespace")
 |-|
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
+> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
 
 ### 1.3 Install AWS CLI v2 in the codespace
 
@@ -64,7 +64,17 @@ Output:
 You can now run: /usr/local/bin/aws --version
 ```
 
-### 1.4 Install the Session Manager plugin for the AWS CLI
+### 1.4 Configure the AWS CLI
+
+Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
+
+```bash
+aws configure
+```
+
+### 1.5 Install the Session Manager plugin for the AWS CLI
+
+Session Manager plugin is required to use AWS Systems Manager (SSM) Session Manager to connect to the EC2 instances of the deployment.
 
 Run the following commands in the codespace terminal:
 
@@ -74,14 +84,6 @@ curl "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64
 
 ```bash
 sudo dpkg -i session-manager-plugin.deb
-```
-
-### 1.5 Configure the AWS CLI
-
-Run the following commands and enter the AWS account administrator's access keys and the default AWS region ID when prompted:
-
-```bash
-aws configure
 ```
 
 ## Step 2: Enable the Required Workflows
