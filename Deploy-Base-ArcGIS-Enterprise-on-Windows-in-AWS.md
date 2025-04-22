@@ -197,7 +197,8 @@ Open config/aws/arcgis-enterprise-base-windows/application.tfvars.json file in t
 
 ### 3.5 Update backup.tfvars.json and restore.tfvars.json files
 
-Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Enterprise administrator account properties specified in application.tfvars.json file.
+* Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Enterprise administrator account properties specified in application.tfvars.json file.
+* Change "run_as_password" property to the password of the "arcgis" user account.
 
 ### 3.6 Update site-index.json file
 
