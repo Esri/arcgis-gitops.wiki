@@ -11,7 +11,7 @@ Before you begin this walkthrough:
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
 * The core resources for the ArcGIS Enterprise site must be provisioned in the AWS account.
 
-Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for detailed instructions.
+Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for detailed instructions.
 
 You will need the following resources and accounts:
 
