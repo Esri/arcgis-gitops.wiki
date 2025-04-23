@@ -286,3 +286,5 @@ Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL h
 ## Conclusion
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
+
+Follow [Destroy ArcGIS Enterprise on Kubernetes in AWS](Destroy-ArcGIS-Enterprise-on-Kubernetes-in-AWS) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.
