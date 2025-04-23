@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of initial deployment of a s
 
 The walkthrough uses [aws/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows) template.
 
-Duration: about 3 hours
+Duration: about 4 hours
 
 ## Prerequisites
 
@@ -297,6 +297,9 @@ exit
 ### 4.6 Backup the deployment
 
 Run "enterprise-base-windows-aws-backup" workflow.
+
+| ![arcgis-enterprise-base-windows template workflows](images/arcgis-enterprise-base-windows-aws/arcgis-enterprise-base-windows-workflows.png "arcgis-enterprise-base-windows template workflows")
+|-|
 
 ### 4.7 Open the deployment's CloudWatch dashboard
 
