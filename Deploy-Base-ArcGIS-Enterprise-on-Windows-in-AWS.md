@@ -258,11 +258,47 @@ After the workflow run is complete, the base ArcGIS Enterprise deployment will b
 
 Run "enterprise-base-windows-aws-test" workflow.
 
-### 4.5 Backup the deployment
+### 4.5 Apply workaround for BUG-000171297
+
+The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-windows-aws-backup" and "enterprise-base-windows-aws-restore" workflow fails to run with Portal for ArcGIS 11.4 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
+
+Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory on the primary EC2 instance of the deployment.
+
+List the EC2 instances of the deployment:
+
+```bash
+aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-windows" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+```
+
+Start an SSM session with the "arcgis/enterprise-base-windows/primary" EC2 instance using Session Manager:
+
+```bash
+aws ssm start-session --target <instance-id>
+```
+
+Output:
+
+```text
+Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+```
+
+Run the following command in the SSM session to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory.
+
+```bash
+Copy-Item "C:\Program Files\ArcGIS\Portal\framework\lib\azure-storage-file-datalake.jar" "C:\Program Files\ArcGIS\Portal\tools\webgisdr\lib"
+```
+
+Exit the SSM session:
+
+```bash
+exit
+```
+
+### 4.6 Backup the deployment
 
 Run "enterprise-base-windows-aws-backup" workflow.
 
-### 4.6 Open the deployment's CloudWatch dashboard
+### 4.7 Open the deployment's CloudWatch dashboard
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-base-windows in a web browser.
 
