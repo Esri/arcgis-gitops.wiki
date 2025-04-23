@@ -336,3 +336,5 @@ Next steps:
 * [Deploy Base ArcGIS Enterprise on Windows in AWS](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-AWS)
 * [Deploy Base ArcGIS Enterprise on Kubernetes in AWS](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-AWS)
 * [Deploy ArcGIS Server on Linux in AWS](Deploy-ArcGIS-Server-on-Linux-in-AWS)
+
+Follow [Destroy Site in AWS](Destroy-Site-in-AWS) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.
