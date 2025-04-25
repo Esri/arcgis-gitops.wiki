@@ -291,7 +291,7 @@ Run "server-linux-aws-infrastructure" workflow that creates AWS resources for Ar
 After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
 
 ```bash
-aws ssm get-parameter --name "/arcgis/arcgis/server/alb/dns-name" --query "Parameter.Value" --output text
+aws ssm get-parameter --name "/arcgis/arcgis/server-linux/alb/dns-name" --query "Parameter.Value" --output text
 ```
 
 Create a CNAME record for the load balancer DNS name in the DNS server managing the ArcGIS Server domain name.
