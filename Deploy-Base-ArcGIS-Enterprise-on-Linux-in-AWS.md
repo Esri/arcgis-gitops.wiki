@@ -136,7 +136,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 3: Update Config Files
 
-This step updates the configuration files used by the workflows.
+This step updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main brunch of the repository, and verifies the site configuration.
 
 ### 3.1 Update image.vars.json file
 
