@@ -150,7 +150,9 @@ Output:
 
 ### 2.7 Create IAM policies for the workflows
 
-Create IAM policies using the JSON files from `aws/iam-policies` directory of the repository.
+Create IAM policies using each of the JSON files in `aws/iam-policies` directory of the repository.
+
+> Though not all policies are required for this walkthrough, they will be used by other walkthroughs.
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -214,6 +216,18 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ```bash
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster --user-name gitops-demo
+```
+
+### Step 2.9: Create EC2 key pair
+
+Create an EC2 key pair to be used by the workflows to create EC2 instances. The key pair will be used to connect to the EC2 instances using Remote Desktop or SSH.
+
+> Note that the key pair is not required to connect to the EC2 instances using SSM Session Manager.
+
+Run the following command replacing `<key name>` with the name of the key pair:
+
+```bash
+aws ec2 create-key-pair --key-name <key name> --query 'KeyMaterial' --output text > /workspaces/gitops-demo/aws/config/certificates/<key name>.pem
 ```
 
 ## Step 3: Configure GitHub Repository Settings
