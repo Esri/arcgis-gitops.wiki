@@ -18,15 +18,7 @@ Once the core AWS resources for the ArcGIS Enterprise Site are provisioned, you 
 
 Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the ArcGIS Enterprise site.
 
-* ArcGIS GIS Server
-* ArcGIS Image Server
-* ArcGIS Knowledge Server
-* ArcGIS Mission Server
-* ArcGIS Notebook Server
-* ArcGIS Video Server
-* ArcGIS Workflow Manager Server
-
-> These server roles are not supported in the current release of "ArcGIS Automation using GitHub Actions".
+* [Deploy ArcGIS Notebook Server on Linux in AWS](Deploy-ArcGIS-Notebook-Server-on-Linux-in-AWS)
 
 ### Standalone ArcGIS Server
 
