@@ -88,7 +88,7 @@ sudo dpkg -i session-manager-plugin.deb
 
 ## Step 2: Enable the Required Workflows
 
-This step copies the required workflows to `.github/workflows` directory, creates IAM policies for the workflows, attaches them to the IAM user, and lists the available workflows in the repository.
+This step enables all the arcgis-enterprise-base-windows template workflows by copying them to `.github/workflows` directory and attaches the required IAM policies to gitops-demo IAM user.
 
 ### 2.1 Copy the required workflows to `.github/workflows` directory
 
@@ -308,5 +308,9 @@ Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL h
 ## Conclusion
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
+
+Next steps:
+
+* [Deploy ArcGIS Notebook Server on Linux in AWS](Deploy-ArcGIS-Notebook-Server-on-Linux-in-AWS)
 
 Follow [Destroy Base ArcGIS Enterprise on Windows in AWS](Destroy-Base-ArcGIS-Enterprise-on-Windows-in-AWS) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.

@@ -74,7 +74,7 @@ aws configure
 
 ## Step 2: Enable the Required Workflows
 
-This step copies the required workflows to `.github/workflows` directory, creates IAM policies for the workflows, attaches them to the IAM user, and lists the available workflows in the repository.
+This step enables all the arcgis-server-linux template workflows by copying them to `.github/workflows` directory, attaches the required IAM policies to the IAM user, and lists the available workflows in the repository.
 
 ### 2.1 Copy the required workflows to `.github/workflows` directory
 
