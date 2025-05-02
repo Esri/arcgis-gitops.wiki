@@ -1,6 +1,6 @@
 This walkthrough will guide you through the process of initial deployment of a highly available ArcGIS Notebook Server 11.4 on Ubuntu 22.04 LTS operating system in Amazon Web Services (AWS) using GitHub Actions.
 
-The ArcGIS Notebook Server is federated with Portal For ArcGIS of base ArcGIS Enterprise deployment and uses the base deployment's load balancer.
+The ArcGIS Notebook Server is federated with Portal for ArcGIS of base ArcGIS Enterprise deployment and uses the base deployment's load balancer.
 
 The walkthrough uses [aws/arcgis-notebook-server-linux](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux) template.
 
@@ -20,7 +20,7 @@ Refer to the [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create and update IAM users and SSM parameters (IAMFullAccess and AmazonSSMFullAccess AWS managed IAM policies)
+* Access keys of an AWS user with permissions to create and update IAM users and read SSM parameters (IAMFullAccess and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization file for ArcGIS Notebook Server 11.4 Standard or Advanced license.
 
 ## Step 1: Create and Configure a Codespace Workspace
@@ -132,7 +132,7 @@ Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the
 
 * Set "arcgis_version" value to "11.4".
 * Replace "notebook_server_authorization_file_path" property value by the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
-* Replace "deployment_fqdn" property value by the ArcGIS Notebook Server deployment fully qualified domain name.
+* Replace "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
 * Replace "admin_username", "admin_password", and "admin_email" by the ArcGIS Notebook Server administrator account properties.
 * Replace "portal_password", "portal_username", and "portal_url" (`https://<deployment FQDN>/portal`) properties by the credentials and URL of the base ArcGIS Enterprise deployment.
 
@@ -170,17 +170,17 @@ Click on "Actions" tab in the repository, select "verify-site-config-aws" workfl
 
 This step runs the workflows [build ArcGIS Notebook Server AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/infrastructure), [configure ArcGIS Notebook Server](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/backup) the deployment.
 
-### 4.1 Build ArcGIS Notebook Server AMI
+### 4.1 Build AMI for the deployment
 
 Run "notebook-server-linux-aws-image" workflow that creates EC2 AMI for the ArcGIS Notebook Server deployment.
 
 Wait for the workflow to complete.
 
-### 4.2 Provision AWS Resources for the ArcGIS Notebook Server deployment
+### 4.2 Provision AWS resources for the deployment
 
 Run "notebook-server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Notebook Server deployment.
 
-### 4.3 Configure the ArcGIS Notebook Server deployment
+### 4.3 Configure the deployment's applications
 
 Run "notebook-server-linux-aws-application" workflow to configure the ArcGIS Notebook Server deployment.
 
@@ -194,9 +194,15 @@ Run "notebook-server-linux-aws-test" workflow.
 
 Run "notebook-server-linux-aws-backup" workflow.
 
+| ![arcgis-notebook-server-linux template workflows](images/arcgis-notebook-server-linux-aws/arcgis-notebook-server-linux-workflows.png "arcgis-notebook-server-linux template workflows")
+|-|
+
 ### 4.6 Open the deployment's CloudWatch dashboard
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-notebook-server-linux in a web browser.
+
+| ![arcgis-notebook-server-linux CloudWatch dashboard](images/arcgis-notebook-server-linux-aws/arcgis-notebook-server-linux-dashboard.png "arcgis-notebook-server-linux CloudWatch dashboard")
+|-|
 
 ## Conclusion
 
