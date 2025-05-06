@@ -133,20 +133,15 @@ Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the
 * Set "arcgis_version" value to "11.4".
 * Replace "notebook_server_authorization_file_path" property value by the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
 * Replace "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
-* Replace "admin_username", "admin_password", and "admin_email" by the ArcGIS Notebook Server administrator account properties.
-* Replace "portal_password", "portal_username", and "portal_url" (`https://<deployment FQDN>/portal`) properties by the credentials and URL of the base ArcGIS Enterprise deployment.
+* Replace "portal_url" (`https://<deployment FQDN>/portal`) properties by the URL of the base ArcGIS Enterprise deployment.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.4 Update backup.vars.json and restore.vars.json files
-
-Update the "admin_username" and "admin_password" properties in backup.vars.json and restore.vars.json files to match the ArcGIS Notebook Server administrator account properties specified in application.tfvars.json file.
-
-### 3.5 Update site-index.json file
+### 3.4 Update site-index.json file
 
 Add "arcgis-notebook-server-linux" to "deployments" property values in config/aws/site-index.json file.
 
-### 3.6 Commit and push the changes to the repository
+### 3.5 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -160,7 +155,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.7 Verify the configuration files
+### 3.6 Verify the configuration files
 
 Run "verify-site-config-aws" workflow to verify the site configuration.
 

@@ -134,20 +134,31 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure --user-name gitops-demo
 ```
 
-## Step 3: Update Config Files
+## Step 3: Set Secrets and Update Config Files
 
-This step updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main brunch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the template workflows, uploads the required software authorization files, pushes the changes to the main brunch of the repository, and verifies the site configuration.
 
-### 3.1 Update image.vars.json file
+### 3.1 Configure GitHub Actions secrets
+
+Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
+
+* Click on "New repository secret" button, enter `ENTERPRISE_ADMIN_USERNAME` into the "Name" field, enter the ArcGIS Enterprise administrator user name into the "Value" field, and click "Add secret" button.
+  > The user name must be between 6 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
+* Add `ENTERPRISE_ADMIN_PASSWORD` secret with the ArcGIS Enterprise administrator user password.
+  > The password must be between 8 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
+* Add `ENTERPRISE_ADMIN_EMAIL` secret with the ArcGIS Enterprise administrator e-mail address.
+* Add `RUN_AS_PASSWORD` secret with password of 'arcgis' windows user account.
+  > The password must be at least 8 characters long, include at least three of the four character types: uppercase letters, lowercase letters, numbers, and special characters. Additionally, passwords should not contain the account name ('arcgis').
+
+### 3.2 Update image.vars.json file
 
 Update config/aws/arcgis-enterprise-base-windows/image.vars.json config file to specify the ArcGIS Enterprise version and patches to be installed.
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-base-windows" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
 * Change "arcgis_version" value to "11.4".
-* Change "run_as_password" property to the password of the "arcgis" user account.
 
-### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
+### 3.3 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
 
 Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
 
@@ -173,14 +184,14 @@ Output:
 
 > Alternatively, you can provision the SSL certificate using AWS Certificate Manager.
 
-### 3.3 Update infrastructure.tfvars.json file
+### 3.4 Update infrastructure.tfvars.json file
 
 Open config/aws/arcgis-enterprise-base-windows/infrastructure.tfvars.json file in the editor and update the following properties:
 
 * Replace the "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
 * Replace the "ssl_certificate_arn" property value by the imported SSL certificate ARN.
 
-### 3.4 Update application.tfvars.json file
+### 3.5 Update application.tfvars.json file
 
 Upload the ArcGIS Server and Portal for ArcGIS 11.4 authorization files to the "config/authorization/11.4/" directory in the codespace workspace.
 
@@ -192,15 +203,9 @@ Open config/aws/arcgis-enterprise-base-windows/application.tfvars.json file in t
 * Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<server authorization file name>"`.
 * Replace "deployment_fqdn" property to the ArcGIS Enterprise deployment fully qualified domain name.
-* Replace "admin_username", "admin_password", "admin_full_name", "admin_description", "admin_email", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
-* Change "run_as_password" property to the password of the "arcgis" user account.
+* Replace "admin_full_name", "admin_description", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
-
-### 3.5 Update backup.tfvars.json and restore.tfvars.json files
-
-* Update the "admin_username" and "admin_password" properties in backup.tfvars.json and restore.tfvars.json files to match the ArcGIS Enterprise administrator account properties specified in application.tfvars.json file.
-* Change "run_as_password" property to the password of the "arcgis" user account.
 
 ### 3.6 Update site-index.json file
 
