@@ -8,7 +8,7 @@ Get started by provisioning the core AWS resources for the ArcGIS Enterprise sit
 
 ### ArcGIS Enterprise
 
-Once the core AWS resources for the ArcGIS Enterprise Site are provisioned, you can deploy the "base ArcGIS Enterprise" on Linux or Windows or "ArcGIS Enterprise on Kubernetes".
+Once the core AWS resources are provisioned, you can deploy the base ArcGIS Enterprise on Linux or Windows or ArcGIS Enterprise on Kubernetes.
 
 * [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS)
 * [Deploy Base ArcGIS Enterprise on Windows in AWS](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-AWS)
@@ -16,7 +16,7 @@ Once the core AWS resources for the ArcGIS Enterprise Site are provisioned, you 
 
 #### Additional Server Roles
 
-Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the ArcGIS Enterprise site.
+Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the site.
 
 * [Deploy ArcGIS Notebook Server on Linux in AWS](Deploy-ArcGIS-Notebook-Server-on-Linux-in-AWS)
 
