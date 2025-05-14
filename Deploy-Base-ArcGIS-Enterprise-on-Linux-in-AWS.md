@@ -200,7 +200,6 @@ Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the
 * Change "arcgis_version" value to "11.4".
 * Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<server authorization file name>"`.
-* Replace "deployment_fqdn" property to the ArcGIS Enterprise deployment fully qualified domain name.
 * Replace "admin_full_name", "admin_description", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.

@@ -246,7 +246,6 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 * Change "arcgis_version" value to "11.4".
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
-* Set "deployment_fqdn" property to the ArcGIS Server deployment fully qualified domain name.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 

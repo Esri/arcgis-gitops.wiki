@@ -116,13 +116,7 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 Set "arcgis_version" value to "11.4".
 
-### 3.2 Update infrastructure.tfvars.json file
-
-Open config/aws/arcgis-notebook-server-linux/infrastructure.tfvars.json file in the editor and update the following properties:
-
-* Change "deployment_fqdn" property to the base ArcGIS Enterprise deployment's fully qualified domain name.
-
-### 3.3 Update application.tfvars.json file
+### 3.2 Update application.tfvars.json file
 
 Upload the ArcGIS Notebook Server 11.4 authorization file to the "config/authorization/11.4/" directory in the codespace workspace.
 
@@ -132,16 +126,14 @@ Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the
 
 * Set "arcgis_version" value to "11.4".
 * Replace "notebook_server_authorization_file_path" property value by the uploaded authorization file paths `"~/config/authorization/11.4/<authorization file name>"`.
-* Replace "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
-* Replace "portal_url" (`https://<deployment FQDN>/portal`) properties by the URL of the base ArcGIS Enterprise deployment.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.4 Update site-index.json file
+### 3.3 Update site-index.json file
 
 Add "arcgis-notebook-server-linux" to "deployments" property values in config/aws/site-index.json file.
 
-### 3.5 Commit and push the changes to the repository
+### 3.4 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -155,7 +147,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.6 Verify the configuration files
+### 3.5 Verify the configuration files
 
 Run "verify-site-config-aws" workflow to verify the site configuration.
 
