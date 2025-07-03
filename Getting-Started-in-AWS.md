@@ -196,8 +196,6 @@ aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file:
 aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws-destroy workflow"
 ```
 
-> Though not all the policies are required for this walkthrough, they will be used by other walkthroughs.
-
 ### 2.8 Attach the policies to the IAM user
 
 Run the following commands to attach policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user:
