@@ -152,8 +152,6 @@ Output:
 
 Run the following commands to create IAM policies using each of the JSON files in `aws/iam-policies` directory of the repository.
 
-> Though not all policies are required for this walkthrough, they will be used by other walkthroughs.
-
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
 ```
@@ -198,9 +196,11 @@ aws iam create-policy --policy-name ArcGISSiteK8sCluster --policy-document file:
 aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-document file://ArcGISSiteK8sClusterDestroy.json --tags Key=ArcGISSiteId,Value=arcgis --description "The policy for site-k8s-cluster-aws-destroy workflow"
 ```
 
+> Though not all the policies are required for this walkthrough, they will be used by other walkthroughs.
+
 ### 2.8 Attach the policies to the IAM user
 
-Run the following commands to attach the policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user.
+Run the following commands to attach policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
