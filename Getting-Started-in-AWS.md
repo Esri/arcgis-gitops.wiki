@@ -216,7 +216,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster --user-name gitops-demo
 ```
 
-### Step 2.9: Create EC2 key pair
+### 2.9: Create EC2 key pair
 
 Create an EC2 key pair to be used by the workflows to create EC2 instances. The key pair will be used to connect to the EC2 instances using Remote Desktop or SSH.
 
