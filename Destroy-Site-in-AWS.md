@@ -153,47 +153,19 @@ aws iam delete-user --user-name gitops-demo
 Delete the IAM policies when the primary site is deleted.
 
 ```bash
-export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+cd /workspaces/gitops-demo/aws/iam-policies
 ```
 
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseApplication
-```
+Add execution permission to the scripts in the directory:
 
 ```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseDestroy
+chmod +x *.sh
 ```
 
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseImage
-```
+Run create-iam-policies script:
 
 ```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseInfrastructure
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseK8s"
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sClusterDestroy
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore
-```
-
-```bash
-aws iam delete-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/TerraformBackend
+./delete-iam-policies.sh
 ```
 
 ## 3.3 Delete the S3 bucket of Terraform backend
