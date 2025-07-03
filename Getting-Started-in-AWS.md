@@ -108,7 +108,7 @@ Output:
 
 ### 2.5 Create access keys for gitops-demo IAM user
 
-Create access keys for the gitops-demo IAM user. The access keys will be used by the workflows to authenticate with AWS.
+Run the following command to create access keys for the gitops-demo IAM user. The access keys will be used by the workflows to authenticate with AWS.
 
 ```bash
 aws iam create-access-key --user-name gitops-demo
@@ -150,7 +150,7 @@ Output:
 
 ### 2.7 Create IAM policies for the workflows
 
-Create IAM policies using each of the JSON files in `aws/iam-policies` directory of the repository.
+Run the following commands to create IAM policies using each of the JSON files in `aws/iam-policies` directory of the repository.
 
 > Though not all policies are required for this walkthrough, they will be used by other walkthroughs.
 
@@ -200,7 +200,7 @@ aws iam create-policy --policy-name ArcGISSiteK8sClusterDestroy --policy-documen
 
 ### 2.8 Attach the policies to the IAM user
 
-Attach the policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user.
+Run the following commands to attach the policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
