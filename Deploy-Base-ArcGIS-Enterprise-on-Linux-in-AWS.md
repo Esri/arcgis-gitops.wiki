@@ -33,7 +33,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
-| ![Create codespace](images/arcgis-enterprise-base-linux-aws/create-codespace.png "Create codespace")
+| ![Create codespace](images/arcgis-enterprise-base-linux-aws/create-codespace.png "Create codespace") |
 |-|
 
 > Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
@@ -200,7 +200,7 @@ Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the
 * Change "arcgis_version" value to "11.4".
 * Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.4/<server authorization file name>"`.
-* Replace "admin_full_name", "admin_description", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
+* Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
