@@ -262,11 +262,9 @@ After the workflow run is complete, the base ArcGIS Enterprise deployment will b
 
 Run "enterprise-base-windows-aws-test" workflow.
 
-### 4.5 Apply workaround for BUG-000171297
+### 4.5 Login to the EC2 instances
 
-The Web GIS Disaster Recovery (WebGISDR) tool used by "enterprise-base-windows-aws-backup" and "enterprise-base-windows-aws-restore" workflow fails to run with Portal for ArcGIS 11.5 when storing the backup in an S3 bucket. See [BUG-000171297](https://support.esri.com/en-us/bug/the-web-gis-disaster-recovery-webgisdr-tool-fails-to-ru-bug-000171297) for details.
-
-Before using these workflows, you need to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory on the primary EC2 instance of the deployment.
+To log in to the EC2 instances of the deployment, you can use AWS Systems Manager (SSM) Session Manager.
 
 List the EC2 instances of the deployment:
 
@@ -284,12 +282,6 @@ Output:
 
 ```text
 Starting session with SessionId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
-```
-
-Run the following command in the SSM session to copy the azure-storage-file-datalake.jar file from the Portal for ArcGIS framework\lib directory into the tools\webgisdr\lib directory.
-
-```bash
-Copy-Item "C:\Program Files\ArcGIS\Portal\framework\lib\azure-storage-file-datalake.jar" "C:\Program Files\ArcGIS\Portal\tools\webgisdr\lib"
 ```
 
 Exit the SSM session:
