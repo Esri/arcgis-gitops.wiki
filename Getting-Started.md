@@ -1,4 +1,4 @@
-To get started with *ArcGIS Automation using GitHub Actions* follow step-by-step instructions to deploy ArcGIS Enterprise on on various operating systems and cloud platforms.
+To get started with *ArcGIS Automation using GitHub Actions*, follow step-by-step instructions to deploy ArcGIS Enterprise on various operating systems and cloud platforms.
 
 ## Amazon Web Services
 
@@ -8,7 +8,7 @@ Get started by provisioning the core AWS resources for the ArcGIS Enterprise sit
 
 ### ArcGIS Enterprise
 
-Once the core AWS resources are provisioned, you can deploy the "base ArcGIS Enterprise" on Linux or Windows or "ArcGIS Enterprise on Kubernetes".
+Once the core AWS resources are provisioned, you can deploy  base ArcGIS Enterprise on Linux or Windows or ArcGIS Enterprise on Kubernetes.
 
 * [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS)
 * [Deploy Base ArcGIS Enterprise on Windows in AWS](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-AWS)
@@ -22,16 +22,23 @@ Once the base ArcGIS Enterprise is deployed, you can deploy additional server ro
 
 ### Standalone ArcGIS Server
 
-ArcGIS Server can also be deployed as a stand-alone system, without being federated with an ArcGIS Enterprise portal.
+ArcGIS Server can also be deployed as a standalone system without being federated with an ArcGIS Enterprise portal.
 
 * [Deploy ArcGIS Server on Linux in AWS](Deploy-ArcGIS-Server-on-Linux-in-AWS)
 
 ## Microsoft Azure
 
-The current release of "ArcGIS Automation using GitHub Actions" only supports ArcGIS Enterprise on Kubernetes deployments in Microsoft Azure.
+Get started by provisioning the core Azure resources for the ArcGIS Enterprise site.
 
-* [ArcGIS Enterprise on Kubernetes in AKS](ArcGIS-Enterprise-on-Kubernetes-in-AKS)
+* [Getting Started in Azure](Getting-Started-in-Azure)
+
+### ArcGIS Enterprise
+
+Once the core Azure resources are provisioned, you can deploy a "base ArcGIS Enterprise" on Windows or "ArcGIS Enterprise on Kubernetes".
+
+* [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
+* [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
 
 ## Destroying Deployments
 
-Refer to the deployment-specific walkthroughs at the end of the "deploy" guides for detailed instructions on destroying deployments and cleaning up the associated resources.
+Refer to the deployment-specific walkthroughs at the end of the deployment guides for detailed instructions on destroying deployments and cleaning up the associated resources.

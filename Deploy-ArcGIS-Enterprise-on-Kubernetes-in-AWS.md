@@ -11,7 +11,7 @@ Before you begin this walkthrough:
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
 * The core resources for the ArcGIS Enterprise site, including the Amazon EKS cluster, must be provisioned in the AWS account.
 
-Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for detailed instructions.
+Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for detailed instructions.
 
 You will need the following resources and accounts:
 
@@ -28,7 +28,7 @@ This step creates a codespace workspace in the "gitops-demo" repository, install
 
 ### 1.1 Log in to GitHub.com account
 
-Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository form the "Your repositories" list.
+Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository from the "Your repositories" list.
 
 ### 1.2 Create a codespace workspace in the new repository
 
@@ -119,7 +119,7 @@ This step updates the configuration files used by the workflows.
 
 ### 3.1 Update image.vars.json file
 
-Update config/aws/arcgis-enterprise-k8s/image.vars.json config file to specify the ArcGIS Enterprise version and patches to be installed.
+Update the config/aws/arcgis-enterprise-k8s/image.vars.json config file to specify the ArcGIS Enterprise version and patches to be installed.
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
@@ -163,13 +163,11 @@ Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and
 The Helm Charts are used to deploy the ArcGIS Enterprise components in the Kubernetes cluster.
 Each ArcGIS Enterprise on Kubernetes version requires its own Helm Charts version.
 
-Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz to "aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" directory in the workspace.
+Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz to `"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/"` directory in the workspace.
 
 In the EXPLORER sidebar of the codespace window, navigate to
-"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and
-select "Upload..." from the context menu. In the file selector dialog window navigate
-to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
-file and click "Open" button to upload the file to the workspace.
+"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+file and click the "Open" button to upload the file to the workspace.
 
 Change the current folder to the Helm charts subfolder:
 
@@ -201,31 +199,31 @@ Go back to the workspace root folder:
 cd /workspaces/arcgis-aks
 ```
 
-### 3.4 Update organization.tfvars.json config file
+### 3.5 Update organization.tfvars.json config file
 
-Upload the ArcGIS Enterprise on Kubernetes 11.5 authorization file to "config/authorization/11.5/" directory in the codespace workspace.
+Upload the ArcGIS Enterprise on Kubernetes 11.5 authorization file to the `"config/authorization/11.5/"` directory in the codespace workspace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
 * Replace the "helm_charts_version" property value by "1.5.0".
-* Replace the "authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
+* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
 * Replace the "deployment_fqdn" property value by the ArcGIS Enterprise site fully qualified domain name.
 * Replace the "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" values by the ArcGIS Enterprise primary administrator account properties.
 
 > The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
 > The primary administrator password must be at least eight characters in length. It must contain at least one alphabet letter (uppercase or lowercase), at least one digit, and at least one special character. All special characters are allowed.
 
-### 3.5 Update backup.vars.json and restore.vars.json config files
+### 3.6 Update backup.vars.json and restore.vars.json config files
 
 Change the "passcode" property value in backup.vars.json and restore.vars.json config files to a passcode that will be used when restoring the backup.
 
-### 3.6 Update site-index.json file
+### 3.7 Update site-index.json file
 
-Replace the "deployments" property value in config/aws/site-index.json file by `["arcgis-enterprise-k8s"]`.
+Replace the "deployments" property value in config/aws/site-index.json file with `["arcgis-enterprise-k8s"]`.
 
-### 3.7 Commit and push the changes to the repository
+### 3.8 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -239,7 +237,7 @@ git commit -m "Update arcgis-enterprise-k8s config"
 git push origin main
 ```
 
-### 3.8 Verify the configuration files
+### 3.9 Verify the configuration files
 
 Run "verify-site-config-aws" workflow to verify the site configuration.
 
@@ -263,7 +261,7 @@ After the workflow run is complete, retrieve the DNS name of the load balancer c
 aws ssm get-parameter --name "/arcgis/arcgis/enterprise-k8s/alb/dns-name" --query "Parameter.Value" --output text
 ```
 
-Create a CNAME record for the load balancer DNS name in the DNS server managing the base ArcGIS Enterprise domain name.
+Create a CNAME record for the load balancer DNS name in the DNS server managing the ArcGIS Enterprise site domain name.
 
 ### 4.3 Create ArcGIS Enterprise organization
 

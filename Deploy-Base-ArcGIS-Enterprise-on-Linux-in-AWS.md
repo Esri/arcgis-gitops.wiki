@@ -27,7 +27,7 @@ This step creates a codespace workspace in the "gitops-demo" repository, install
 
 ### 1.1 Log in to GitHub.com account
 
-Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository form the "Your repositories" list.
+Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository from the "Your repositories" list.
 
 ### 1.2 Create a codespace workspace in the new repository
 
@@ -136,7 +136,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main brunch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the site configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -200,7 +200,7 @@ Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the
 * Change "arcgis_version" value to "11.5".
 * Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<server authorization file name>"`.
-* Replace "admin_full_name", "admin_description", "security_question", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
+* Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 

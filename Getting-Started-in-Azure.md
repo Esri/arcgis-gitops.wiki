@@ -1,0 +1,380 @@
+This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Microsoft Azure public cloud.
+
+In particular, the walkthrough will:
+
+1. Create a private GitHub repository for the site
+2. Create an Azure storage account and blob container for Terraform backend
+3. Configure the private GitHub repository settings
+4. Provision core Azure resources for the site
+5. Create Chef automation resources and Application Gateway for Windows and Linux deployments
+6. Deploy AKS cluster for Kubernetes deployments
+
+The walkthrough uses [azure/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core) template.
+
+Duration: about 30 minutes
+
+## Prerequisites
+
+Before you begin, you need to have the following resources and accounts:
+
+* GitHub.com user account
+* Service principal in Microsoft Azure account with Owner role
+* (For Windows and Linux platforms) ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
+* (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
+* (For Kubernetes platform) Microsoft Azure user account to administer Azure Managed Grafana
+
+## Step 1: Create Private GitHub Repository
+
+This step creates a new private GitHub repository for ArcGIS Enterprise site from the template repository.
+
+### 1.1 Log in to the GitHub.com account
+
+Open the [GitHub.com](https://github.com) URL in a web browser and log in to your GitHub.com account.
+
+### 1.2 Create a new private repository from template
+
+Open the https://github.com/esri/arcgis-gitops URL in a web browser, click on "Use this template" green button, and select "Create a new repository" from the dropdown menu.
+
+Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click "Create repository" button.
+
+| ![Create repository](images/getting-started-azure/create-repository.png "Create repository")
+|-|
+
+## Step 2: Create Blob Container for Terraform Backend
+
+This step installs Azure CLI in a GitHub codespace workspace and uses it to create an Azure storage account and a blob container for Terraform backend that will be used by the workflows.
+
+### 2.1 Create a codespace workspace in the new repository
+
+In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab,  and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+
+| ![Create codespace](images/getting-started-azure/create-codespace.png "Create codespace")
+|-|
+
+### 2.2 Install Azure CLI in the codespace
+
+In the codespace, click on the "Terminal" tab in the bottom panel and run the following commands:
+
+```bash
+curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+```
+
+### 2.3 Log in to Azure
+
+Run the following commands, replacing `<client id>`, `<client secret>`, and `<tenant id>` with the service principal's credentials:
+
+```bash
+az login --service-principal --username <client id> --password <client secret> --tenant <tenant id>
+```
+
+List all subscriptions for the tenant:
+
+```bash
+az account subscription list
+```
+
+Output:
+
+```json
+[
+  {
+    "authorizationSource": "RoleBased",
+    "displayName": "Azure subscription",
+    "id": "/subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+    "state": "Enabled",
+    "subscriptionId": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
+    "subscriptionPolicies": {
+      "locationPlacementId": "Public_2014-09-01",
+      "quotaId": "MSDNDevTest_2014-09-01",
+      "spendingLimit": "Off"
+    }
+  }
+]
+```
+
+Note "subscriptionId" value of the subscription you want to use.
+
+Check that the service principal is in the Owner role in the subscription:
+
+```bash
+az role assignment list  --all --assignee <client id> --query "[].{roleDefinitionName:roleDefinitionName scope:scope}" --output tsv
+```
+
+Output:
+
+```text
+Owner   /subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+```
+
+Set the current subscription:
+
+```bash
+az account set --subscription <subscription id>
+```
+
+### 2.4 Create an Azure storage account and a blob container for Terraform backend
+
+Create a resource group for the Azure storage account in East US region by running the following command:
+
+```bash
+az group create --name arcgis-gitops --location eastus
+```
+
+> Names and display names of the available Azure locations can be listed by running `az account list-locations --query "[].{name:name displayName:displayName}" --output tsv` command.
+
+Run the following command replacing `<storage account name>` with a globally unique name:
+
+```bash
+az storage account create --name <storage account name> --resource-group arcgis-gitops
+```
+
+> NOTE: Storage account name must be between 3 and 24 characters in length and use numbers and lower-case letters only.
+
+Replace `<storage account name>` with the storage account name and run the following command to create blob container "tfbackend" in the storage account:
+
+```bash
+az storage container create --name tfbackend --account-name <storage account name> --auth-mode login
+```
+
+Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID,  and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
+
+```bash
+az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
+```
+
+## Step 3: Configure GitHub Repository Settings
+
+This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve Azure and Docker Hub credentials and other properties.
+
+### 3.1 Configure secrets and variables for GitHub Actions in the repository settings
+
+Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
+
+* Click on "New repository secret" button, enter `AZURE_CLIENT_ID` into the "Name" field, enter the service principal client ID into the "Secret" field, and click "Add secret" button.
+* Add `AZURE_CLIENT_SECRET` secret with the service principal client secret.
+* Add `AZURE_TENANT_ID` secret with the Microsoft Entra tenant ID.
+
+For ArcGIS Enterprise on Windows and Linux platforms:
+
+* Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
+* Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
+
+For Kubernetes:
+
+* Add `CONTAINER_REGISTRY_USER` secret with the Docker Hub username.
+* Add `CONTAINER_REGISTRY_PASSWORD` secret with the Docker Hub user password.
+
+Switch the "Secrets"/"Variables" tab to "Variables".
+
+* Click on "New repository variable" button, enter `AZURE_DEFAULT_REGION` into the "Name" field, enter "East US" into the "Value" field, and click "Add variable" button.
+* Add `AZURE_SUBSCRIPTION_ID` variable with the Azure subscription ID.
+* Add `TERRAFORM_BACKEND_STORAGE_ACCOUNT_NAME` variable with the Azure storage account name of Terraform backend.
+* Add `TERRAFORM_BACKEND_CONTAINER_NAME` variable set to "tfbackend".
+
+> If you need to use an Azure region other than East US, check if the region is supported by [Application Gateway for Containers](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/overview#supported-regions).
+
+| ![Create secrets and variables](images/getting-started-azure/actions-secrets-and-variables.png "Create secrets and variables")
+|-|
+
+### 3.2 Validate the Azure service principal, ArcGIS Online, and Docker Hub credentials
+
+Click on "Actions" tab in the repository, select "validate-settings-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
+
+| ![Run validate-settings-azure workflow](images/getting-started-azure/run-validate-settings-azure.png "Run validate-settings-azure workflow")
+|-|
+
+## Step 4: Provision Core Azure Resources for the Site
+
+This step runs "arcgis-site-core" template workflows to provision the core Azure resources for an ArcGIS Enterprise site.
+
+### 4.1 Enable the required workflows
+
+Switch back to the codespace browser tab and run the following commands to copy the required workflows to `.github/workflows` directory:
+
+```bash
+cd /workspaces/gitops-demo
+```
+
+```bash
+cp -r azure/arcgis-site-core/workflows/* .github/workflows/
+```
+
+```bash
+git add --all
+```
+
+```bash
+git commit -m "Enable workflows"
+```
+
+```bash
+git push origin main
+```
+
+### 4.2 Verify that the workflows are enabled
+
+List the available workflows in the repository:
+
+```bash
+gh workflow list
+```
+
+Output:
+
+```text
+NAME                               STATE   ID    
+site-automation-chef-azure-destroy active  138163284
+site-automation-chef-azure         active  138163285   
+site-core-azure-destroy            active  138163287
+site-core-azure                    active  138163288
+site-ingress-azure-destroy         active  138163289
+site-ingress-azure                 active  138163288
+site-k8s-cluster-azure-destroy     active  138163289
+site-k8s-cluster-azure             active  138163290
+validate-settings-aws              active  137938401
+validate-settings-azure            active  137938402
+verify-site-config-aws             active  137938403
+verify-site-config-azure           active  137938404
+```
+
+### 4.3 Provision core Azure resources for the ArcGIS Enterprise site
+
+Create networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise site.
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 4.4 Create resources for configuration management using Chef Cookbooks for ArcGIS
+
+> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 4.5 Create Azure Application Gateway for the ArcGIS Enterprise site
+
+> This step is required for ArcGIS Enterprise on Windows and Linux deployments.
+
+Get the Key Vault name created by site-core-azure workflow by running the following command.
+
+```bash
+az keyvault list --query "[?tags.ArcGISSiteId=='arcgis']" -o table
+```
+
+Import SSL certificate for the ArcGIS Enterprise site domain name in the site's Key Vault:
+
+```bash
+az keyvault certificate import --vault-name <Key Vault Name> --name <Certificate Name> --file <Certificate File Path> --password <Pfx File Password> --output tsv --query sid
+```
+
+Note the secret ID of the imported certificate from the command output.
+
+Open the config/azure/arcgis-site-core/ingress.tfvars.json file in an editor and update the following properties:
+
+* Set the "ssl_certificate_secret_id" property to the secret ID of the SSL certificate.
+  > It is recommended to use a secret identifier that does not specify a version, enabling automatic certificate rotation by Application Gateway when a newer version is available in Key Vault.
+* Set the "deployment_fqdn" property to the ArcGIS Enterprise site domain name.
+
+Commit and push the changes to the repository:
+
+```bash
+git add --all
+```
+
+```bash
+git commit -m "Update ingress.tfvars.json"
+```
+
+```bash
+git push origin main
+```
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+After the workflow run is complete, retrieve the public IP address of Application Gateway load balancer of the ingress deployment from the workflow outputs "public_ip_address" in the log or by running the following command:
+
+```bash
+az network public-ip list --query "[?tags.ArcGISSiteId=='arcgis' && tags.ArcGISDeploymentId=='enterprise-ingress']"
+```
+
+Create an A record for the load balancer's public IP address in the DNS server managing the base ArcGIS Enterprise domain name.
+
+### 4.6 Provision AKS cluster
+
+> This step is required for ArcGIS Enterprise on Kubernetes deployments.
+
+Run GitHub Actions workflow site-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
+
+Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
+
+```bash
+az resource list --resource-group arcgis-k8s-cluster --query "[].{type:type name:name}" --output tsv
+```
+
+Output:
+
+```text
+Microsoft.ContainerService/managedClusters      arcgis
+Microsoft.ManagedIdentity/userAssignedIdentities        azure-alb-identity
+Microsoft.Monitor/accounts      arcgis-enterprise
+Microsoft.ServiceNetworking/trafficControllers  arcgis
+Microsoft.Network/privateDnsZones       privatelink.azurecr.io
+Microsoft.ContainerRegistry/registries  arcgis214c33f19674fa7f
+Microsoft.AlertsManagement/prometheusRuleGroups UXRecordingRulesRuleGroup - arcgis-enterprise
+Microsoft.Dashboard/grafana     arcgis
+Microsoft.AlertsManagement/prometheusRuleGroups NodeRecordingRulesRuleGroup - arcgis
+Microsoft.AlertsManagement/prometheusRuleGroups KubernetesRecordingRulesRuleGroup - arcgis
+Microsoft.Network/privateEndpoints      arcgis214c33f19674fa7f-private-endpoint
+Microsoft.Network/privateDnsZones/virtualNetworkLinks   privatelink.azurecr.io/acr-private-dns-zone-vnet-link
+Microsoft.Network/networkInterfaces     arcgis214c33f19674fa7f-private-en.nic.43d62ffc-619a-4dff-85af-0806094bd618
+Microsoft.ServiceNetworking/trafficControllers/associations     arcgis/arcgis
+```
+
+Retrieve the AKS cluster access credentials into the .kube/config file so kubectl can use them:
+
+```bash
+az aks get-credentials --resource-group arcgis-k8s-cluster --name arcgis --overwrite-existing
+```
+
+Test connection to the AKS cluster:
+
+```bash
+kubectl get nodes
+```
+
+Output:
+
+```text
+NAME                              STATUS   ROLES    AGE   VERSION
+aks-default-21074325-vmss000000   Ready    <none>   13m   v1.30.7
+aks-default-21074325-vmss000001   Ready    <none>   13m   v1.30.7
+aks-default-21074325-vmss000002   Ready    <none>   13m   v1.30.7
+aks-default-21074325-vmss000003   Ready    <none>   13m   v1.30.7
+```
+
+Replace `<user object id` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis" Azure Managed Grafana instance:
+
+```bash
+az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/arcgis"
+```
+
+> If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of client ID with `--assignee` parameter.
+
+Retrieve the Grafana endpoint URL from the workflow run log or from the output of the following command:
+
+```bash
+az grafana show --resource-group arcgis-k8s-cluster --name arcgis
+```
+
+Open the URL in a web browser and log in to Grafana with the Azure Entra ID user.
+
+## Conclusion
+
+The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
+
+Next steps:
+
+* [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
+* [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
+
+Follow [Destroy Site in Azure](Destroy-Site-in-Azure) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.

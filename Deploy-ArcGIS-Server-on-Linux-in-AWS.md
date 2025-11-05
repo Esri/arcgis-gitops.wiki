@@ -27,7 +27,7 @@ This step creates a codespace workspace in the "gitops-demo" repository, install
 
 ### 1.1 Log in to GitHub.com account
 
-Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository form the "Your repositories" list.
+Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository from the "Your repositories" list.
 
 ### 1.2 Create a codespace workspace in the new repository
 
@@ -182,7 +182,7 @@ Output:
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main brunch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the site configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 

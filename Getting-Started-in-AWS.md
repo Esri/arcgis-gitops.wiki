@@ -299,7 +299,7 @@ Run GitHub Actions workflow site-automation-chef-aws to create resources require
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-> This step is not required for AcrGIS Enterprise on Kubernetes deployments.
+> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
 
 ### 4.5 Run site-k8s-cluster-aws workflow
 

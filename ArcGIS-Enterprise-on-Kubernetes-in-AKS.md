@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment and disaster recovery of ArcGIS Enterprise on Kubernetes 11.5 site in Microsoft Azure public cloud using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment and disaster recovery of ArcGIS Enterprise on Kubernetes 11.5 deployment in Microsoft Azure public cloud using GitHub Actions.
 
 The walkthrough uses [azure/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core) and [azure/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s) templates.
 
@@ -157,7 +157,7 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 * Add `TERRAFORM_BACKEND_STORAGE_ACCOUNT_NAME` variable with the Azure storage account name of Terraform backend.
 * Add `TERRAFORM_BACKEND_CONTAINER_NAME` variable set to "tfbackend".
 
-> If you need to use an Azure region other that East US, check if the region is supported by [Application Gateway for Containers](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/overview#supported-regions).
+> If you need to use an Azure region other than East US, check if the region is supported by [Application Gateway for Containers](https://learn.microsoft.com/en-us/azure/application-gateway/for-containers/overview#supported-regions).
 
 | ![Create secrets and variables](images/arcgis-aks/actions-secrets-and-variables.png "Create secrets and variables")
 |-|
