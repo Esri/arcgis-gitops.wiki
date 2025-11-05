@@ -168,7 +168,7 @@ Run create-iam-policies script:
 ./delete-iam-policies.sh
 ```
 
-## 3.3 Delete the S3 bucket of Terraform backend
+### 3.3 Delete the S3 bucket of Terraform backend
 
 Retrieve the S3 bucket name from `TERRAFORM_BACKEND_S3_BUCKET` GitHub Actions variable in the private repository settings.
 

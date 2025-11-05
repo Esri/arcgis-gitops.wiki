@@ -185,7 +185,7 @@ Run "enterprise-base-windows-azure-backup" workflow.
 | ![arcgis-enterprise-base-windows template workflows](images/arcgis-enterprise-base-windows-azure/arcgis-enterprise-base-windows-workflows.png "arcgis-enterprise-base-windows template workflows")
 |-|
 
-### 4.7 Open the deployment's Azure dashboard
+### 4.6 Open the deployment's Azure dashboard
 
 Sign in to the [Azure Console](https://azure.microsoft.com/en-us/), got to the "Dashboard hub" resource and "arcgis-enterprise-base-windows" dashboard.
 

@@ -82,7 +82,7 @@ Run GitHub Actions workflow "site-core-azure-destroy" to destroy the Azure resou
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-## Step 3. Delete the Storage Account of the Terraform Backend
+## 2.5 Delete the storage account of the Terraform backend
 
 Run the following command replacing `<storage account name>` with the name of the storage account created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough to delete the storage account used by the Terraform backend.
 
@@ -90,11 +90,11 @@ Run the following command replacing `<storage account name>` with the name of th
 az storage account delete --name <storage account name> --resource-group arcgis-gitops
 ```
 
-## Step 4. Delete the site's private GitHub repository
+## Step 3. Delete the site's private GitHub repository
 
 This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
 
-### 4.1 Delete the private GitHub repository
+### 3.1 Delete the private GitHub repository
 
 In the private repository "Settings" tab, click on the "Delete this repository" button, and confirm the deletion.
 
