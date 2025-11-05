@@ -1,4 +1,4 @@
-This walkthrough will guide you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This walkthrough will guide you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 In particular, the walkthrough will:
 
@@ -22,19 +22,19 @@ You will need the following resources and accounts:
 
 ## Step 1. Create and configure a codespace workspace
 
-This step will create a codespace workspace in the private GitHub repository and configure it to use AWS CLI to destroy the resources created by [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This step will create a codespace workspace in the private GitHub repository and configure it to use AWS CLI to destroy the resources created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ### 1.1 Log in to the GitHub.com account
 
 Open the [GitHub.com](https://github.com) URL in a web browser and log in to your GitHub.com account.
 
-Browse to the private repository "gitops-demo" created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+Browse to the private repository "gitops-demo" created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ### 1.2 Create a codespace workspace in the new repository
 
 In the new repository, click the green "Code" button, switch the tab to "Codespaces",  and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough if it is still available. In this case, you can skip this step and go to step 1.4.
+> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to step 1.4.
 
 ### 1.3 Install AWS CLI v2 in the codespace
 
@@ -70,7 +70,7 @@ aws configure
 
 ### 1.4 Grant gitops-demo IAM user permissions to destroy the resources
 
-Attach the IAM policies to the gitops-demo IAM user to allow it to destroy the resources created by the GitHub Actions workflows. The required policies ArcGISSiteCoreDestroy and ArcGISSiteK8sClusterDestroy were created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+Attach the IAM policies to the gitops-demo IAM user to allow it to destroy the resources created by the GitHub Actions workflows. The required policies ArcGISSiteCoreDestroy and ArcGISSiteK8sClusterDestroy were created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -86,7 +86,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 2. Destroy the Core AWS Resources of the Site
 
-This step will destroy the AWS resources of the site created by [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This step will destroy the AWS resources of the site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ### 2.1 Run site-k8s-cluster-aws-destroy workflow
 
@@ -110,11 +110,11 @@ Click on "Actions" tab in the repository, refresh the web page, select "site-cor
 
 ## Step 3. Delete the IAM User, IAM policies, and S3 Bucket for Terraform Backend
 
-This step will delete the IAM user, IAM policies, and S3 bucket for Terraform backend created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This step will delete the IAM user, IAM policies, and S3 bucket for Terraform backend created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ### 3.1 Delete the IAM user
 
-Delete the IAM user gitops-demo created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+Delete the IAM user gitops-demo created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 First, attempting access keys and policies attached to the user.
 
@@ -186,7 +186,7 @@ aws s3api delete-bucket --bucket <bucket name> --region <your-region>
 
 ## Step 4. Delete the private GitHub repository of the site
 
-This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ### 4.1 Delete the private GitHub repository
 
@@ -194,4 +194,4 @@ In the private repository "Settings" tab, click on the "Delete this repository" 
 
 ## Conclusion
 
-This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS.md) walkthrough.
+This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.

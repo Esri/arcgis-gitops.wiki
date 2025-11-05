@@ -1,4 +1,4 @@
-This walkthrough guides you through using GitHub Actions to destroy the resources created by the [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+This walkthrough guides you through using GitHub Actions to destroy the resources created by the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
 In particular, the walkthrough will:
 
@@ -22,19 +22,19 @@ You will need the following resources and accounts:
 
 ## Step 1. Create and Configure a Codespace Workspace
 
-This step will create a codespace workspace in the private GitHub repository and configure it to use Azure CLI to destroy the resources created by [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+This step will create a codespace workspace in the private GitHub repository and configure it to use Azure CLI to destroy the resources created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
 ### 1.1 Log in to the GitHub.com account
 
 Open the [GitHub.com](https://github.com) URL in a web browser and log in to your GitHub.com account.
 
-Browse to the private repository "gitops-demo" created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+Browse to the private repository "gitops-demo" created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
 ### 1.2 Create a codespace workspace
 
 In the new repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough if it is still available. In this case, you can skip this step and go to step 2.
+> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to step 2.
 
 ### 1.3 Install Azure CLI in the codespace
 
@@ -54,7 +54,7 @@ az login --service-principal --username <client id> --password <client secret> -
 
 ## Step 2. Destroy the Core Azure Resources of the Site
 
-This step will destroy the Azure resources of the site created by [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+This step will destroy the Azure resources of the site created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
 ### 2.1 Run site-k8s-cluster-azure-destroy workflow
 
@@ -84,7 +84,7 @@ Click on "Actions" tab in the repository, refresh the web page, select "site-cor
 
 ## 2.5 Delete the storage account of the Terraform backend
 
-Run the following command replacing `<storage account name>` with the name of the storage account created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough to delete the storage account used by the Terraform backend.
+Run the following command replacing `<storage account name>` with the name of the storage account created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough to delete the storage account used by the Terraform backend.
 
 ```bash
 az storage account delete --name <storage account name> --resource-group arcgis-gitops
@@ -92,7 +92,7 @@ az storage account delete --name <storage account name> --resource-group arcgis-
 
 ## Step 3. Delete the site's private GitHub repository
 
-This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
 ### 3.1 Delete the private GitHub repository
 
@@ -100,4 +100,4 @@ In the private repository "Settings" tab, click on the "Delete this repository" 
 
 ## Conclusion
 
-This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in Azure](Getting-Started-in-Azure.md) walkthrough.
+This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
