@@ -19,11 +19,12 @@ Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
 * Service principal in Microsoft Azure account with Owner role
+* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 * (For Windows and Linux platforms) ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
 * (For Kubernetes platform) Microsoft Azure user account to administer Azure Managed Grafana
 
-## Step 1: Create Private GitHub Repository
+## Step 1: Create a Private GitHub Repository
 
 This step creates a new private GitHub repository for ArcGIS Enterprise site from the template repository.
 
@@ -144,11 +145,11 @@ az role assignment create --role "Storage Blob Data Owner" --assignee <client id
 
 ## Step 3: Configure GitHub Repository Settings
 
-This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve Azure and Docker Hub credentials and other properties.
+This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve Azure, ArcGIS Online, and Docker Hub credentials and other configuration properties.
 
 ### 3.1 Configure secrets and variables for GitHub Actions in the repository settings
 
-Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
+Open the new repository settings by clicking on the "Settings" tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
 * Click on "New repository secret" button, enter `AZURE_CLIENT_ID` into the "Name" field, enter the service principal client ID into the "Secret" field, and click "Add secret" button.
 * Add `AZURE_CLIENT_SECRET` secret with the service principal client secret.
@@ -211,8 +212,6 @@ git commit -m "Enable workflows"
 git push origin main
 ```
 
-### 4.2 Verify that the workflows are enabled
-
 List the available workflows in the repository:
 
 ```bash
@@ -222,38 +221,40 @@ gh workflow list
 Output:
 
 ```text
-NAME                               STATE   ID    
-site-automation-chef-azure-destroy active  138163284
-site-automation-chef-azure         active  138163285   
-site-core-azure-destroy            active  138163287
-site-core-azure                    active  138163288
-site-ingress-azure-destroy         active  138163289
-site-ingress-azure                 active  138163288
-site-k8s-cluster-azure-destroy     active  138163289
-site-k8s-cluster-azure             active  138163290
-validate-settings-aws              active  137938401
-validate-settings-azure            active  137938402
-verify-site-config-aws             active  137938403
-verify-site-config-azure           active  137938404
+NAME                                STATE   ID       
+site-automation-chef-azure-destroy  active  204358554
+site-automation-chef-azure          active  204358555
+site-core-azure-destroy             active  204358556
+site-core-azure                     active  204358557
+site-ingress-azure-destroy          active  204358558
+site-ingress-azure                  active  204358559
+site-k8s-cluster-azure-destroy      active  204358560
+site-k8s-cluster-azure              active  204358561
+validate-settings-aws               active  204336023
+validate-settings-azure             active  204336024
+verify-site-config-aws              active  204336025
+verify-site-config-azure            active  204336026
 ```
 
-### 4.3 Provision core Azure resources for the ArcGIS Enterprise site
+### 4.2 Provision core Azure resources for the ArcGIS Enterprise site
 
-Create networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise site.
+This step creates networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise site.
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 4.4 Create resources for configuration management using Chef Cookbooks for ArcGIS
-
-> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
-
-Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
-
-### 4.5 Create Azure Application Gateway for the ArcGIS Enterprise site
+### 4.3 Create resources for configuration management using Chef Cookbooks for ArcGIS
 
 > This step is required for ArcGIS Enterprise on Windows and Linux deployments.
 
-Get the Key Vault name created by site-core-azure workflow by running the following command.
+Click on "Actions" tab in the repository, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 4.4 Create Azure Application Gateway for the ArcGIS Enterprise site
+
+> This step is required for ArcGIS Enterprise on Windows and Linux deployments.
+
+Upload the SSL certificate file to the `/workspaces/gitops-demo/config/certificates` directory. In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window, navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
+
+Get the Key Vault name created by "site-core-azure" workflow by running the following command.
 
 ```bash
 az keyvault list --query "[?tags.ArcGISSiteId=='arcgis']" -o table
@@ -267,7 +268,7 @@ az keyvault certificate import --vault-name <Key Vault Name> --name <Certificate
 
 Note the secret ID of the imported certificate from the command output.
 
-Open the config/azure/arcgis-site-core/ingress.tfvars.json file in an editor and update the following properties:
+Open the `config/azure/arcgis-site-core/ingress.tfvars.json` file in an editor and update the following properties:
 
 * Set the "ssl_certificate_secret_id" property to the secret ID of the SSL certificate.
   > It is recommended to use a secret identifier that does not specify a version, enabling automatic certificate rotation by Application Gateway when a newer version is available in Key Vault.
@@ -287,7 +288,7 @@ git commit -m "Update ingress.tfvars.json"
 git push origin main
 ```
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 After the workflow run is complete, retrieve the public IP address of Application Gateway load balancer of the ingress deployment from the workflow outputs "public_ip_address" in the log or by running the following command:
 
@@ -297,13 +298,13 @@ az network public-ip list --query "[?tags.ArcGISSiteId=='arcgis' && tags.ArcGISD
 
 Create an A record for the load balancer's public IP address in the DNS server managing the base ArcGIS Enterprise domain name.
 
-### 4.6 Provision AKS cluster
+### 4.5 Provision AKS cluster
 
 > This step is required for ArcGIS Enterprise on Kubernetes deployments.
 
 Run GitHub Actions workflow site-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
@@ -352,13 +353,13 @@ aks-default-21074325-vmss000002   Ready    <none>   13m   v1.30.7
 aks-default-21074325-vmss000003   Ready    <none>   13m   v1.30.7
 ```
 
-Replace `<user object id` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis" Azure Managed Grafana instance:
+Replace `<user object id>` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis" Azure Managed Grafana instance:
 
 ```bash
 az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/arcgis"
 ```
 
-> If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of client ID with `--assignee` parameter.
+> If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of object ID with `--assignee` parameter.
 
 Retrieve the Grafana endpoint URL from the workflow run log or from the output of the following command:
 
@@ -366,7 +367,7 @@ Retrieve the Grafana endpoint URL from the workflow run log or from the output o
 az grafana show --resource-group arcgis-k8s-cluster --name arcgis
 ```
 
-Open the URL in a web browser and log in to Grafana with the Azure Entra ID user.
+Open the URL in a web browser and log in to Grafana with the Microsoft Entra ID user.
 
 ## Conclusion
 

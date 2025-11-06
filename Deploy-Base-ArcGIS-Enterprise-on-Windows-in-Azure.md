@@ -18,7 +18,7 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Service principal in Microsoft Azure account with Owner role
 * Software authorization files for ArcGIS Server and Portal for ArcGIS 11.5
-* SSL/TLS certificate for the ArcGIS Enterprise site domain name
+* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -110,9 +110,9 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 ### 3.3 Update application.tfvars.json file
 
-Upload the SSL certificate files to the `"/workspaces/gitops-demo/config/certificates"` directory in the workspace.
+Upload the SSL certificate file to the `"/workspaces/gitops-demo/config/certificates"` directory in the workspace if it's not there already.
 
-In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click the "Open" button to upload the files.
+In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
 
 Upload the ArcGIS Server and Portal for ArcGIS 11.5 authorization files to the `"config/authorization/11.5/"` directory in the codespace workspace.
 
