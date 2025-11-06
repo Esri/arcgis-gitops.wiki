@@ -155,8 +155,8 @@ Output:
 
 Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and update the following properties:
 
-* Replace the "deployment_fqdn" property value by the ArcGIS Enterprise deployment fully qualified domain name.
-* Replace the "ssl_certificate_arn" property value by the imported SSL certificate ARN.
+* Replace the "deployment_fqdn" property value with the ArcGIS Enterprise deployment fully qualified domain name.
+* Replace the "ssl_certificate_arn" property value with the imported SSL certificate ARN.
 
 ### 3.4 Install Helm Charts for ArcGIS Enterprise on Kubernetes
 
@@ -207,10 +207,10 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 
 Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
-* Replace the "helm_charts_version" property value by "1.5.0".
+* Replace the "helm_charts_version" property value with "1.5.0".
 * Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
-* Replace the "deployment_fqdn" property value by the ArcGIS Enterprise site fully qualified domain name.
-* Replace the "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" values by the ArcGIS Enterprise primary administrator account properties.
+* Replace the "deployment_fqdn" property value with the ArcGIS Enterprise site fully qualified domain name.
+* Replace the "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" values with the ArcGIS Enterprise primary administrator account properties.
 
 > The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
 > The primary administrator password must be at least eight characters in length. It must contain at least one alphabet letter (uppercase or lowercase), at least one digit, and at least one special character. All special characters are allowed.

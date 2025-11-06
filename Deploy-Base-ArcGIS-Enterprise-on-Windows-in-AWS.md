@@ -188,8 +188,8 @@ Output:
 
 Open config/aws/arcgis-enterprise-base-windows/infrastructure.tfvars.json file in the editor and update the following properties:
 
-* Replace the "deployment_fqdn" property value by the base ArcGIS Enterprise deployment fully qualified domain name.
-* Replace the "ssl_certificate_arn" property value by the imported SSL certificate ARN.
+* Replace the "deployment_fqdn" property value with the base ArcGIS Enterprise deployment fully qualified domain name.
+* Replace the "ssl_certificate_arn" property value with the imported SSL certificate ARN.
 
 ### 3.5 Update application.tfvars.json file
 
@@ -200,15 +200,15 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open config/aws/arcgis-enterprise-base-windows/application.tfvars.json file in the editor and update the following properties:
 
 * Change "arcgis_version" value to "11.5".
-* Replace "portal_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<portal authorization file name>"`.
-* Replace "server_authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<server authorization file name>"`.
-* Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" to the initial ArcGIS Enterprise administrator account properties.
+* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<portal authorization file name>"`.
+* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<server authorization file name>"`.
+* Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
 ### 3.6 Update site-index.json file
 
-Replace the "deployments" property value in config/aws/site-index.json file by `["arcgis-enterprise-base-windows"]`.
+Replace the "deployments" property value in config/aws/site-index.json file with `["arcgis-enterprise-base-windows"]`.
 
 ### 3.7 Commit and push the changes to the repository
 

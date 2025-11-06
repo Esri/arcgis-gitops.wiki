@@ -37,7 +37,7 @@ This step cleans up the AWS resources used by the ArcGIS Enterprise on Kubernete
 
 Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the site's backups S3 bucket.
 
-Run "enterprise-k8s-aws-backup" workflow in the GitHub Actions tab of the repository with the main branch to backup the deployment.
+Run "enterprise-k8s-aws-backup" workflow in the GitHub Actions tab of the repository with the main branch to back up the deployment.
 
 ### 2.2 Destroy the deployment
 

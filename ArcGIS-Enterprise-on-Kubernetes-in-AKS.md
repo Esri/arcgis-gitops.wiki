@@ -130,7 +130,7 @@ Replace `<storage account name>` with the storage account name and run the follo
 az storage container create --name tfbackend --account-name <storage account name> --auth-mode login
 ```
 
-Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID,  and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
+Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID, and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
 
 ```bash
 az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
@@ -278,7 +278,7 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 
 Open config/azure/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
-* Replace "authorization_file_path" property to the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
+* Replace "authorization_file_path" property value with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
 
 * Set "deployment_fqdn" property to the ArcGIS Enterprise site fully qualified domain name.
 
@@ -293,7 +293,7 @@ Change the "passcode" property value in backup.vars.json and restore.vars.json c
 
 ### 5.5 Update site-index.json file
 
-Replace the "deployments" property value in config/azure/site-index.json file by `["arcgis-enterprise-k8s"]`.
+Replace the "deployments" property value in config/azure/site-index.json file with `["arcgis-enterprise-k8s"]`.
 
 ### 5.6 Commit and push the changes to the repository
 

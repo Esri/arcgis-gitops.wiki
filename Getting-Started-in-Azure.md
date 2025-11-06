@@ -137,7 +137,7 @@ Replace `<storage account name>` with the storage account name and run the follo
 az storage container create --name tfbackend --account-name <storage account name> --auth-mode login
 ```
 
-Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID,  and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
+Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID, and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
 
 ```bash
 az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend

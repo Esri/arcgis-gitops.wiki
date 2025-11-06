@@ -58,7 +58,7 @@ git remote add upstream https://github.com/Esri/arcgis-gitops.git
 git fetch upstream
 ```
 
-Replace `<release branch>` by the arcgis-gitops repository's release branch name (for example `v0.2.0`) and checkout the release branch.
+Replace `<release branch>` with the arcgis-gitops repository's release branch name (for example `v0.2.0`) and checkout the release branch.
 
 ```bash
 git checkout <release branch>
@@ -180,7 +180,7 @@ Run "application" workflows with the upgrade branch for each deployment of the s
 
 ### 3.4 Backup the primary deployment
 
-Run "backup" workflows with the main branch for each deployment of the standby upgrade site to backup the deployments.
+Run "backup" workflows with the main branch for each deployment of the standby upgrade site to back up the deployments.
 
 > For base enterprise deployments set "backup_restore_mode" workflow input to "full" to create a full backup of the base enterprise deployment.
 

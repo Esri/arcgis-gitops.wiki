@@ -125,7 +125,7 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Set "arcgis_version" value to "11.5".
-* Replace "notebook_server_authorization_file_path" property value by the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
+* Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
