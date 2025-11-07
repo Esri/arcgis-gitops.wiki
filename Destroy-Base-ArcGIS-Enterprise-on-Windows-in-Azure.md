@@ -9,7 +9,7 @@ Duration: about 15 minutes
 Before you begin this walkthrough:
 
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* A base ArcGIS Enterprise on Windows operating system must be deployed in the site using [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
+* A base ArcGIS Enterprise on Windows must be deployed in the site using [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
 
 You will need the following resources and accounts:
 
