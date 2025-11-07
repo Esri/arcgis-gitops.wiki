@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of initial deployment of a h
 
 The walkthrough uses [azure/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows) template.
 
-Duration: about 4 hours
+Duration: about 5 hours
 
 ## Prerequisites
 
@@ -20,15 +20,15 @@ You will need the following resources and accounts:
 * Software authorization files for ArcGIS Server and Portal for ArcGIS 11.5
 * SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 
-## Step 1: Create and Configure a Codespace Workspace
+## Step 1: Create and Configure a Codespace
 
-This step creates a codespace workspace in the "gitops-demo" repository, installs Azure CLI, and logs into the Azure account.
+This step creates a codespace in the "gitops-demo" repository, installs Azure CLI, and logs into the Azure account.
 
 ### 1.1 Log in to GitHub.com account
 
 Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository from the "Your repositories" list.
 
-### 1.2 Create a codespace workspace in the new repository
+### 1.2 Create a codespace in the new repository
 
 In the "gitops-demo" repository, click the green "Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
@@ -114,7 +114,7 @@ Upload the SSL certificate file to the `"/workspaces/gitops-demo/config/certific
 
 In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
 
-Upload the ArcGIS Server and Portal for ArcGIS 11.5 authorization files to the `"config/authorization/11.5/"` directory in the codespace workspace.
+Upload the ArcGIS Server and Portal for ArcGIS 11.5 authorization files to the `"config/authorization/11.5/"` directory in the codespace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
@@ -156,7 +156,7 @@ Click on "Actions" tab in the repository, select "verify-site-config-azure" work
 
 This step runs the workflows [build base ArcGIS Enterprise Images](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/image), [provision Azure resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/infrastructure), [configure base ArcGIS Enterprise](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/backup) the deployment.
 
-### 4.1 Build base ArcGIS Enterprise AMI
+### 4.1 Build base ArcGIS Enterprise Image
 
 Run "enterprise-base-windows-azure-image" workflow that creates Azure VM image for the base ArcGIS Enterprise deployment.
 

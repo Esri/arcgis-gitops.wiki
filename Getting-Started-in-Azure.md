@@ -34,18 +34,18 @@ Open the [GitHub.com](https://github.com) URL in a web browser and log in to you
 
 ### 1.2 Create a new private repository from template
 
-Open the https://github.com/esri/arcgis-gitops URL in a web browser, click on "Use this template" green button, and select "Create a new repository" from the dropdown menu.
+Open the https://github.com/esri/arcgis-gitops URL in a web browser, click on the "Use this template" green button, and select "Create a new repository" from the dropdown menu.
 
-Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click "Create repository" button.
+Select the repository owner, enter "gitops-demo" as repository name and "Getting started with ArcGIS GitOps" as description, change the visibility to "Private", and click the "Create repository" button.
 
 | ![Create repository](images/getting-started-azure/create-repository.png "Create repository")
 |-|
 
 ## Step 2: Create Blob Container for Terraform Backend
 
-This step installs Azure CLI in a GitHub codespace workspace and uses it to create an Azure storage account and a blob container for Terraform backend that will be used by the workflows.
+This step installs Azure CLI in a GitHub codespace and uses it to create an Azure storage account and a blob container for Terraform backend that will be used by the workflows.
 
-### 2.1 Create a codespace workspace in the new repository
+### 2.1 Create a codespace in the new repository
 
 In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab,  and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
 
@@ -151,7 +151,7 @@ This step configures and validates secrets and variables in the repository setti
 
 Open the new repository settings by clicking on the "Settings" tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
-* Click on "New repository secret" button, enter `AZURE_CLIENT_ID` into the "Name" field, enter the service principal client ID into the "Secret" field, and click "Add secret" button.
+* Click on the "New repository secret" button, enter `AZURE_CLIENT_ID` into the "Name" field, enter the service principal client ID into the "Secret" field, and click the "Add secret" button.
 * Add `AZURE_CLIENT_SECRET` secret with the service principal client secret.
 * Add `AZURE_TENANT_ID` secret with the Microsoft Entra tenant ID.
 
@@ -167,7 +167,7 @@ For Kubernetes:
 
 Switch the "Secrets"/"Variables" tab to "Variables".
 
-* Click on "New repository variable" button, enter `AZURE_DEFAULT_REGION` into the "Name" field, enter "East US" into the "Value" field, and click "Add variable" button.
+* Click on the "New repository variable" button, enter `AZURE_DEFAULT_REGION` into the "Name" field, enter "East US" into the "Value" field, and click the "Add variable" button.
 * Add `AZURE_SUBSCRIPTION_ID` variable with the Azure subscription ID.
 * Add `TERRAFORM_BACKEND_STORAGE_ACCOUNT_NAME` variable with the Azure storage account name of Terraform backend.
 * Add `TERRAFORM_BACKEND_CONTAINER_NAME` variable set to "tfbackend".
@@ -179,7 +179,7 @@ Switch the "Secrets"/"Variables" tab to "Variables".
 
 ### 3.2 Validate the Azure service principal, ArcGIS Online, and Docker Hub credentials
 
-Click on "Actions" tab in the repository, select "validate-settings-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
+Click on "Actions" tab in the repository, select "validate-settings-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if the credentials are valid.
 
 | ![Run validate-settings-azure workflow](images/getting-started-azure/run-validate-settings-azure.png "Run validate-settings-azure workflow")
 |-|
@@ -205,7 +205,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Enable workflows"
+git commit -m "Enable arcgis-site-core workflows"
 ```
 
 ```bash
@@ -240,13 +240,13 @@ verify-site-config-azure            active  204336026
 
 This step creates networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise site.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on the "Actions" tab in the repository, refresh the web page, select "site-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 ### 4.3 Create resources for configuration management using Chef Cookbooks for ArcGIS
 
 > This step is required for ArcGIS Enterprise on Windows and Linux deployments.
 
-Click on "Actions" tab in the repository, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on the "Actions" tab in the repository, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 ### 4.4 Create Azure Application Gateway for the ArcGIS Enterprise site
 
@@ -288,7 +288,7 @@ git commit -m "Update ingress.tfvars.json"
 git push origin main
 ```
 
-Click on "Actions" tab in the repository, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 After the workflow run is complete, retrieve the public IP address of Application Gateway load balancer of the ingress deployment from the workflow outputs "public_ip_address" in the log or by running the following command:
 
@@ -304,7 +304,7 @@ Create an A record for the load balancer's public IP address in the DNS server m
 
 Run GitHub Actions workflow site-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
 
-Click on "Actions" tab in the repository, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
