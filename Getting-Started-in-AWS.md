@@ -43,7 +43,7 @@ This step installs AWS CLI in a GitHub codespace workspace and uses it to create
 
 ### 2.1 Create a codespace workspace in the new repository
 
-In the new repository, click the green `<> Code` button, switch the tab to "Codespaces",  and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the new repository, click the green `<> Code` button, switch the tab to "Codespaces",  and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/getting-started-aws/create-codespace.png "Create codespace")
 |-|

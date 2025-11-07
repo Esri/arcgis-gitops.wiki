@@ -32,7 +32,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 ### 1.2 Create a codespace workspace in the new repository
 
-In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/arcgis-enterprise-k8s-aws/create-codespace.png "Create codespace")
 |-|

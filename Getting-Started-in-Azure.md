@@ -47,7 +47,7 @@ This step installs Azure CLI in a GitHub codespace and uses it to create an Azur
 
 ### 2.1 Create a codespace in the new repository
 
-In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab,  and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab,  and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/getting-started-azure/create-codespace.png "Create codespace")
 |-|

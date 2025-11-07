@@ -28,7 +28,7 @@ You need to have the following resources and accounts:
 
 ## Step 1: Create and Configure a Codespace Workspace
 
-In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab, and click the "Create codespace on main" button. The codespace will be created and opened in a new browser tab.
+In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/arcgis-aks/create-codespace.png "Create codespace")
 |-|
