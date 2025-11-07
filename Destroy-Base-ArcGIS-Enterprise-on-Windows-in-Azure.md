@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of destroying base ArcGIS Enterprise deployment in Microsoft Azure that were deployed with [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
+This walkthrough will guide you through the process of destroying base ArcGIS Enterprise deployment in Microsoft Azure that was deployed with [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
 
 The walkthrough uses [azure/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows) template.
 
