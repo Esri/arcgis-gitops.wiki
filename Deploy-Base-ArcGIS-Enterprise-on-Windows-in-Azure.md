@@ -35,7 +35,7 @@ In the "gitops-demo" repository, click the green `<> Code` button, switch to the
 | ![Create codespace](images/arcgis-enterprise-base-windows-azure/create-codespace.png "Create codespace")
 |-|
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
+> Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
 
 ### 1.3 Install Azure CLI in the codespace
 

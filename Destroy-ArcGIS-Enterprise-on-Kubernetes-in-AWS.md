@@ -27,7 +27,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
+> Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.5.
 
 ## Step 2: Destroy the ArcGIS Enterprise on Kubernetes Deployment
 
@@ -43,7 +43,7 @@ Run "enterprise-k8s-aws-backup" workflow in the GitHub Actions tab of the reposi
 
 Run the "enterprise-k8s-aws-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
-> Note that the workflow does not destroy the deployment's backups.
+> The workflow does not destroy the deployment's backups.
 
 ## Step 3: Update the Configuration Files
 

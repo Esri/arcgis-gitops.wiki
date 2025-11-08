@@ -34,7 +34,7 @@ Browse to the private repository "gitops-demo" created in [Getting Started in AW
 
 In the new repository, click the green `<> Code` button, switch the tab to "Codespaces",  and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to step 1.4.
+> Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to step 1.4.
 
 ### 1.3 Install AWS CLI v2 in the codespace
 

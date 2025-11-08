@@ -28,7 +28,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step.
+> Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step.
 
 ## Step 2: Destroy the Base ArcGIS Enterprise Deployment
 

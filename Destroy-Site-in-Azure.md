@@ -34,7 +34,7 @@ Browse to the private repository "gitops-demo" created in [Getting Started in Az
 
 In the new repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to step 2.
+> Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to step 2.
 
 ### 1.3 Install Azure CLI in the codespace
 

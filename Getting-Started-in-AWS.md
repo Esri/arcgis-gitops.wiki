@@ -194,7 +194,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 Create an EC2 key pair to be used by the workflows to create EC2 instances. The key pair will be used to connect to the EC2 instances using Remote Desktop or SSH.
 
-> Note that the key pair is not required to connect to the EC2 instances using SSM Session Manager.
+> The key pair is not required to connect to the EC2 instances using SSM Session Manager.
 
 Run the following command replacing `<key name>` with the name of the key pair:
 

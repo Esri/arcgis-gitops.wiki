@@ -38,7 +38,7 @@ In the "gitops-demo" repository, click the green `<> Code` button, switch to the
 | ![Create codespace](images/arcgis-notebook-server-linux-aws/create-codespace.png "Create codespace")
 |-|
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
+> Instead of creating a codespace, you can also reuse the codespace created in [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
 
 ### 1.3 Install AWS CLI v2 in the codespace
 
