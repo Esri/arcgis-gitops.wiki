@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of destroying base ArcGIS Enterprise deployment in Microsoft Azure that was deployed with [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
+This walkthrough will guide you through the process of destroying a base ArcGIS Enterprise deployment in Microsoft Azure that was deployed with [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
 
 The walkthrough uses [azure/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows) template.
 
@@ -14,11 +14,11 @@ Before you begin this walkthrough:
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Service principal in Microsoft Azure account with the Owner role
+* A service principal in Microsoft Azure account with the Owner role
 
 ## Step 1: Create and Configure a Codespace
 
-This step creates a codespace in the "gitops-demo" repository, installs Azure CLI, and logs into the Azure account.
+This step creates a codespace in the "gitops-demo" repository.
 
 ### 1.1 Log in to GitHub.com account
 
@@ -28,7 +28,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
+> Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step.
 
 ## Step 2: Destroy the Base ArcGIS Enterprise Deployment
 
