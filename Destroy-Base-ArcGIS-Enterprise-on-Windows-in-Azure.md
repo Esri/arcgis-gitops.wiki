@@ -44,7 +44,7 @@ Run the "enterprise-base-windows-azure-backup" workflow in the GitHub Actions ta
 
 Run the "enterprise-base-windows-azure-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
-> Note that the workflow does not destroy the deployment's backups.
+> The workflow does not destroy the deployment's backups.
 
 ## Step 3: Update the Configuration Files
 
