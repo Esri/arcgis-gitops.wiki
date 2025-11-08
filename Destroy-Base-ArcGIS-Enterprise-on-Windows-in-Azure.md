@@ -30,22 +30,6 @@ In the "gitops-demo" repository, click the green `<> Code` button, switch to the
 
 > Note that instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
 
-### 1.3 Install Azure CLI in the codespace
-
-In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
-
-```bash
-curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-```
-
-### 1.4 Log in to Azure
-
-Run the following commands, replacing `<client id>`, `<client secret>`, and `<tenant id>` with the service principal's credentials:
-
-```bash
-az login --service-principal --username <client id> --password <client secret> --tenant <tenant id>
-```
-
 ## Step 2: Destroy the Base ArcGIS Enterprise Deployment
 
 This step cleans up the Azure resources used by the base ArcGIS Enterprise deployment.
@@ -71,8 +55,6 @@ This step updates the configuration files in the "gitops-demo" repository to rem
 In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on the "azure" subfolder. Double-click on "site-index.json" file to open it in the editor.
 
 Remove the "arcgis-enterprise-base-windows" entry from the "deployments" property array in `config/azure/site-index.json` file.
-
-### 3.2 Commit and push the changes to the repository
 
 ```bash
 git add --all
