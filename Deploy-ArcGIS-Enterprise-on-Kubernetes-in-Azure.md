@@ -1,6 +1,6 @@
-This walkthrough will guide you through the process of initial deployment and disaster recovery of ArcGIS Enterprise on Kubernetes 11.5 deployment in Microsoft Azure public cloud using GitHub Actions.
+This walkthrough will guide you through the process of deploying ArcGIS Enterprise on Kubernetes 11.5 in Microsoft Azure using GitHub Actions.
 
-The walkthrough uses [azure/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s) templates.
+The walkthrough uses [azure/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s) template.
 
 Duration: about 2 hours
 
@@ -9,14 +9,14 @@ Duration: about 2 hours
 Before you begin this walkthrough:
 
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site, including the Azure AKS cluster, must be provisioned in the Azure account.
+* The core resources for the ArcGIS Enterprise site, including the AKS cluster, must be provisioned in the Azure account.
 
-Refer to the [Create Site Core in Azure](Create-Site-Core-in-Azure) walkthrough for detailed instructions.
+Refer to the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough for detailed instructions.
 
 You need to have the following resources and accounts:
 
 * GitHub.com user account
-* Service principal in Microsoft Azure account with Owner role
+* A service principal in a Microsoft Azure account with the Owner role
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
 * Authorization file for ArcGIS Enterprise on Kubernetes 11.5
@@ -26,11 +26,11 @@ You need to have the following resources and accounts:
 
 > The authorization file and Helm charts for ArcGIS Enterprise on Kubernetes can be downloaded from [My Esri](https://my.esri.com).
 
-## Step 1: Create and Configure a Codespace Workspace
+## Step 1: Create and Configure a Codespace
 
-In the new repository, click the green "<> Code" button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
+In the private repository, click the green "<> Code" button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-| ![Create codespace](images/arcgis-aks/create-codespace.png "Create codespace")
+| ![Create codespace](images/arcgis-enterprise-k8s-azure/create-codespace.png "Create codespace")
 |-|
 
 ### 1.1 Install Azure CLI in the codespace
@@ -43,13 +43,13 @@ curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
 ### 1.2 Log in to Azure
 
-Run the following commands, replacing `<client id>`, `<client secret>`, and `<tenant id>` by the service principal's credentials:
+Run the following command, replacing `<client id>`, `<client secret>`, and `<tenant id>` with the service principal's credentials:
 
 ```bash
 az login --service-principal --username <client id> --password <client secret> --tenant <tenant id>
 ```
 
-Get all subscriptions for the tenant:
+List all subscriptions for the tenant:
 
 ```bash
 az account subscription list
@@ -74,7 +74,7 @@ Output:
 ]
 ```
 
-Note "subscriptionId" value of the subscription you want to use.
+Note the "subscriptionId" value of the subscription you want to use.
 
 Check that the service principal is in the Owner role in the subscription:
 
@@ -111,7 +111,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Enable /arcgis-enterprise-k8s workflows"
+git commit -m "Enable arcgis-enterprise-k8s workflows"
 ```
 
 ```bash
@@ -153,7 +153,7 @@ This step updates the configuration files used by the workflows.
 
 In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key, and chain files, and click the "Open" button to upload the files to the workspace.
 
-Click again on "config" folder, then on "azure" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "ingress.tfvars.json" file to open it in the editor.
+Click again on the "config" folder, then on "azure" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "ingress.tfvars.json" file to open it in the editor.
 
 Change "deployment_fqdn" value to the fully qualified domain name of the ArcGIS Enterprise site.
 
@@ -161,7 +161,7 @@ Replace "tls_certificate_path", "tls_private_key_path", and "ca_certificate_path
 
 ### 3.2 Install Helm Charts for ArcGIS Enterprise on Kubernetes
 
-In the EXPLORER sidebar of the codespace window, navigate to "azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, navigate to "azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz file and click the "Open" button to upload the file to the workspace.
 
 Change the current folder to the Helm charts subfolder:
 
@@ -190,16 +190,16 @@ rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
 Go back to the workspace root folder:
 
 ```bash
-cd /workspaces/arcgis-aks
+cd /workspaces/gitops-demo
 ```
 
 ### 3.3 Update organization.tfvars.json config file
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click the "Open" button to upload the file to the workspace.
 
-Open `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in the editor and update the following properties:
+Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in the editor and update the following properties:
 
-* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
+* Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/11.5/<authorization file name>"`.
 * Set "deployment_fqdn" property to the ArcGIS Enterprise site fully qualified domain name.
 * Set "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
 
@@ -230,28 +230,28 @@ git push origin main
 
 ### 3.7 Verify the site configuration
 
-Click on "Actions" tab in the repository, select "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
+Click on the "Actions" tab in the repository, select the "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the `Run workflow` button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
 
 ## Step 4: Deploy ArcGIS Enterprise on Kubernetes
 
-This step runs the workflows to [build Enterprise Admin CLI container image](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/image), [create Kubernetes namespace for the deployment and configure ingress](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/ingress), [create ArcGIS Enterprise organization](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/organization), test and backup the deployment.
+This step runs the workflows to [build Enterprise Admin CLI container image](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/image), [create Kubernetes namespace for the deployment and configure ingress](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/ingress), [create ArcGIS Enterprise organization](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s/organization), test and back up the deployment.
 
 ### 4.1 Build Enterprise Admin CLI container image
 
-Run "enterprise-k8s-azure-image" workflow that builds Enterprise Admin CLI container image and pushes it to the private ACR repository of the AKS cluster.
+Run the "enterprise-k8s-azure-image" workflow that builds Enterprise Admin CLI container image and pushes it to the private ACR repository of the AKS cluster.
 
 ### 4.2 Create ingress resources
 
-Run "enterprise-k8s-azure-ingress" workflow that creates the ingress resources for the ArcGIS Enterprise on Kubernetes deployment.
+Run the "enterprise-k8s-azure-ingress" workflow that creates the ingress resources for the ArcGIS Enterprise on Kubernetes deployment.
 
-After the workflow run is complete, retrieve DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for the load balancer in the DNS server managing the ArcGIS Enterprise site domain name.
+After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for the load balancer in the DNS server managing the ArcGIS Enterprise site domain name.
 
-| ![enterprise-k8s-azure-ingress workflow log](images/arcgis-aks/enterprise-k8s-azure-ingress-log.png "enterprise-k8s-azure-ingress workflow log")
+| ![enterprise-k8s-azure-ingress workflow log](images/arcgis-enterprise-k8s-azure/enterprise-k8s-azure-ingress-log.png "enterprise-k8s-azure-ingress workflow log")
 |-|
 
 ### 4.3 Create ArcGIS Enterprise organization
 
-Run "enterprise-k8s-azure-organization" workflow to deploy ArcGIS Enterprise on Kubernetes in the AKS cluster and create an ArcGIS Enterprise organization.
+Run the "enterprise-k8s-azure-organization" workflow to deploy ArcGIS Enterprise on Kubernetes in the AKS cluster and create an ArcGIS Enterprise organization.
 
 After the workflow run is complete, the ArcGIS Enterprise site will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
@@ -259,17 +259,17 @@ After the workflow run is complete, the ArcGIS Enterprise site will be accessibl
 
 ### 4.4 Test the deployment
 
-Run "enterprise-k8s-azure-test" workflow.
+Run the "enterprise-k8s-azure-test" workflow.
 
-### 4.5 Backup the deployment
+### 4.5 Back up the deployment
 
-Run "enterprise-k8s-azure-backup" workflow.
+Run the "enterprise-k8s-azure-backup" workflow.
 
-| ![Workflow runs](images/arcgis-aks/workflow-runs.png "Workflow runs")
+| ![Workflow runs](images/arcgis-enterprise-k8s-azure/workflow-runs.png "Workflow runs")
 |-|
 
 ## Conclusion
 
-The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
+The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Refer to the template and workflow documentation for other features and options.
 
 Follow [Destroy ArcGIS Enterprise on Kubernetes in Azure](Destroy-ArcGIS-Enterprise-on-Kubernetes-in-Azure) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.
