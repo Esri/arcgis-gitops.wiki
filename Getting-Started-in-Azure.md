@@ -302,6 +302,24 @@ Create an A record for the load balancer's public IP address in the DNS server m
 
 > This step is required for ArcGIS Enterprise on Kubernetes deployments.
 
+Register the required Azure providers by running the following commands:
+
+```bash
+az provider register --namespace Microsoft.Monitor --wait
+```
+
+```bash
+az provider register --namespace Microsoft.Dashboard --wait
+```
+
+```bash
+az provider register --namespace Microsoft.NetworkFunction --wait
+```
+
+```bash
+az provider register --namespace Microsoft.ServiceNetworking --wait
+```
+
 Run GitHub Actions workflow site-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
 
 Click on "Actions" tab in the repository, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
