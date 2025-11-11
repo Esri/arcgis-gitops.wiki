@@ -28,7 +28,7 @@ You need to have the following resources and accounts:
 
 ## Step 1: Create and Configure a Codespace
 
-In the private repository, click the green "<> Code" button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
+In the private repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
 | ![Create codespace](images/arcgis-enterprise-k8s-azure/create-codespace.png "Create codespace")
 |-|
@@ -47,51 +47,6 @@ Run the following command, replacing `<client id>`, `<client secret>`, and `<ten
 
 ```bash
 az login --service-principal --username <client id> --password <client secret> --tenant <tenant id>
-```
-
-List all subscriptions for the tenant:
-
-```bash
-az account subscription list
-```
-
-Output:
-
-```json
-[
-  {
-    "authorizationSource": "RoleBased",
-    "displayName": "Azure subscription",
-    "id": "/subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
-    "state": "Enabled",
-    "subscriptionId": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX",
-    "subscriptionPolicies": {
-      "locationPlacementId": "Public_2014-09-01",
-      "quotaId": "MSDNDevTest_2014-09-01",
-      "spendingLimit": "Off"
-    }
-  }
-]
-```
-
-Note the "subscriptionId" value of the subscription you want to use.
-
-Check that the service principal is in the Owner role in the subscription:
-
-```bash
-az role assignment list  --all --assignee <client id> --query "[].{roleDefinitionName:roleDefinitionName scope:scope}" --output tsv
-```
-
-Output:
-
-```text
-Owner   /subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
-```
-
-Set the current subscription:
-
-```bash
-az account set --subscription <subscription id>
 ```
 
 ## Step 2: Enable the Required Workflows
