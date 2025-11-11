@@ -212,6 +212,28 @@ After the workflow run is complete, retrieve the DNS name of the load balancer c
 | ![enterprise-k8s-azure-ingress workflow log](images/arcgis-enterprise-k8s-azure/enterprise-k8s-azure-ingress-log.png "enterprise-k8s-azure-ingress workflow log")
 |-|
 
+Alternatively, you can use the Azure CLI to retrieve the DNS name (FQDN).
+
+Make sure you have the CLI extension for ALB (Application Gateway for Containers) installed:
+
+```bash
+az extension add --name alb
+```
+
+List the frontends child resources of "arcgis" ALB:
+
+```bash
+az network alb frontend list --resource-group arcgis-k8s-cluster --alb-name arcgis -o table
+```
+
+Sample output:
+
+```text
+Fqdn                     Location    Name            ProvisioningState    ResourceGroup
+-----------------------  ----------  --------------  -------------------  ------------------
+xxxx.fz35.alb.azure.com  eastus      enterprise-k8s  Succeeded            arcgis-k8s-cluster
+```
+
 ### 4.3 Create ArcGIS Enterprise organization
 
 Run the "enterprise-k8s-azure-organization" workflow to deploy ArcGIS Enterprise on Kubernetes in the AKS cluster and create an ArcGIS Enterprise organization.
