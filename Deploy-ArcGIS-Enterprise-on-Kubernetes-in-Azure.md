@@ -104,7 +104,8 @@ validate-settings-aws                         active  204336023
 validate-settings-azure                       active  204336024
 verify-site-config-aws                        active  204336025
 verify-site-config-azure                      active  204336026
-Copilot coding agent                          active  205030856```
+Copilot coding agent                          active  205030856
+```
 
 ## Step 3: Update Config Files
 
