@@ -20,7 +20,7 @@ You need to have the following resources and accounts:
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
 * Authorization file for ArcGIS Enterprise on Kubernetes 11.5
-* Helm charts for ArcGIS Enterprise on Kubernetes 11.5 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz)
+* Helm charts for ArcGIS Enterprise on Kubernetes 11.5 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.4_198043.tgz)
 * Domain name for the ArcGIS Enterprise site
 * SSL certificate files (certificate, private key, and chain files in PEM format) for the ArcGIS Enterprise site domain name
 
@@ -84,21 +84,27 @@ gh workflow list
 Output:
 
 ```text
-NAME                               STATE   ID       
-enterprise-k8s-azure-backup        active  138163280
-enterprise-k8s-azure-destroy       active  138163281
-enterprise-k8s-azure-image         active  138163282
-enterprise-k8s-azure-ingress       active  138163283
-enterprise-k8s-azure-organization  active  138163284
-enterprise-k8s-azure-restore       active  138163285
-enterprise-k8s-azure-test          active  138163286
-site-core-azure-destroy            active  138163287
-site-core-azure                    active  138163288
-site-k8s-cluster-azure-destroy     active  138163289
-site-k8s-cluster-azure             active  138163290
-validate-settings-aws              active  137938401
-validate-settings-azure            active  137938402
-```
+NAME                                          STATE   ID       
+enterprise-k8s-azure-backup                   active  205780057
+enterprise-k8s-azure-destroy                  active  205780058
+enterprise-k8s-azure-image                    active  205780059
+enterprise-k8s-azure-ingress                  active  205780060
+enterprise-k8s-azure-organization             active  205780061
+enterprise-k8s-azure-restore                  active  205780062
+enterprise-k8s-azure-test                     active  205780063
+site-automation-chef-azure-destroy            active  204358554
+site-automation-chef-azure                    active  204358555
+site-core-azure-destroy                       active  204358556
+site-core-azure                               active  204358557
+site-ingress-azure-destroy                    active  204358558
+site-ingress-azure                            active  204358559
+site-k8s-cluster-azure-destroy                active  204358560
+site-k8s-cluster-azure                        active  204358561
+validate-settings-aws                         active  204336023
+validate-settings-azure                       active  204336024
+verify-site-config-aws                        active  204336025
+verify-site-config-azure                      active  204336026
+Copilot coding agent                          active  205030856```
 
 ## Step 3: Update Config Files
 
@@ -116,7 +122,7 @@ Replace "tls_certificate_path", "tls_private_key_path", and "ca_certificate_path
 
 ### 3.2 Install Helm Charts for ArcGIS Enterprise on Kubernetes
 
-In the EXPLORER sidebar of the codespace window, navigate to "azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz file and click the "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, navigate to "azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.4_198043.tgz file and click the "Open" button to upload the file to the workspace.
 
 Change the current folder to the Helm charts subfolder:
 
@@ -127,19 +133,19 @@ cd azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/
 Extract the Helm charts from the archive:
 
 ```bash
-tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.4_198043.tgz
 ```
 
 Rename the extracted subfolder to the Helm chart version:
 
 ```bash
-mv arcgis-enterprise 1.5.0
+mv arcgis-enterprise 1.5.4
 ```
 
 Delete the Helm charts archive:
 
 ```bash
-rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.4_198043.tgz
 ```
 
 Go back to the workspace root folder:
