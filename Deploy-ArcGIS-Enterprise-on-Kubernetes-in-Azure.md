@@ -161,6 +161,7 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 
 Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in the editor and update the following properties:
 
+* Replace the "helm_charts_version" property value with "1.5.4".
 * Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/11.5/<authorization file name>"`.
 * Set "deployment_fqdn" property to the ArcGIS Enterprise site fully qualified domain name.
 * Set "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
