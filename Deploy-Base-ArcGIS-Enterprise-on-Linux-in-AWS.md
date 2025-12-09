@@ -17,7 +17,7 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, EC2 instances, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, AmazonEC2ReadOnlyAccess, and AmazonSSMFullAccess AWS managed IAM policies)
-* Software authorization files for ArcGIS Server and Portal for ArcGIS 11.5
+* Software authorization files for ArcGIS Server and Portal for ArcGIS 12.0
 * Domain name for the ArcGIS Enterprise site
 * SSL/TLS certificate for the ArcGIS Enterprise site domain name
 
@@ -154,7 +154,7 @@ Update config/aws/arcgis-enterprise-base-linux/image.vars.json config file to sp
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-base-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-Change "arcgis_version" value to "11.5".
+Change "arcgis_version" value to "12.0".
 
 ### 3.3 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
 
@@ -191,15 +191,15 @@ Open config/aws/arcgis-enterprise-base-linux/infrastructure.tfvars.json file in 
 
 ### 3.5 Update application.tfvars.json file
 
-Upload the ArcGIS Server and Portal for ArcGIS 11.5 authorization files to the "config/authorization/11.5/" directory in the codespace workspace.
+Upload the ArcGIS Server and Portal for ArcGIS 12.0 authorization files to the "config/authorization/12.0/" directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
 Open config/aws/arcgis-enterprise-base-linux/application.tfvars.json file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "11.5".
-* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<portal authorization file name>"`.
-* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<server authorization file name>"`.
+* Change "arcgis_version" value to "12.0".
+* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<portal authorization file name>"`.
+* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<server authorization file name>"`.
 * Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.

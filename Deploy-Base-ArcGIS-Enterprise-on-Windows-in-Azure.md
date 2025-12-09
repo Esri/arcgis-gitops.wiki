@@ -17,7 +17,7 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 * Service principal in Microsoft Azure account with Owner role
-* Software authorization files for ArcGIS Server and Portal for ArcGIS 11.5
+* Software authorization files for ArcGIS Server and Portal for ArcGIS 12.0
 * SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 
 ## Step 1: Create and Configure a Codespace
@@ -106,7 +106,7 @@ Update config/azure/arcgis-enterprise-base-windows/image.vars.json config file t
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "azure" subfolder, and then on "arcgis-enterprise-base-windows" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-* Change "arcgis_version" value to "11.5".
+* Change "arcgis_version" value to "12.0".
 
 ### 3.3 Update application.tfvars.json file
 
@@ -114,16 +114,16 @@ Upload the SSL certificate file to the `"/workspaces/gitops-demo/config/certific
 
 In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
 
-Upload the ArcGIS Server and Portal for ArcGIS 11.5 authorization files to the `"config/authorization/11.5/"` directory in the codespace.
+Upload the ArcGIS Server and Portal for ArcGIS 12.0 authorization files to the `"config/authorization/12.0/"` directory in the codespace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
 Open `"config/azure/arcgis-enterprise-base-windows/application.tfvars.json"` file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "11.5".
+* Change "arcgis_version" value to "12.0".
 * Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>.pfx"` and "keystore_file_password" property to password of the keystore file.
-* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<portal authorization file name>"`.
-* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<server authorization file name>"`.
+* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<portal authorization file name>"`.
+* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<server authorization file name>"`.
 * Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
