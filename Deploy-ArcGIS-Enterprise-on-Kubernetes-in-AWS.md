@@ -17,8 +17,8 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
-* Software authorization files for ArcGIS Enterprise on Kubernetes 11.5
-* Helm charts for ArcGIS Enterprise on Kubernetes 11.5 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642)
+* Software authorization files for ArcGIS Enterprise on Kubernetes 12.0
+* Helm charts for ArcGIS Enterprise on Kubernetes 12.0 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz)
 * Domain name for the ArcGIS Enterprise site
 * SSL/TLS certificate for the ArcGIS Enterprise site domain name
 
@@ -123,7 +123,7 @@ Update the config/aws/arcgis-enterprise-k8s/image.vars.json config file to speci
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-* Change "arcgis_version" value to "11.5".
+* Change "arcgis_version" value to "12.0".
 
 ### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
 
@@ -163,10 +163,10 @@ Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and
 The Helm Charts are used to deploy the ArcGIS Enterprise components in the Kubernetes cluster.
 Each ArcGIS Enterprise on Kubernetes version requires its own Helm Charts version.
 
-Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz to `"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/"` directory in the workspace.
+Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz to `"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/"` directory in the workspace.
 
 In the EXPLORER sidebar of the codespace window, navigate to
-"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
 file and click the "Open" button to upload the file to the workspace.
 
 Change the current folder to the Helm charts subfolder:
@@ -178,19 +178,19 @@ cd aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/
 Extract the Helm charts from the archive:
 
 ```bash
-tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
 ```
 
 Rename the extracted subfolder to the Helm chart version:
 
 ```bash
-mv arcgis-enterprise 1.5.0
+mv arcgis-enterprise 1.6.0
 ```
 
 Delete the Helm charts archive:
 
 ```bash
-rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.5.0_195642.tgz
+rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
 ```
 
 Go back to the workspace root folder:
@@ -201,14 +201,14 @@ cd /workspaces/arcgis-aks
 
 ### 3.5 Update organization.tfvars.json config file
 
-Upload the ArcGIS Enterprise on Kubernetes 11.5 authorization file to the `"config/authorization/11.5/"` directory in the codespace workspace.
+Upload the ArcGIS Enterprise on Kubernetes 12.0 authorization file to the `"config/authorization/12.0/"` directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "11.5" as the folder name. Right-click on the new "11.5" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
-* Replace the "helm_charts_version" property value with "1.5.0".
-* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/11.5/<authorization file name>"`.
+* Replace the "helm_charts_version" property value with "1.6.0".
+* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<authorization file name>"`.
 * Replace the "deployment_fqdn" property value with the ArcGIS Enterprise site fully qualified domain name.
 * Replace the "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" values with the ArcGIS Enterprise primary administrator account properties.
 
