@@ -150,7 +150,7 @@ Output:
 
 ### 2.7 Create IAM policies for the workflows
 
-Use create-iam-policies script to create IAM policies using each of the JSON files in `aws/iam-policies` directory of the repository.
+In the codespace, use create-iam-policies.sh script to create IAM policies for each of the JSON files in `aws/iam-policies` directory of the repository.
 
 Change the current directory:
 
