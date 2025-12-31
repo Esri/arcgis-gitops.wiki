@@ -110,7 +110,7 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 ### 3.3 Update application.tfvars.json file
 
-Upload the SSL certificate file to the `"/workspaces/gitops-demo/config/certificates"` directory in the workspace if it's not there already.
+Upload the SSL certificate file to the `"config/certificates"` directory in the workspace if it's not there already.
 
 In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
 
@@ -121,7 +121,7 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open `"config/azure/arcgis-enterprise-base-windows/application.tfvars.json"` file in the editor and update the following properties:
 
 * Change "arcgis_version" value to "12.0".
-* Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>.pfx"` and "keystore_file_password" property to password of the keystore file.
+* Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>"` and "keystore_file_password" property with the password of the keystore file.
 * Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<server authorization file name>"`.
 * Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.
