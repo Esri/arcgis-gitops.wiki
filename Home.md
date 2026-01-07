@@ -1,4 +1,6 @@
-To get started with *ArcGIS Automation using GitHub Actions*, follow step-by-step instructions to deploy ArcGIS Enterprise on various operating systems and cloud platforms.
+To get started with *ArcGIS Automation using GitHub Actions*, follow the step-by-step walkthroughs to deploy ArcGIS Enterprise on various operating systems and cloud platforms.
+
+> The walkthroughs are designed for GitHub Free plan. They try to keep it simple and do not always follow the [GitOps Best Practices](GitOps-Best-Practices). However, it is recommended to follow those best practices when implementing GitOps in your organization.
 
 ## Amazon Web Services
 
