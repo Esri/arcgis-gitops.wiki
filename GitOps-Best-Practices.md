@@ -12,7 +12,7 @@ Configure repository settings to [prevent direct pushes to the main branch](http
 
 ## Consider Using GitHub Environments
 
-GitHub Environments (a GitHub Actions feature) provide isolated contexts for managing deployment targets, configurations, and security settings, such as development, staging, and production.
+[GitHub Environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (a GitHub Actions feature) provide isolated contexts for managing deployment targets, configurations, and security settings, such as development, staging, and production.
 
 > For access to environments, environment secrets, and deployment branches in private or internal repositories, you must use GitHub Pro, GitHub Team, or GitHub Enterprise.
 
@@ -22,4 +22,4 @@ Though in-place upgrades are supported by the workflows, blue-green upgrades are
 
 ## Consider Using GitHub Copilot
 
-GitHub Copilot can assist in complex customization and configuration management tasks by providing AI-powered code suggestions.
+[GitHub Copilot](https://github.com/features/copilot) can assist in complex customization and configuration management tasks by providing AI-powered code suggestions.
