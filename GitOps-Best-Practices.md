@@ -1,18 +1,14 @@
 This document outlines the best practices for deployment and operation of ArcGIS Enterprise site using GitOps methodologies.
 
-## Use Feature Branches
+## Consider Following the GitHub Flow Workflow
 
-Create a new branch for every new feature, bug fix, or experiment. Never work directly on the main (default) branch.
+[GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow) is a lightweight, branch-based workflow that complements GitOps by using PR-driven changes to provide a simple, auditable, and automation-friendly way to continuously reconcile production systems to the desired state declared in Git.
+
+## Consider Protecting the Main Branch
 
 The main branch should always reflect a production-ready state.
 
-## Protect the Main Branch
-
-Configure repository settings to prevent direct pushes to the main branch. All changes should enter via Pull Requests (PRs) after a successful code review and CI/CD check.
-
-## Use Pull Requests (PRs) and Code Reviews
-
-PRs are an essential part of the modern workflow, facilitating peer review, automated testing (CI checks), and discussion before merging code into the main branch.
+Configure repository settings to [prevent direct pushes to the main branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule), ensuring all changes enter via Pull Requests (PRs) after a successful code review and CI/CD check.
 
 ## Consider Using GitHub Environments
 
