@@ -1,5 +1,3 @@
-# GitOps Best Practices
-
 This document outlines the best practices for deployment and operation of ArcGIS Enterprise site using GitOps methodologies.
 
 ## Use Feature Branches
