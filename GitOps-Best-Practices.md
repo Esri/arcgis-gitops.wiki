@@ -10,6 +10,16 @@ The main branch should always reflect a production-ready state.
 
 Configure repository settings to [prevent direct pushes to the main branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule), ensuring all changes enter via Pull Requests (PRs) after a successful code review and CI/CD check.
 
+## Consider Using Workflow Triggers on Pull Requests
+
+The repository does not provide a single CI/CD pipeline that automatically deploys changes when code is merged into the main branch. Instead, it provides modular GitHub Actions workflows that can be triggered as needed to create or upgrade ArcGIS Enterprise site deployments.
+
+The workflows are configured to run manually using workflow_dispatch trigger. However, you can customize the workflows to be triggered automatically based on your requirements. Some common customizations include:
+
+* `*-backup` workflows can be modified to be triggered periodically using the `schedule` trigger.
+* To check the terraform execution plans on configuration changes, the `site-*` and `*-infrastructure` workflows can be modified to be triggered on pull requests with `terraform_command` set to `plan` instead of `apply`.
+* `verify-site-config-*` workflows can be modified to be triggered on any pull request to verify integrity of the configuration changes.
+
 ## Consider Using GitHub Environments
 
 [GitHub Environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments) (a GitHub Actions feature) provide isolated contexts for managing deployment targets, configurations, and security settings, such as development, staging, and production.

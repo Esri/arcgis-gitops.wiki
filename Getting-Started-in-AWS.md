@@ -19,6 +19,8 @@ Before you begin, you need to have the following resources and accounts:
 * Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
 * (For Windows and Linux platforms) ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
+* Domain name for the ArcGIS Enterprise site
+* SSL/TLS certificate for the domain name
 
 ## Step 1: Create Private GitHub Repository
 
@@ -214,6 +216,7 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
 * Add `AWS_SECRET_ACCESS_KEY` secret with the gitops-demo user's AWS secret access key.
 * Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
 * Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
+* Add `ENTERPRISE_ADMIN_EMAIL` secret with the site administrator e-mail address.
 
 For ArcGIS Enterprise on Kubernetes:
 
@@ -263,8 +266,6 @@ git commit -m "Enable workflows"
 git push origin main
 ```
 
-### 4.2 List the available workflows in the repository
-
 Ensure that the workflows are enabled and available in the repository. You can list the available workflows using the GitHub CLI or by clicking on "Actions" tab in the repository.
 
 Run the following command in the codespace terminal:
@@ -281,33 +282,87 @@ site-automation-chef-aws-destroy  active  134673781
 site-automation-chef-aws          active  134673782
 site-core-aws-destroy             active  134673783
 site-core-aws                     active  134673784
+site-ingress-aws                  active  134673784
+site-ingress-aws-destroy          active  134673783
 site-k8s-cluster-aws-destroy      active  134673785
 site-k8s-cluster-aws              active  134673786
 validate-settings-aws             active  134658438
 validate-settings-azure           active  134658439
 ```
 
-### 4.3 Run site-core-aws workflow
+### 4.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
+
+Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
+
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files.
+
+Run the following command in the codespace Terminal replacing arcgis-enterprise.crt, arcgis-enterprise.key, and arcgis-enterprise.ca-bundle by the uploaded file names:
+
+```bash
+cd /workspaces/gitops-demo/config/certificates
+```
+
+```bash
+aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis
+```
+
+Output:
+
+```json
+{
+    "CertificateArn": "arn:aws:acm:us-west-2:012345678900:certificate/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
+}
+```
+
+> Alternatively, you can provision the SSL certificate using AWS Certificate Manager.
+
+### 4.3 Update ingress.tfvars.json file
+
+Open config/aws/arcgis-site-core/ingress.tfvars.json file in the editor and update the following properties:
+
+1. Set "ssl_certificate_arn" property to the imported certificate ARN.
+2. Set "deployment_fqdn" property to the ArcGIS Enterprise site domain name.
+3. Commit the changes to the `main` branch and push the branch to GitHub.
+
+## Step 5: Provision Core AWS Resources for the Site
+
+This step runs GitHub Actions workflows to provision core AWS resources for the ArcGIS Enterprise site.
+
+### 5.1 Run site-core-aws workflow
 
 Run GitHub Actions workflow site-core-aws to create networking, storage, and identity AWS resource shared across multiple deployments of an ArcGIS Enterprise site.
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 4.4 Run site-automation-chef-aws workflow
+### 5.2 Run site-automation-chef-aws workflow
+
+> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
 
 Run GitHub Actions workflow site-automation-chef-aws to create resources required for ArcGIS Enterprise deployments configuration management using Chef Cookbooks for ArcGIS.
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
+### 5.3 Run site-ingress-aws workflow
+
 > This step is not required for ArcGIS Enterprise on Kubernetes deployments.
 
-### 4.5 Run site-k8s-cluster-aws workflow
+Run GitHub Actions workflow site-ingress-aws to create and configure an Application Load Balancer for Windows and Linux ArcGIS Enterprise deployments.
+
+After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
+
+```bash
+aws ssm get-parameter --name "/arcgis/arcgis/enterprise-ingress/alb/dns-name" --query "Parameter.Value" --output text
+```
+
+Create a CNAME record for the load balancer DNS name in the DNS server of the base ArcGIS Enterprise domain.
+
+### 5.4 Run site-k8s-cluster-aws workflow
+
+> This step is not required for ArcGIS Enterprise on Windows and Linux deployments.
 
 Run GitHub Actions workflow site-k8s-cluster-aws to deploy an Amazon EKS cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.  
 
 Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
-
-> This step is not required for ArcGIS Enterprise on Windows and Linux deployments.
 
 | ![arcgis-site-core template workflows](images/getting-started-aws/arcgis-site-core-workflows.png "arcgis-site-core template workflows")
 |-|

@@ -18,8 +18,6 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization file for ArcGIS Server 12.0
-* Domain name for the ArcGIS Server site
-* SSL/TLS certificate for the ArcGIS Server site domain name
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -121,6 +119,8 @@ site-automation-chef-aws-destroy  active  134673781
 site-automation-chef-aws          active  134673782
 site-core-aws-destroy             active  134673783
 site-core-aws                     active  134673784
+site-ingress-aws                  active  134673784
+site-ingress-aws-destroy          active  134673783
 site-k8s-cluster-aws-destroy      active  134673785
 site-k8s-cluster-aws              active  134673786
 validate-settings-aws             active  134658438
@@ -192,7 +192,6 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
   > The user name must be between 6 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
 * Add `ENTERPRISE_ADMIN_PASSWORD` secret with the ArcGIS Server administrator user password.
   > The password must be between 8 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
-* Add `ENTERPRISE_ADMIN_EMAIL` secret with the ArcGIS Server administrator e-mail address.
 
 ### 3.2 Update image.vars.json file
 
@@ -202,41 +201,7 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 Change "arcgis_version" value to "12.0".
 
-### 3.3 Import the SSL/TLS certificate for ArcGIS Server site domain name to AWS Certificate Manager
-
-Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
-
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key and chain files, and click "Open" button to upload the files.
-
-Run the following command in the codespace Terminal replacing arcgis-server.crt, arcgis-server.key, and arcgis-server.ca-bundle by the uploaded file names:
-
-```bash
-cd /workspaces/gitops-demo/config/certificates
-```
-
-```bash
-aws acm import-certificate --certificate fileb://arcgis-server.crt --private-key fileb://arcgis-server.key --certificate-chain fileb://arcgis-server.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis
-```
-
-Output:
-
-```json
-{
-    "CertificateArn": "arn:aws:acm:us-west-2:012345678900:certificate/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
-}
-```
-
-> Alternatively, you can provision the SSL certificate using AWS Certificate Manager.
-
-### 3.4 Update infrastructure.tfvars.json file
-
-Open config/aws/arcgis-server-linux/infrastructure.tfvars.json file in the editor and update the following properties:
-
-* Set "alb_deployment_id" property to `null`.
-* Set "deployment_fqdn" property to the ArcGIS Server deployment fully qualified domain name.
-* Replace the "ssl_certificate_arn" property by the imported SSL certificate ARN.
-
-### 3.5 Update application.tfvars.json file
+### 3.3 Update application.tfvars.json file
 
 Upload the ArcGIS Server 12.0 authorization file to the "config/authorization/12.0/" directory in the codespace workspace.
 
@@ -249,11 +214,11 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.6 Update site-index.json file
+### 3.4 Update site-index.json file
 
 Replace the "deployments" property value in config/aws/site-index.json file by `["arcgis-server-linux"]`.
 
-### 3.7 Commit and push the changes to the repository
+### 3.5 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -267,7 +232,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.8 Verify the configuration files
+### 3.6 Verify the configuration files
 
 Run "verify-site-config-aws" workflow to verify the site configuration.
 
@@ -287,16 +252,10 @@ Wait for the workflow to complete.
 
 Run "server-linux-aws-infrastructure" workflow that creates AWS resources for ArcGIS Server deployment.
 
+Wait for the workflow to complete.
+
 | ![Run server-linux-aws-infrastructure workflow](images/arcgis-server-linux-aws/run-server-linux-aws-infrastructure.png "Run server-linux-aws-infrastructure workflow")
 |-|
-
-After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
-
-```bash
-aws ssm get-parameter --name "/arcgis/arcgis/server-linux/alb/dns-name" --query "Parameter.Value" --output text
-```
-
-Create a CNAME record for the load balancer DNS name in the DNS server managing the ArcGIS Server domain name.
 
 ### 4.3 Configure the ArcGIS Server deployment
 
