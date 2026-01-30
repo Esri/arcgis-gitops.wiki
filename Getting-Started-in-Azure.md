@@ -2,12 +2,10 @@ This walkthrough will guide you through using GitHub Actions to provision core r
 
 In particular, the walkthrough will:
 
-1. Create a private GitHub repository for the site
-2. Create an Azure storage account and blob container for Terraform backend
+1. Create a private GitHub repository
+2. Create an Azure Blob Container for Terraform backend
 3. Configure the private GitHub repository settings
 4. Provision core Azure resources for the site
-5. Create Chef automation resources and Application Gateway for Windows and Linux deployments
-6. Deploy AKS cluster for Kubernetes deployments
 
 The walkthrough uses [azure/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core) template.
 

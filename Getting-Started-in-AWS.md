@@ -2,7 +2,7 @@ This walkthrough will guide you through using GitHub Actions to provision core r
 
 In particular, the walkthrough will:
 
-1. Create a private GitHub repository for the site
+1. Create private GitHub repository
 2. Create IAM user, IAM policies, and S3 bucket for Terraform backend
 3. Configure the private GitHub repository settings
 4. Provision core AWS resources for the site
