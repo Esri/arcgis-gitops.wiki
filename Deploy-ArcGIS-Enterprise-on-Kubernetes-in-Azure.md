@@ -163,8 +163,7 @@ Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in
 
 * Replace the "helm_charts_version" property value with "1.6.0".
 * Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/12.0/<authorization file name>"`.
-* Set "deployment_fqdn" property to the ArcGIS Enterprise site fully qualified domain name.
-* Set "admin_first_name", "admin_last_name", "admin_username", "admin_password", "admin_email", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
+* Set "admin_first_name", "admin_last_name", "admin_username", "admin_password", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
 * If the Docker Hub image registry is not "esridocker", replace "image_repository_prefix" property value with `"docker-hub/<docker-hub-username>"`.
 
 > The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).

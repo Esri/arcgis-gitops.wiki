@@ -121,7 +121,6 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open `"config/azure/arcgis-enterprise-base-windows/application.tfvars.json"` file in the editor and update the following properties:
 
 * Change "arcgis_version" value to "12.0".
-* Replace the "deployment_fqdn" property value with the base ArcGIS Enterprise deployment fully qualified domain name.
 * Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>"` and "keystore_file_password" property with the password of the keystore file.
 * Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<server authorization file name>"`.
