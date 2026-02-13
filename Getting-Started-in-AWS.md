@@ -17,7 +17,7 @@ Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
-* (For Windows and Linux platforms) ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
+* ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
 * Domain name for the ArcGIS Enterprise site
 * SSL/TLS certificate for the domain name

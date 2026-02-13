@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of deploying ArcGIS Enterpri
 
 The walkthrough uses [azure/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s) template.
 
-Duration: about 2 hours
+Duration: about 1 hour
 
 ## Prerequisites
 
@@ -20,7 +20,6 @@ You need to have the following resources and accounts:
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
 * Authorization file for ArcGIS Enterprise on Kubernetes 12.0
-* Helm charts for ArcGIS Enterprise on Kubernetes 12.0 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz)
 * Domain name for the ArcGIS Enterprise site
 * SSL certificate files (certificate, private key, and chain files in PEM format) for the ArcGIS Enterprise site domain name
 
@@ -107,11 +106,20 @@ verify-site-config-azure                      active  204336026
 Copilot coding agent                          active  205030856
 ```
 
-## Step 3: Update Config Files
+## Step 3: Set Secrets and Update Config Files
 
-This step updates the configuration files used by the workflows.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the site configuration.
 
-### 3.1 Update ingress.tfvars.json config file
+### 3.1 Configure GitHub Actions secrets
+
+Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
+
+* Click on "New repository secret" button, enter `ENTERPRISE_K8S_ADMIN_USERNAME` into the "Name" field, enter the ArcGIS Enterprise on Kubernetes administrator user name into the "Value" field, and click "Add secret" button.
+  > The user name must be at least six characters. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
+* Add `ENTERPRISE_K8S_ADMIN_PASSWORD` secret with the ArcGIS Enterprise on Kubernetes administrator user password.
+  > The password must be at least eight characters. It must contain at least one alphabet letter (uppercase or lowercase), one digit, and one special character. All special characters are allowed.
+
+### 3.2 Update ingress.tfvars.json config file
 
 In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate, private key, and chain files, and click the "Open" button to upload the files to the workspace.
 
@@ -121,53 +129,16 @@ Change "deployment_fqdn" value to the fully qualified domain name of the ArcGIS 
 
 Replace "tls_certificate_path", "tls_private_key_path", and "ca_certificate_path" properties with the uploaded SSL certificate file paths.
 
-### 3.2 Install Helm Charts for ArcGIS Enterprise on Kubernetes
-
-In the EXPLORER sidebar of the codespace window, navigate to "azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz file and click the "Open" button to upload the file to the workspace.
-
-Change the current folder to the Helm charts subfolder:
-
-```bash
-cd azure/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/
-```
-
-Extract the Helm charts from the archive:
-
-```bash
-tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
-```
-
-Rename the extracted subfolder to the Helm chart version:
-
-```bash
-mv arcgis-enterprise 1.6.0
-```
-
-Delete the Helm charts archive:
-
-```bash
-rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
-```
-
-Go back to the workspace root folder:
-
-```bash
-cd /workspaces/gitops-demo
-```
-
 ### 3.3 Update organization.tfvars.json config file
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click the "Open" button to upload the file to the workspace.
 
 Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in the editor and update the following properties:
 
-* Replace the "helm_charts_version" property value with "1.6.0".
+* Change "arcgis_version" value to "12.0".
 * Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/12.0/<authorization file name>"`.
-* Set "admin_first_name", "admin_last_name", "admin_username", "admin_password", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
+* Set "admin_first_name", "admin_last_name", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
 * If the Docker Hub image registry is not "esridocker", replace "image_repository_prefix" property value with `"docker-hub/<docker-hub-username>"`.
-
-> The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
-> The primary administrator password must be at least eight characters in length. It must contain at least one alphabet letter (uppercase or lowercase), at least one digit, and at least one special character. All special characters are allowed.
 
 ### 3.4 Update backup.vars.json and restore.vars.json config files
 

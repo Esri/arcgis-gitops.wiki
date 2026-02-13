@@ -18,7 +18,6 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization files for ArcGIS Enterprise on Kubernetes 12.0
-* Helm charts for ArcGIS Enterprise on Kubernetes 12.0 (ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz)
 * Domain name for the ArcGIS Enterprise site
 * SSL/TLS certificate for the ArcGIS Enterprise site domain name
 
@@ -113,17 +112,18 @@ export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output tex
 aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseK8s --user-name gitops-demo
 ```
 
-## Step 3: Update Config Files
+## Step 3: Set Secrets and Update Config Files
 
-This step updates the configuration files used by the workflows.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the site configuration.
 
-### 3.1 Update image.vars.json file
+### 3.1 Configure GitHub Actions secrets
 
-Update the config/aws/arcgis-enterprise-k8s/image.vars.json config file to specify the ArcGIS Enterprise version and patches to be installed.
+Open the new repository settings by clicking on the `Settings` tab in the repository, then click on "Secrets and Variables" menu item from "Security" section of the left sidebar, and select "Actions" from the dropdown menu.
 
-In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "image.vars.json" file to open it in the editor.
-
-* Change "arcgis_version" value to "12.0".
+* Click on "New repository secret" button, enter `ENTERPRISE_K8S_ADMIN_USERNAME` into the "Name" field, enter the ArcGIS Enterprise on Kubernetes administrator user name into the "Value" field, and click "Add secret" button.
+  > The user name must be at least six characters. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
+* Add `ENTERPRISE_K8S_ADMIN_PASSWORD` secret with the ArcGIS Enterprise on Kubernetes administrator user password.
+  > The password must be at least eight characters. It must contain at least one alphabet letter (uppercase or lowercase), one digit, and one special character. All special characters are allowed.
 
 ### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
 
@@ -158,48 +158,7 @@ Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and
 * Replace the "deployment_fqdn" property value with the ArcGIS Enterprise deployment fully qualified domain name.
 * Replace the "ssl_certificate_arn" property value with the imported SSL certificate ARN.
 
-### 3.4 Install Helm Charts for ArcGIS Enterprise on Kubernetes
-
-The Helm Charts are used to deploy the ArcGIS Enterprise components in the Kubernetes cluster.
-Each ArcGIS Enterprise on Kubernetes version requires its own Helm Charts version.
-
-Upload the Helm charts package ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz to `"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/"` directory in the workspace.
-
-In the EXPLORER sidebar of the codespace window, navigate to
-"aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/" folder and select "Upload..." from the context menu. In the file selector dialog window navigate to the Helm charts location, select ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
-file and click the "Open" button to upload the file to the workspace.
-
-Change the current folder to the Helm charts subfolder:
-
-```bash
-cd aws/arcgis-enterprise-k8s/organization/helm-charts/arcgis-enterprise/
-```
-
-Extract the Helm charts from the archive:
-
-```bash
-tar -xzf ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
-```
-
-Rename the extracted subfolder to the Helm chart version:
-
-```bash
-mv arcgis-enterprise 1.6.0
-```
-
-Delete the Helm charts archive:
-
-```bash
-rm ArcGIS_Enterprise_on_Kubernetes_Helm_Charts_1.6.0_197878.tgz
-```
-
-Go back to the workspace root folder:
-
-```bash
-cd /workspaces/arcgis-aks
-```
-
-### 3.5 Update organization.tfvars.json config file
+### 3.4 Update organization.tfvars.json config file
 
 Upload the ArcGIS Enterprise on Kubernetes 12.0 authorization file to the `"config/authorization/12.0/"` directory in the codespace workspace.
 
@@ -207,23 +166,20 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 
 Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
-* Replace the "helm_charts_version" property value with "1.6.0".
+* Change "arcgis_version" value to "12.0".
 * Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<authorization file name>"`.
-* Replace the "admin_first_name", "admin_last_name", "admin_username", "admin_password", "security_question_index", and "security_question_answer" values with the ArcGIS Enterprise primary administrator account properties.
+* Replace the "admin_first_name", "admin_last_name", "security_question_index", and "security_question_answer" values with the ArcGIS Enterprise primary administrator account properties.
 * If the Docker Hub image registry is not "esridocker", replace "image_repository_prefix" property value with `"docker-hub/<docker-hub-username>"`.
 
-> The primary administrator user name must be at least six characters in length. The only special characters allowed are the at sign (@), dash (-), dot (.), and underscore (_).
-> The primary administrator password must be at least eight characters in length. It must contain at least one alphabet letter (uppercase or lowercase), at least one digit, and at least one special character. All special characters are allowed.
-
-### 3.6 Update backup.vars.json and restore.vars.json config files
+### 3.5 Update backup.vars.json and restore.vars.json config files
 
 Change the "passcode" property value in backup.vars.json and restore.vars.json config files to a passcode that will be used when restoring the backup.
 
-### 3.7 Update site-index.json file
+### 3.6 Update site-index.json file
 
 Replace the "deployments" property value in config/aws/site-index.json file with `["arcgis-enterprise-k8s"]`.
 
-### 3.8 Commit and push the changes to the repository
+### 3.7 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -237,7 +193,7 @@ git commit -m "Update arcgis-enterprise-k8s config"
 git push origin main
 ```
 
-### 3.9 Verify the configuration files
+### 3.8 Verify the configuration files
 
 Run "verify-site-config-aws" workflow to verify the site configuration.
 

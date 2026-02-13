@@ -93,7 +93,6 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
   > The user name must be between 6 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
 * Add `ENTERPRISE_ADMIN_PASSWORD` secret with the ArcGIS Enterprise administrator user password.
   > The password must be between 8 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
-* Add `ENTERPRISE_ADMIN_EMAIL` secret with the ArcGIS Enterprise administrator e-mail address.
 * Add `RUN_AS_PASSWORD` secret with password of 'arcgis' windows user account.
   > The password must be at least 8 characters long, include at least three of the four character types: uppercase letters, lowercase letters, numbers, and special characters. Additionally, passwords should not contain the account name ('arcgis').
 * Add `VM_ADMIN_USERNAME` secret with the Windows VM administrator user name.
