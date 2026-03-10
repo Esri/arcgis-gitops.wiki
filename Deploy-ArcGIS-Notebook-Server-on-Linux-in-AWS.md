@@ -20,12 +20,11 @@ Refer to the [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create and update IAM users and read SSM parameters (IAMFullAccess and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization file for ArcGIS Notebook Server 12.0 Standard or Advanced license.
 
 ## Step 1: Create and Configure a Codespace Workspace
 
-This step creates a codespace workspace in the "gitops-demo" repository, installs AWS CLI v2, and configures it with the AWS account access keys.
+This step creates a codespace workspace in the "gitops-demo" repository.
 
 ### 1.1 Log in to GitHub.com account
 
@@ -40,45 +39,9 @@ In the "gitops-demo" repository, click the green `<> Code` button, switch to the
 
 > Instead of creating a codespace, you can also reuse the codespace created in [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough if it is still available. In this case, you can skip this step and go to Step 2.
 
-### 1.3 Install AWS CLI v2 in the codespace
-
-In the codespace, click on the "Terminal" tab in the bottom panel, and run the following commands:
-
-```bash
-cd /tmp
-```
-
-```bash
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-```
-
-```bash
-unzip awscliv2.zip
-```
-
-```bash
-sudo ./aws/install
-```
-
-Output:
-
-```text
-You can now run: /usr/local/bin/aws --version
-```
-
-### 1.4 Configure the AWS CLI
-
-Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
-
-```bash
-aws configure
-```
-
 ## Step 2: Enable the Required Workflows
 
 This step enables all arcgis-notebook-server-linux template's workflows by copying them to `.github/workflows` directory.
-
-All the required IAM policies should be already attached to the IAM user by [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
 
 ### 2.1 Copy the required workflows to `.github/workflows` directory
 
@@ -155,7 +118,7 @@ Click on "Actions" tab in the repository, select "verify-site-config-aws" workfl
 
 ## Step 4: Deploy ArcGIS Notebook Server
 
-This step runs the workflows [build ArcGIS Notebook Server AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/infrastructure), [configure ArcGIS Notebook Server](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/backup) the deployment.
+This step runs the workflows to [build ArcGIS Notebook Server AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/infrastructure), [configure ArcGIS Notebook Server](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-notebook-server-linux/backup) the deployment.
 
 ### 4.1 Build AMI for the deployment
 

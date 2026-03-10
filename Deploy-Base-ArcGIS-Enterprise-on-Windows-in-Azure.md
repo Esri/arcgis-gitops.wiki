@@ -192,4 +192,8 @@ Sign in to the [Azure Console](https://azure.microsoft.com/en-us/), got to the "
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more features and configuration options.
 
+Next steps:
+
+* [Deploy ArcGIS Notebook Server on Linux in Azure](Deploy-ArcGIS-Notebook-Server-on-Linux-in-Azure)
+
 Follow [Destroy Base ArcGIS Enterprise on Windows in Azure](Destroy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.

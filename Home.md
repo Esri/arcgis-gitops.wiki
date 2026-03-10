@@ -41,6 +41,12 @@ Once the core Azure resources are provisioned, you can deploy a "base ArcGIS Ent
 * [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
 * [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
 
+#### Additional Server Roles
+
+Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the site.
+
+* [Deploy ArcGIS Notebook Server on Linux in Azure](Deploy-ArcGIS-Notebook-Server-on-Linux-in-Azure)
+
 ## Destroying Deployments
 
 Refer to the deployment-specific walkthroughs at the end of the deployment guides for detailed instructions on destroying deployments and cleaning up the associated resources.
