@@ -36,8 +36,9 @@ Get started by provisioning the core Azure resources for the ArcGIS Enterprise s
 
 ### ArcGIS Enterprise
 
-Once the core Azure resources are provisioned, you can deploy a "base ArcGIS Enterprise" on Windows or "ArcGIS Enterprise on Kubernetes".
+Once the core Azure resources are provisioned, you can deploy a "base ArcGIS Enterprise" on Linux or Windows, or "ArcGIS Enterprise on Kubernetes".
 
+* [Deploy Base ArcGIS Enterprise on Linux in Azure](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-Azure)
 * [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
 * [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
 
