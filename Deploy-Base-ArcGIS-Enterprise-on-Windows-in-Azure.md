@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment of a highly available base ArcGIS Enterprise on Windows Server 2025 operating system in Microsoft Azure using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment of base ArcGIS Enterprise on Windows Server 2025 operating system in Microsoft Azure using GitHub Actions.
 
 The walkthrough uses [azure/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows) template.
 

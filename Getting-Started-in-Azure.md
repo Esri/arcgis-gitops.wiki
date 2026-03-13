@@ -389,6 +389,7 @@ The walkthrough demonstrates only the basic capabilities of ArcGIS Automation us
 
 Next steps:
 
+* [Deploy Base ArcGIS Enterprise on Linux in Azure](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-Azure)
 * [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
 * [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
 
