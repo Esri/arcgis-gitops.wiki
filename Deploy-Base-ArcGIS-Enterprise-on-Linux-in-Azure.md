@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of initial deployment of a h
 
 The walkthrough uses [azure/arcgis-enterprise-base-linux](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-linux) template.
 
-Duration: about 5 hours
+Duration: about 4 hours
 
 ## Prerequisites
 
@@ -18,7 +18,6 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Service principal in Microsoft Azure account with Owner role
 * Software authorization files for ArcGIS Server and Portal for ArcGIS 12.0
-* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 
 ## Step 1: Create and Configure a Codespace
 
@@ -32,7 +31,7 @@ Open the [GitHub.com](https://github.com) URL in a web browser, log in to your G
 
 In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
-| ![Create codespace](images/arcgis-enterprise-base-windows-azure/create-codespace.png "Create codespace")
+| ![Create codespace](images/arcgis-enterprise-base-linux/create-codespace.png "Create codespace")
 |-|
 
 > Instead of creating a codespace, you can also reuse the codespace created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough if it is still available. In this case, you can skip this step and go to Step 1.4.
@@ -93,8 +92,6 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
   > The user name must be between 6 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
 * Add `ENTERPRISE_ADMIN_PASSWORD` secret with the ArcGIS Enterprise administrator user password.
   > The password must be between 8 and 128 characters long and can consist only of uppercase and lowercase ASCII letters, numbers, and dots (.).
-* Add `RUN_AS_PASSWORD` secret with password of 'arcgis' windows user account.
-  > The password must be at least 8 characters long, include at least three of the four character types: uppercase letters, lowercase letters, numbers, and special characters. Additionally, passwords should not contain the account name ('arcgis').
 * Add `VM_ADMIN_USERNAME` secret with the Linux VM administrator user name.
 * Add `VM_ADMIN_PASSWORD` secret with the Linux VM administrator user password.
   > The password must be between 12 and 123 characters long and must have lowercase characters, uppercase characters, a digit, and a special character.
@@ -109,10 +106,6 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 ### 3.3 Update application.tfvars.json file
 
-Upload the SSL certificate file to the `"config/certificates"` directory in the workspace if it's not there already.
-
-In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
-
 Upload the ArcGIS Server and Portal for ArcGIS 12.0 authorization files to the `"config/authorization/12.0/"` directory in the codespace.
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
@@ -120,7 +113,6 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 Open `"config/azure/arcgis-enterprise-base-linux/application.tfvars.json"` file in the editor and update the following properties:
 
 * Change "arcgis_version" value to "12.0".
-* Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>"` and "keystore_file_password" property with the password of the keystore file.
 * Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<portal authorization file name>"`.
 * Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<server authorization file name>"`.
 * Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.

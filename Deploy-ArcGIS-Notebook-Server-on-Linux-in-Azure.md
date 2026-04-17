@@ -4,14 +4,14 @@ The ArcGIS Notebook Server is federated with Portal for ArcGIS of the base ArcGI
 
 The walkthrough uses [azure/arcgis-notebook-server-linux](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-notebook-server-linux) template.
 
-Duration: about 1 hour
+Duration: about 1.5 hour
 
 ## Prerequisites
 
 Before you begin this walkthrough:
 
 * A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* A base ArcGIS Enterprise deployment must be created using arcgis-enterprise-base-windows template.
+* A base ArcGIS Enterprise deployment must be created using arcgis-enterprise-base-windows or arcgis-enterprise-base-linux template.
 
 Refer to the [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough for detailed instructions.
 
@@ -19,7 +19,6 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 * Software authorization file for ArcGIS Notebook Server 12.0 Standard or Advanced license
-* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -78,25 +77,27 @@ In the EXPLORER sidebar of the codespace window, click on "config" folder, then 
 
 Set "arcgis_version" value to "12.0".
 
-### 3.2 Update application.tfvars.json file
+### 3.2 Update infrastructure.tfvars.json file
+
+If the base ArcGIS Enterprise deployment was created using arcgis-enterprise-base-linux template,
+change "portal_deployment_id" property in config/azure/arcgis-notebook-server-linux/infrastructure.tfvars.json file to "enterprise-base-linux". If the base deployment was created using arcgis-enterprise-base-windows template, keep "portal_deployment_id" property value as "enterprise-base-windows".
+
+### 3.3 Update application.tfvars.json file
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window, navigate to the ArcGIS Notebook Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
-
-Also upload the SSL certificate file to the `"config/certificates"` directory in the workspace if it's not there already.
 
 Open config/azure/arcgis-notebook-server-linux/application.tfvars.json file in the editor and update the following properties:
 
 * Set "arcgis_version" value to "12.0".
-* Replace the "keystore_file_path" property with the uploaded certificate file path `"~/config/certificates/<keystore file name>"` and "keystore_file_password" property with the password of the keystore file.
 * Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file path `"~/config/authorization/12.0/<authorization file name>"`.
 
 > The workflows link '~/config/' path to the repository's 'config/' directory.
 
-### 3.3 Update site-index.json file
+### 3.4 Update site-index.json file
 
 Add "arcgis-notebook-server-linux" to "deployments" property values in config/azure/site-index.json file.
 
-### 3.4 Commit and push the changes to the repository
+### 3.5 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -110,7 +111,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.5 Verify the configuration files
+### 3.6 Verify the configuration files
 
 Run "verify-site-config-azure" workflow to verify the site configuration.
 
