@@ -2,7 +2,7 @@ To get started with *ArcGIS Automation using GitHub Actions*, follow step-by-ste
 
 ## Amazon Web Services
 
-Get started by provisioning the core AWS resources for the ArcGIS Enterprise site.
+Get started by provisioning the core AWS resources for the ArcGIS Enterprise.
 
 * [Getting Started in AWS](Getting-Started-in-AWS)
 
@@ -16,7 +16,7 @@ Once the core AWS resources are provisioned, you can deploy  base ArcGIS Enterpr
 
 #### Additional Server Roles
 
-Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the site.
+Once the base ArcGIS Enterprise is deployed, you can deploy additional server roles to the enterprise.
 
 * [Deploy ArcGIS Notebook Server on Linux in AWS](Deploy-ArcGIS-Notebook-Server-on-Linux-in-AWS)
 
@@ -28,7 +28,7 @@ ArcGIS Server can also be deployed as a standalone system without being federate
 
 ## Microsoft Azure
 
-Get started by provisioning the core Azure resources for the ArcGIS Enterprise site.
+Get started by provisioning the core Azure resources for the ArcGIS Enterprise.
 
 * [Getting Started in Azure](Getting-Started-in-Azure)
 

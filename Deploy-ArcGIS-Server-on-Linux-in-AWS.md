@@ -8,10 +8,10 @@ Duration: about 1 hour
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site must be provisioned in the AWS account.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* The core resources for the ArcGIS Enterprise must be provisioned in the AWS account.
 
-Refer to the [Create Site Core in AWS](Create-Site-Core-in-AWS) walkthrough for detailed instructions.
+Refer to the [Create Enterprise Core in AWS](Create-Enterprise-Core-in-AWS) walkthrough for detailed instructions.
 
 You will need the following resources and accounts:
 
@@ -108,23 +108,25 @@ Output:
 
 ```text
 NAME                              STATE   ID       
-server-linux-aws-application      active  134673774
-server-linux-aws-backup           active  134673775
-server-linux-aws-destroy          active  134673776
-server-linux-aws-image            active  134673777
-server-linux-aws-infrastructure   active  134673778
-server-linux-aws-restore          active  134673779
-server-linux-aws-test             active  134673780
-site-automation-chef-aws-destroy  active  134673781
-site-automation-chef-aws          active  134673782
-site-core-aws-destroy             active  134673783
-site-core-aws                     active  134673784
-site-ingress-aws                  active  134673784
-site-ingress-aws-destroy          active  134673783
-site-k8s-cluster-aws-destroy      active  134673785
-site-k8s-cluster-aws              active  134673786
-validate-settings-aws             active  134658438
-validate-settings-azure           active  134658439
+enterprise-automation-chef-aws          active  134673782
+enterprise-automation-chef-aws-destroy  active  134673781
+enterprise-core-aws                     active  134673784
+enterprise-core-aws-destroy             active  134673783
+enterprise-ingress-aws                  active  134673784
+enterprise-ingress-aws-destroy          active  134673783
+enterprise-k8s-cluster-aws              active  134673786
+enterprise-k8s-cluster-aws-destroy      active  134673785
+server-linux-aws-application            active  134673774
+server-linux-aws-backup                 active  134673775
+server-linux-aws-destroy                active  134673776
+server-linux-aws-image                  active  134673777
+server-linux-aws-infrastructure         active  134673778
+server-linux-aws-restore                active  134673779
+server-linux-aws-test                   active  134673780
+validate-settings-aws                   active  134658438
+validate-settings-azure                 active  134658439
+verify-enterprise-config-aws            active  134673782
+verify-enterprise-config-azure          active  134673781
 ```
 
 ### 2.3 Attach the policies to the IAM user
@@ -173,8 +175,8 @@ Output:
             "PolicyArn": "arn:aws:iam::012345678900:policy/TerraformBackend"
         },
         {
-            "PolicyName": "ArcGISSiteCore",
-            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISSiteCore"
+            "PolicyName": "ArcGISEnterpriseCore",
+            "PolicyArn": "arn:aws:iam::012345678900:policy/ArcGISEnterpriseCore"
         }
     ]
 }
@@ -182,7 +184,7 @@ Output:
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the enterprise configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -214,9 +216,9 @@ Open config/aws/arcgis-server-linux/application.tfvars.json file in the editor a
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.4 Update site-index.json file
+### 3.4 Update enterprise-index.json file
 
-Replace the "deployments" property value in config/aws/site-index.json file by `["arcgis-server-linux"]`.
+Replace the "deployments" property value in config/aws/enterprise-index.json file by `["arcgis-server-linux"]`.
 
 ### 3.5 Commit and push the changes to the repository
 
@@ -234,9 +236,9 @@ git push origin main
 
 ### 3.6 Verify the configuration files
 
-Run "verify-site-config-aws" workflow to verify the site configuration.
+Run "verify-enterprise-config-aws" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy ArcGIS Server
 

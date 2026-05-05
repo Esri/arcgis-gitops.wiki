@@ -1,4 +1,4 @@
-This document outlines the best practices for deployment and operation of ArcGIS Enterprise site using GitOps methodologies.
+This document outlines the best practices for deployment and operation of ArcGIS Enterprise using GitOps methodologies.
 
 ## Consider Following the GitHub Flow Workflow
 
@@ -12,13 +12,13 @@ Configure repository settings to [prevent direct pushes to the main branch](http
 
 ## Consider Using Workflow Triggers on Pull Requests
 
-The repository does not provide a single CI/CD pipeline that automatically deploys changes when code is merged into the main branch. Instead, it provides modular GitHub Actions workflows that can be triggered as needed to create or upgrade ArcGIS Enterprise site deployments.
+The repository does not provide a single CI/CD pipeline that automatically deploys changes when code is merged into the main branch. Instead, it provides modular GitHub Actions workflows that can be triggered as needed to create or upgrade ArcGIS Enterprise deployments.
 
 The workflows are configured to run manually using workflow_dispatch trigger. However, you can customize the workflows to be triggered automatically based on your requirements. Some common customizations include:
 
 * `*-backup` workflows can be modified to be triggered periodically using the `schedule` trigger.
-* To check the terraform execution plans on configuration changes, the `site-*` and `*-infrastructure` workflows can be modified to be triggered on pull requests with `terraform_command` set to `plan` instead of `apply`.
-* `verify-site-config-*` workflows can be modified to be triggered on any pull request to verify integrity of the configuration changes.
+* To check the terraform execution plans on configuration changes, the `enterprise-*` and `*-infrastructure` workflows can be modified to be triggered on pull requests with `terraform_command` set to `plan` instead of `apply`.
+* `verify-enterprise-config-*` workflows can be modified to be triggered on any pull request to verify integrity of the configuration changes.
 
 ## Consider Using GitHub Environments
 

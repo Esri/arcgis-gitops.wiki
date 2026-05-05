@@ -8,8 +8,8 @@ Duration: about 4 hours
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site must be provisioned in the Azure account.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* The core resources for the ArcGIS Enterprise must be provisioned in the Azure account.
 
 Refer to the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough for detailed instructions.
 
@@ -82,7 +82,7 @@ git push origin main
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the template workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the template workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the enterprise configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -121,9 +121,9 @@ Open `"config/azure/arcgis-enterprise-base-windows/application.tfvars.json"` fil
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.4 Update site-index.json file
+### 3.4 Update enterprise-index.json file
 
-Replace the "deployments" property value in `"config/azure/site-index.json"` file with `["arcgis-enterprise-base-windows"]`.
+Replace the "deployments" property value in `"config/azure/enterprise-index.json"` file with `["arcgis-enterprise-base-windows"]`.
 
 ### 3.5 Commit and push the changes to the repository
 
@@ -141,9 +141,9 @@ git push origin main
 
 ### 3.6 Verify the configuration files
 
-Run "verify-site-config-azure" workflow to verify the site configuration.
+Run "verify-enterprise-config-azure" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy Base ArcGIS Enterprise
 
@@ -180,7 +180,7 @@ Run "enterprise-base-windows-azure-backup" workflow.
 
 ### 4.6 Open the deployment's Azure dashboard
 
-Sign in to the [Azure Console](https://azure.microsoft.com/en-us/), got to the "Dashboard hub" resource and "arcgis-enterprise-base-windows" dashboard.
+Sign in to the [Azure Console](https://azure.microsoft.com/en-us/), go to the "Dashboard hub" resource and "arcgis-enterprise-base-windows" dashboard.
 
 ## Conclusion
 

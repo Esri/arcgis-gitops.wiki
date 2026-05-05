@@ -8,8 +8,8 @@ Duration: about 4 hours
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site must be provisioned in the AWS account.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* The core resources for the ArcGIS Enterprise must be provisioned in the AWS account.
 
 Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for detailed instructions.
 
@@ -134,7 +134,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the template workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the template workflows, uploads the required software authorization files, pushes the changes to the main branch of the repository, and verifies the enterprise configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -170,9 +170,9 @@ Open config/aws/arcgis-enterprise-base-windows/application.tfvars.json file in t
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.4 Update site-index.json file
+### 3.4 Update enterprise-index.json file
 
-Replace the "deployments" property value in config/aws/site-index.json file with `["arcgis-enterprise-base-windows"]`.
+Replace the "deployments" property value in config/aws/enterprise-index.json file with `["arcgis-enterprise-base-windows"]`.
 
 ### 3.5 Commit and push the changes to the repository
 
@@ -190,9 +190,9 @@ git push origin main
 
 ### 3.6 Verify the configuration files
 
-Run "verify-site-config-aws" workflow to verify the site configuration.
+Run "verify-enterprise-config-aws" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy Base ArcGIS Enterprise
 
@@ -227,7 +227,7 @@ To log in to the EC2 instances of the deployment, you can use AWS Systems Manage
 List the EC2 instances of the deployment:
 
 ```bash
-aws ec2 describe-instances --filters "Name=tag:ArcGISSiteId,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentId,Values=enterprise-base-windows" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
+aws ec2 describe-instances --filters "Name=tag:ArcGISEnterpriseID,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentID,Values=enterprise-base-windows" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
 
 Start an SSM session with the "arcgis/enterprise-base-windows/primary" EC2 instance using Session Manager:

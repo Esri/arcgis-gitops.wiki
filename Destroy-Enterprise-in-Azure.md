@@ -3,9 +3,9 @@ This walkthrough guides you through using GitHub Actions to destroy the resource
 In particular, the walkthrough will:
 
 1. Create and configure a codespace workspace in the private GitHub repository
-2. Destroy the core Azure resources of the site
+2. Destroy the core Azure resources of the ArcGIS Enterprise
 3. Delete the Azure Blob Storage account of the Terraform backend
-4. Delete the private GitHub repository of the site
+4. Delete the private GitHub repository of the ArcGIS Enterprise
 
 Duration: about 30 minutes
 
@@ -13,7 +13,7 @@ Duration: about 30 minutes
 
 Before you begin this walkthrough:
 
-* Destroy all deployments in the ArcGIS Enterprise site.
+* Destroy all deployments in the ArcGIS Enterprise.
 
 You will need the following resources and accounts:
 
@@ -52,35 +52,35 @@ Run the following commands, replacing `<client id>`, `<client secret>`, and `<te
 az login --service-principal --username <client id> --password <client secret> --tenant <tenant id>
 ```
 
-## Step 2. Destroy the Core Azure Resources of the Site
+## Step 2. Destroy the Core Azure Resources of the ArcGIS Enterprise
 
-This step will destroy the Azure resources of the site created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
+This step will destroy the Azure resources of the ArcGIS Enterprise created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
-### 2.1 Run site-k8s-cluster-azure-destroy workflow
+### 2.1 Run enterprise-k8s-cluster-azure-destroy workflow
 
-Run GitHub Actions workflow site-k8s-cluster-azure-destroy to destroy the Azure Kubernetes Service (AKS) cluster.
+Run GitHub Actions workflow enterprise-k8s-cluster-azure-destroy to destroy the Azure Kubernetes Service (AKS) cluster.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-k8s-cluster-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 > This step is not required if the AKS cluster was not created.
 
-### 2.2 Run site-ingress-azure-destroy workflow
+### 2.2 Run enterprise-ingress-azure-destroy workflow
 
-Run GitHub Actions workflow "site-ingress-azure-destroy" to destroy the Azure resources created by the "site-ingress-azure" workflow.
+Run GitHub Actions workflow "enterprise-ingress-azure-destroy" to destroy the Azure resources created by the "enterprise-ingress-azure" workflow.
 
 > This step is not required if the ingress resources were not created.
 
-### 2.3 Run site-automation-chef-azure-destroy workflow
+### 2.3 Run enterprise-automation-chef-azure-destroy workflow
 
-Run GitHub Actions workflow "site-automation-chef-azure-destroy" to destroy the Azure resources created by "site-automation-chef-azure" workflow.
+Run GitHub Actions workflow "enterprise-automation-chef-azure-destroy" to destroy the Azure resources created by "enterprise-automation-chef-azure" workflow.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-automation-chef-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 2.4 Run site-core-azure-destroy workflow
+### 2.4 Run enterprise-core-azure-destroy workflow
 
-Run GitHub Actions workflow "site-core-azure-destroy" to destroy the Azure resources created by "site-core-azure" workflow.
+Run GitHub Actions workflow "enterprise-core-azure-destroy" to destroy the Azure resources created by "enterprise-core-azure" workflow.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-core-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-core-azure-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## 2.5 Delete the storage account of the Terraform backend
 
@@ -90,7 +90,7 @@ Run the following command replacing `<storage account name>` with the name of th
 az storage account delete --name <storage account name> --resource-group arcgis-gitops
 ```
 
-## Step 3. Delete the site's private GitHub repository
+## Step 3. Delete the enterprise's private GitHub repository
 
 This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
 
@@ -100,4 +100,4 @@ In the private repository "Settings" tab, click on the "Delete this repository" 
 
 ## Conclusion
 
-This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.
+This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise created by [Getting Started in Azure](Getting-Started-in-Azure) walkthrough.

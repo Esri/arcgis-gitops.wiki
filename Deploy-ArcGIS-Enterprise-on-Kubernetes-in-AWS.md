@@ -8,8 +8,8 @@ Duration: about 1 hour
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site, including the Amazon EKS cluster, must be provisioned in the AWS account.
+* A private GitHub repository "gitops-demo" for the enterprise must be created and properly configured.
+* The core resources for the ArcGIS Enterprise, including the Amazon EKS cluster, must be provisioned in the AWS account.
 
 Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for detailed instructions.
 
@@ -18,8 +18,8 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization files for ArcGIS Enterprise on Kubernetes 12.0
-* Domain name for the ArcGIS Enterprise site
-* SSL/TLS certificate for the ArcGIS Enterprise site domain name
+* Domain name for the ArcGIS Enterprise
+* SSL/TLS certificate for the ArcGIS Enterprise domain name
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -114,7 +114,7 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the enterprise configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -125,7 +125,7 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
 * Add `ENTERPRISE_K8S_ADMIN_PASSWORD` secret with the ArcGIS Enterprise on Kubernetes administrator user password.
   > The password must be at least eight characters. It must contain at least one alphabet letter (uppercase or lowercase), one digit, and one special character. All special characters are allowed.
 
-### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
+### 3.2 Import the SSL/TLS certificate for ArcGIS Enterprise domain name to AWS Certificate Manager
 
 Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
 
@@ -138,7 +138,7 @@ cd /workspaces/gitops-demo/config/certificates
 ```
 
 ```bash
-aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis
+aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISEnterpriseID,Value=arcgis
 ```
 
 Output:
@@ -155,7 +155,7 @@ Output:
 
 Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and update the following properties:
 
-* Replace the "deployment_fqdn" property value with the ArcGIS Enterprise deployment fully qualified domain name.
+* Replace the "ingress_fqdn" property value with the ArcGIS Enterprise deployment fully qualified domain name.
 * Replace the "ssl_certificate_arn" property value with the imported SSL certificate ARN.
 
 ### 3.4 Update organization.tfvars.json config file
@@ -175,9 +175,9 @@ Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the edito
 
 Change the "passcode" property value in backup.vars.json and restore.vars.json config files to a passcode that will be used when restoring the backup.
 
-### 3.6 Update site-index.json file
+### 3.6 Update enterprise-index.json file
 
-Replace the "deployments" property value in config/aws/site-index.json file with `["arcgis-enterprise-k8s"]`.
+Replace the "deployments" property value in config/aws/enterprise-index.json file with `["arcgis-enterprise-k8s"]`.
 
 ### 3.7 Commit and push the changes to the repository
 
@@ -195,9 +195,9 @@ git push origin main
 
 ### 3.8 Verify the configuration files
 
-Run "verify-site-config-aws" workflow to verify the site configuration.
+Run "verify-enterprise-config-aws" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy ArcGIS Enterprise on Kubernetes
 
@@ -217,13 +217,13 @@ After the workflow run is complete, retrieve the DNS name of the load balancer c
 aws ssm get-parameter --name "/arcgis/arcgis/enterprise-k8s/alb/dns-name" --query "Parameter.Value" --output text
 ```
 
-Create a CNAME record for the load balancer DNS name in the DNS server managing the ArcGIS Enterprise site domain name.
+Create a CNAME record for the load balancer DNS name in the DNS server managing the ArcGIS Enterprise domain name.
 
 ### 4.3 Create ArcGIS Enterprise organization
 
 Run "enterprise-k8s-aws-organization" workflow to deploy ArcGIS Enterprise on Kubernetes in the EKS cluster and create an ArcGIS Enterprise organization.
 
-After the workflow run is complete, the ArcGIS Enterprise site will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
+After the workflow run is complete, the ArcGIS Enterprise will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
 ### 4.4 Test the deployment
 

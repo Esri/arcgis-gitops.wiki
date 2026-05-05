@@ -1,11 +1,11 @@
-This walkthrough will guide you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
+This walkthrough will guide you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise  created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 In particular, the walkthrough will:
 
 1. Create and configure a codespace workspace in the private GitHub repository
-2. Destroy the core AWS resources of the site
+2. Destroy the core AWS resources of the enterprise
 3. Delete the IAM user, IAM policies, and S3 bucket for Terraform backend
-4. Delete the private GitHub repository of the site
+4. Delete the private GitHub repository of the enterprise
 
 Duration: about 30 minutes
 
@@ -13,7 +13,7 @@ Duration: about 30 minutes
 
 Before you begin this walkthrough:
 
-* Destroy the all the deployments in the ArcGIS Enterprise site.
+* Destroy the all the deployments in the ArcGIS Enterprise enterprise.
 
 You will need the following resources and accounts:
 
@@ -70,43 +70,43 @@ aws configure
 
 ### 1.4 Grant gitops-demo IAM user permissions to destroy the resources
 
-Attach the IAM policies to the gitops-demo IAM user to allow it to destroy the resources created by the GitHub Actions workflows. The required policies ArcGISSiteCoreDestroy and ArcGISSiteK8sClusterDestroy were created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
+Attach the IAM policies to the gitops-demo IAM user to allow it to destroy the resources created by the GitHub Actions workflows. The required policies ArcGISEnterpriseCoreDestroy and ArcGISEnterpriseK8sClusterDestroy were created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 ```
 
 ```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCoreDestroy --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseCoreDestroy --user-name gitops-demo
 ```
 
 ```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sClusterDestroy --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseK8sClusterDestroy --user-name gitops-demo
 ```
 
-## Step 2. Destroy the Core AWS Resources of the Site
+## Step 2. Destroy the Core AWS Resources of the ArcGIS Enterprise
 
-This step will destroy the AWS resources of the site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
+This step will destroy the AWS resources of the enterprise created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
-### 2.1 Run site-k8s-cluster-aws-destroy workflow
+### 2.1 Run enterprise-k8s-cluster-aws-destroy workflow
 
-Run GitHub Actions workflow site-k8s-cluster-aws-destroy to destroy the Amazon EKS cluster.  
+Run GitHub Actions workflow enterprise-k8s-cluster-aws-destroy to destroy the Amazon EKS cluster.  
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-k8s-cluster-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 > This step is not required if the EKS cluster was not created.
 
-### 2.2 Run site-automation-chef-aws-destroy workflow
+### 2.2 Run enterprise-automation-chef-aws-destroy workflow
 
-Run GitHub Actions workflow site-automation-chef-aws-destroy to destroy the AWS resources created by site-automation-chef-aws workflow.  
+Run GitHub Actions workflow enterprise-automation-chef-aws-destroy to destroy the AWS resources created by enterprise-automation-chef-aws workflow.  
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-automation-chef-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 2.3 Run site-core-aws-destroy workflow
+### 2.3 Run enterprise-core-aws-destroy workflow
 
-Run GitHub Actions workflow site-core-aws-destroy to destroy the AWS resources created by site-core-aws workflow.  
+Run GitHub Actions workflow enterprise-core-aws-destroy to destroy the AWS resources created by enterprise-core-aws workflow.  
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-core-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 3. Delete the IAM User, IAM policies, and S3 Bucket for Terraform Backend
 
@@ -150,7 +150,7 @@ aws iam delete-user --user-name gitops-demo
 
 ### 3.2 Delete the IAM policies
 
-Delete the IAM policies when the primary site is deleted.
+Delete the IAM policies when the primary enterprise is deleted.
 
 ```bash
 cd /workspaces/gitops-demo/aws/iam-policies
@@ -184,7 +184,7 @@ Delete the S3 bucket:
 aws s3api delete-bucket --bucket <bucket name> --region <your-region>
 ```
 
-## Step 4. Delete the private GitHub repository of the site
+## Step 4. Delete the private GitHub repository of the ArcGIS Enterprise
 
 This step deletes the private GitHub repository "gitops-demo" in your GitHub account created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
@@ -194,4 +194,4 @@ In the private repository "Settings" tab, click on the "Delete this repository" 
 
 ## Conclusion
 
-This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise site created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
+This walkthrough has guided you through using GitHub Actions to destroy the resources for an ArcGIS Enterprise created by [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.

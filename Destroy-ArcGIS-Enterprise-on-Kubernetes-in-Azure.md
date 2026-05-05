@@ -8,8 +8,8 @@ Duration: about 10 minutes
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* An ArcGIS Enterprise on Kubernetes must be deployed in the site using [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure) walkthrough.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* An ArcGIS Enterprise on Kubernetes must be deployed using [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure) walkthrough.
 
 You will need the following resources and accounts:
 
@@ -35,7 +35,7 @@ This step cleans up the Azure resources used by the ArcGIS Enterprise on Kuberne
 
 ### 2.1 Back up the deployment
 
-Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the site's backups Azure Blob Storage container.
+Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the enterprise's backups Azure Blob Storage container.
 
 Run "enterprise-k8s-azure-backup" workflow in the GitHub Actions tab of the repository with the main branch to back up the deployment.
 
@@ -47,13 +47,13 @@ Run the "enterprise-k8s-azure-destroy" workflow with the main branch to destroy 
 
 ## Step 3: Update the Configuration Files
 
-This step updates the configuration files in the "gitops-demo" repository to remove the ArcGIS Enterprise on Kubernetes deployment from the site.
+This step updates the configuration files in the "gitops-demo" repository to remove the ArcGIS Enterprise on Kubernetes deployment from the enterprise.
 
-### 3.1 Remove the deployment from the site index
+### 3.1 Remove the deployment from the enterprise index
 
-In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on "azure" subfolder. Double-click on "site-index.json" file to open it in the editor.
+In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on "azure" subfolder. Double-click on "enterprise-index.json" file to open it in the editor.
 
-Remove the "arcgis-enterprise-k8s" entry from the "deployments" property array in `config/azure/site-index.json` file.
+Remove the "arcgis-enterprise-k8s" entry from the "deployments" property array in `config/azure/enterprise-index.json` file.
 
 ### 3.2 Commit and push the changes to the repository
 
@@ -62,7 +62,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Remove arcgis-enterprise-k8s from site-index.json"
+git commit -m "Remove arcgis-enterprise-k8s from enterprise-index.json"
 ```
 
 ```bash

@@ -8,8 +8,8 @@ Duration: about 15 minutes
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* A base ArcGIS Enterprise on Windows must be deployed in the site using [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* A base ArcGIS Enterprise on Windows must be deployed in the enterprise using [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough.
 
 You will need the following resources and accounts:
 
@@ -48,20 +48,20 @@ Run the "enterprise-base-windows-azure-destroy" workflow with the main branch to
 
 ## Step 3: Update the Configuration Files
 
-This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the site.
+This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the enterprise.
 
-### 3.1 Remove the deployment from the site index
+### 3.1 Remove the deployment from the enterprise index
 
-In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on the "azure" subfolder. Double-click on "site-index.json" file to open it in the editor.
+In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on the "azure" subfolder. Double-click on "enterprise-index.json" file to open it in the editor.
 
-Remove the "arcgis-enterprise-base-windows" entry from the "deployments" property array in `config/azure/site-index.json` file.
+Remove the "arcgis-enterprise-base-windows" entry from the "deployments" property array in `config/azure/enterprise-index.json` file.
 
 ```bash
 git add --all
 ```
 
 ```bash
-git commit -m "Remove arcgis-enterprise-base-windows from site-index.json"
+git commit -m "Remove arcgis-enterprise-base-windows from enterprise-index.json"
 ```
 
 ```bash

@@ -10,7 +10,7 @@ Duration: about 1 hour
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
 * A base ArcGIS Enterprise deployment must be created using arcgis-enterprise-base-linux  template.
 
 Refer to the [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough for detailed instructions.
@@ -92,9 +92,9 @@ Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.3 Update site-index.json file
+### 3.3 Update enterprise-index.json file
 
-Add "arcgis-notebook-server-linux" to "deployments" property values in config/aws/site-index.json file.
+Add "arcgis-notebook-server-linux" to "deployments" property values in config/aws/enterprise-index.json file.
 
 ### 3.4 Commit and push the changes to the repository
 
@@ -112,9 +112,9 @@ git push origin main
 
 ### 3.5 Verify the configuration files
 
-Run "verify-site-config-aws" workflow to verify the site configuration.
+Run "verify-enterprise-config-aws" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy ArcGIS Notebook Server
 

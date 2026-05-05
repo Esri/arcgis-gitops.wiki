@@ -10,7 +10,7 @@ Duration: about 1.5 hour
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
 * A base ArcGIS Enterprise deployment must be created using arcgis-enterprise-base-windows or arcgis-enterprise-base-linux template.
 
 Refer to the [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure) walkthrough for detailed instructions.
@@ -93,9 +93,9 @@ Open config/azure/arcgis-notebook-server-linux/application.tfvars.json file in t
 
 > The workflows link '~/config/' path to the repository's 'config/' directory.
 
-### 3.4 Update site-index.json file
+### 3.4 Update enterprise-index.json file
 
-Add "arcgis-notebook-server-linux" to "deployments" property values in config/azure/site-index.json file.
+Add "arcgis-notebook-server-linux" to "deployments" property values in config/azure/enterprise-index.json file.
 
 ### 3.5 Commit and push the changes to the repository
 
@@ -113,9 +113,9 @@ git push origin main
 
 ### 3.6 Verify the configuration files
 
-Run "verify-site-config-azure" workflow to verify the site configuration.
+Run "verify-enterprise-config-azure" workflow to verify the enterprise configuration.
 
-Click on "Actions" tab in the repository, select "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, select "verify-enterprise-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
 ## Step 4: Deploy ArcGIS Notebook Server
 

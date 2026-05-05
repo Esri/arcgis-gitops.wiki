@@ -1,13 +1,13 @@
-This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Microsoft Azure public cloud.
+This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise in Microsoft Azure public cloud.
 
 In particular, the walkthrough will:
 
 1. Create a private GitHub repository
 2. Create an Azure Blob Container for Terraform backend
 3. Configure the private GitHub repository settings
-4. Provision core Azure resources for the site
+4. Provision core Azure resources for the ArcGIS Enterprise
 
-The walkthrough uses [azure/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-site-core) template.
+The walkthrough uses [azure/arcgis-enterprise-core](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-core) template.
 
 Duration: about 30 minutes
 
@@ -17,14 +17,14 @@ Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
 * Service principal in Microsoft Azure account with Owner role
-* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise site domain name
+* SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise domain name
 * ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
 * (For Kubernetes platform) Microsoft Azure user account to administer Azure Managed Grafana
 
 ## Step 1: Create a Private GitHub Repository
 
-This step creates a new private GitHub repository for ArcGIS Enterprise site from the template repository.
+This step creates a new private GitHub repository for ArcGIS Enterprise from the template repository.
 
 ### 1.1 Log in to the GitHub.com account
 
@@ -154,7 +154,7 @@ Open the new repository settings by clicking on the "Settings" tab in the reposi
 * Add `AZURE_TENANT_ID` secret with the Microsoft Entra tenant ID.
 * Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
 * Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
-* Add `ENTERPRISE_ADMIN_EMAIL` secret with the site administrator e-mail address.
+* Add `ENTERPRISE_ADMIN_EMAIL` secret with the enterprise administrator e-mail address.
 
 For Kubernetes:
 
@@ -180,9 +180,9 @@ Click on "Actions" tab in the repository, select "validate-settings-azure" workf
 | ![Run validate-settings-azure workflow](images/getting-started-azure/run-validate-settings-azure.png "Run validate-settings-azure workflow")
 |-|
 
-## Step 4: Provision Core Azure Resources for the Site
+## Step 4: Provision Core Azure Resources for the ArcGIS Enterprise
 
-This step runs "arcgis-site-core" template workflows to provision the core Azure resources for an ArcGIS Enterprise site.
+This step runs "arcgis-enterprise-core" template workflows to provision the core Azure resources for an ArcGIS Enterprise.
 
 ### 4.1 Enable the required workflows
 
@@ -193,7 +193,7 @@ cd /workspaces/gitops-demo
 ```
 
 ```bash
-cp -r azure/arcgis-site-core/workflows/* .github/workflows/
+cp -r azure/arcgis-enterprise-core/workflows/* .github/workflows/
 ```
 
 ```bash
@@ -201,7 +201,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Enable arcgis-site-core workflows"
+git commit -m "Enable arcgis-enterprise-core workflows"
 ```
 
 ```bash
@@ -218,45 +218,45 @@ Output:
 
 ```text
 NAME                                STATE   ID       
-site-automation-chef-azure-destroy  active  204358554
-site-automation-chef-azure          active  204358555
-site-core-azure-destroy             active  204358556
-site-core-azure                     active  204358557
-site-ingress-azure-destroy          active  204358558
-site-ingress-azure                  active  204358559
-site-k8s-cluster-azure-destroy      active  204358560
-site-k8s-cluster-azure              active  204358561
-validate-settings-aws               active  204336023
-validate-settings-azure             active  204336024
-verify-site-config-aws              active  204336025
-verify-site-config-azure            active  204336026
+enterprise-automation-chef-azure-destroy  active  204358554
+enterprise-automation-chef-azure          active  204358555
+enterprise-core-azure-destroy             active  204358556
+enterprise-core-azure                     active  204358557
+enterprise-ingress-azure-destroy          active  204358558
+enterprise-ingress-azure                  active  204358559
+enterprise-k8s-cluster-azure-destroy      active  204358560
+enterprise-k8s-cluster-azure              active  204358561
+validate-settings-aws                     active  204336023
+validate-settings-azure                   active  204336024
+verify-enterprise-config-aws              active  204336025
+verify-enterprise-config-azure            active  204336026
 ```
 
-### 4.2 Provision core Azure resources for the ArcGIS Enterprise site
+### 4.2 Provision core Azure resources for the ArcGIS Enterprise
 
-This step creates networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise site.
+This step creates networking, storage, and identity Azure resources shared across multiple deployments of an ArcGIS Enterprise.
 
-Click on the "Actions" tab in the repository, refresh the web page, select "site-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
+Click on the "Actions" tab in the repository, refresh the web page, select "enterprise-core-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 ### 4.3 Create resources for configuration management using Chef Cookbooks for ArcGIS
 
 > This step is required for ArcGIS Enterprise on Windows and Linux deployments.
 
-Click on the "Actions" tab in the repository, select "site-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
+Click on the "Actions" tab in the repository, select "enterprise-automation-chef-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
-### 4.4 Create Azure Application Gateway for the ArcGIS Enterprise site
+### 4.4 Create Azure Application Gateway for the ArcGIS Enterprise
 
 > This step is required for ArcGIS Enterprise on Windows and Linux deployments.
 
 Upload the SSL certificate file to the `/workspaces/gitops-demo/config/certificates` directory. In the EXPLORER sidebar of the codespace window, click on the "config" folder, then right-click on the "certificates" folder, and select "Upload..." from the context menu. In the file selector dialog window, navigate to the SSL certificate files location, select the certificate and click the "Open" button to upload the file.
 
-Get the Key Vault name created by "site-core-azure" workflow by running the following command.
+Get the Key Vault name created by "enterprise-core-azure" workflow by running the following command.
 
 ```bash
-az keyvault list --query "[?tags.ArcGISSiteId=='arcgis']" -o table
+az keyvault list --query "[?tags.ArcGISEnterpriseID=='arcgis']" -o table
 ```
 
-Import SSL certificate for the ArcGIS Enterprise site domain name in the site's Key Vault:
+Import SSL certificate for the ArcGIS Enterprise domain name in the enterprise's Key Vault:
 
 ```bash
 az keyvault certificate import --vault-name <Key Vault Name> --name <Certificate Name> --file <Certificate File Path> --password <Pfx File Password> --output tsv --query sid
@@ -264,11 +264,11 @@ az keyvault certificate import --vault-name <Key Vault Name> --name <Certificate
 
 Note the secret ID of the imported certificate from the command output.
 
-Open the `config/azure/arcgis-site-core/ingress.tfvars.json` file in an editor and update the following properties:
+Open the `config/azure/arcgis-enterprise-core/ingress.tfvars.json` file in an editor and update the following properties:
 
 * Set the "ssl_certificate_secret_id" property to the secret ID of the SSL certificate.
   > It is recommended to use a secret identifier that does not specify a version, enabling automatic certificate rotation by Application Gateway when a newer version is available in Key Vault.
-* Set the "deployment_fqdn" property to the ArcGIS Enterprise site domain name.
+* Set the "ingress_fqdn" property to the ArcGIS Enterprise domain name.
 
 Commit and push the changes to the repository:
 
@@ -284,12 +284,12 @@ git commit -m "Update ingress.tfvars.json"
 git push origin main
 ```
 
-Click on "Actions" tab in the repository, select "site-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
+Click on "Actions" tab in the repository, select "enterprise-ingress-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 After the workflow run is complete, retrieve the public IP address of Application Gateway load balancer of the ingress deployment from the workflow outputs "public_ip_address" in the log or by running the following command:
 
 ```bash
-az network public-ip list --query "[?tags.ArcGISSiteId=='arcgis' && tags.ArcGISDeploymentId=='enterprise-ingress']"
+az network public-ip list --query "[?tags.ArcGISEnterpriseID=='arcgis' && tags.ArcGISIngressID=='enterprise-ingress']"
 ```
 
 Create an A record for the load balancer's public IP address in the DNS server managing the base ArcGIS Enterprise domain name.
@@ -316,9 +316,9 @@ az provider register --namespace Microsoft.NetworkFunction --wait
 az provider register --namespace Microsoft.ServiceNetworking --wait
 ```
 
-Run GitHub Actions workflow site-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
+Run GitHub Actions workflow enterprise-k8s-cluster-azure to deploy an Azure Kubernetes Service (AKS) cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.
 
-Click on "Actions" tab in the repository, select "site-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
+Click on "Actions" tab in the repository, select "enterprise-k8s-cluster-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the "Run workflow" button.
 
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
@@ -393,4 +393,4 @@ Next steps:
 * [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-Azure)
 * [Deploy ArcGIS Enterprise on Kubernetes in Azure](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-Azure)
 
-Follow [Destroy Site in Azure](Destroy-Site-in-Azure) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.
+Follow [Destroy Enterprise in Azure](Destroy-Enterprise-in-Azure) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.

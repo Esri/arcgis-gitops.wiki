@@ -1,13 +1,13 @@
-This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise site in Amazon Web Services (AWS) public cloud.
+This walkthrough will guide you through using GitHub Actions to provision core resources for an ArcGIS Enterprise in Amazon Web Services (AWS) public cloud.
 
 In particular, the walkthrough will:
 
 1. Create private GitHub repository
 2. Create IAM user, IAM policies, and S3 bucket for Terraform backend
 3. Configure the private GitHub repository settings
-4. Provision core AWS resources for the site
+4. Provision core AWS resources for the ArcGIS Enterprise
 
-The walkthrough uses [aws/arcgis-site-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-site-core) template.
+The walkthrough uses [aws/arcgis-enterprise-core](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-core) template.
 
 Duration: about 30 minutes
 
@@ -19,12 +19,12 @@ Before you begin, you need to have the following resources and accounts:
 * Access keys of an AWS user with permissions to create IAM users and S3 buckets (IAMFullAccess and AmazonS3FullAccess policies)
 * ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images
-* Domain name for the ArcGIS Enterprise site
+* Domain name for the ArcGIS Enterprise
 * SSL/TLS certificate for the domain name
 
 ## Step 1: Create Private GitHub Repository
 
-This step creates new private GitHub repository for ArcGIS Enterprise site from the template repository.
+This step creates new private GitHub repository for ArcGIS Enterprise from the template repository.
 
 ### 1.1 Log in to the GitHub.com account
 
@@ -174,7 +174,7 @@ Run create-iam-policies script:
 
 ### 2.8 Attach the policies to the IAM user
 
-Run the following commands to attach policies TerraformBackend, ArcGISSiteCore, and ArcGISSiteK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user:
+Run the following commands to attach policies TerraformBackend, ArcGISEnterpriseCore, and ArcGISEnterpriseK8sCluster required for running the workflows used by this walkthrough to gitops-demo IAM user:
 
 ```bash
 export AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
@@ -185,11 +185,11 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/Terr
 ```
 
 ```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteCore --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseCore --user-name gitops-demo
 ```
 
 ```bash
-aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISSiteK8sCluster --user-name gitops-demo
+aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcGISEnterpriseK8sCluster --user-name gitops-demo
 ```
 
 ### 2.9: Create EC2 key pair
@@ -216,7 +216,7 @@ Open the new repository settings by clicking on the `Settings` tab in the reposi
 * Add `AWS_SECRET_ACCESS_KEY` secret with the gitops-demo user's AWS secret access key.
 * Add `ARCGIS_ONLINE_USERNAME` secret with the ArcGIS Online username.
 * Add `ARCGIS_ONLINE_PASSWORD` secret with the ArcGIS Online user password.
-* Add `ENTERPRISE_ADMIN_EMAIL` secret with the site administrator e-mail address.
+* Add `ENTERPRISE_ADMIN_EMAIL` secret with the enterprise administrator e-mail address.
 
 For ArcGIS Enterprise on Kubernetes:
 
@@ -238,9 +238,9 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 | ![Run validate-settings-aws workflow](images/getting-started-aws/run-validate-settings-aws.png "Run validate-settings-aws workflow")
 |-|
 
-## Step 4: Provision Core AWS Resources for the Site
+## Step 4: Provision Core AWS Resources for the ArcGIS Enterprise
 
-This step runs "site-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise site.
+This step runs "arcgis-enterprise-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise.
 
 ### 4.1 Enable the required workflows
 
@@ -251,7 +251,7 @@ cd /workspaces/gitops-demo
 ```
 
 ```bash
-cp -r aws/arcgis-site-core/workflows/* .github/workflows/
+cp -r aws/arcgis-enterprise-core/workflows/* .github/workflows/
 ```
 
 ```bash
@@ -277,20 +277,22 @@ gh workflow list
 Output:
 
 ```text
-NAME                              STATE   ID       
-site-automation-chef-aws-destroy  active  134673781
-site-automation-chef-aws          active  134673782
-site-core-aws-destroy             active  134673783
-site-core-aws                     active  134673784
-site-ingress-aws                  active  134673784
-site-ingress-aws-destroy          active  134673783
-site-k8s-cluster-aws-destroy      active  134673785
-site-k8s-cluster-aws              active  134673786
-validate-settings-aws             active  134658438
-validate-settings-azure           active  134658439
+NAME                                    STATE   ID       
+enterprise-automation-chef-aws          active  134673782
+enterprise-automation-chef-aws-destroy  active  134673781
+enterprise-core-aws                     active  134673784
+enterprise-core-aws-destroy             active  134673783
+enterprise-ingress-aws                  active  134673784
+enterprise-ingress-aws-destroy          active  134673783
+enterprise-k8s-cluster-aws              active  134673786
+enterprise-k8s-cluster-aws-destroy      active  134673785
+validate-settings-aws                   active  134658438
+validate-settings-azure                 active  134658439
+verify-enterprise-config-aws            active  134673787
+verify-enterprise-config-azure          active  134673788
 ```
 
-### 4.2 Import the SSL/TLS certificate for ArcGIS Enterprise site domain name to AWS Certificate Manager
+### 4.2 Import the SSL/TLS certificate for ArcGIS Enterprise domain name to AWS Certificate Manager
 
 Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
 
@@ -303,7 +305,7 @@ cd /workspaces/gitops-demo/config/certificates
 ```
 
 ```bash
-aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISSiteId,Value=arcgis
+aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISEnterpriseID,Value=arcgis
 ```
 
 Output:
@@ -318,35 +320,35 @@ Output:
 
 ### 4.3 Update ingress.tfvars.json file
 
-Open config/aws/arcgis-site-core/ingress.tfvars.json file in the editor and update the following properties:
+Open config/aws/arcgis-enterprise-core/ingress.tfvars.json file in the editor and update the following properties:
 
 1. Set "ssl_certificate_arn" property to the imported certificate ARN.
-2. Set "deployment_fqdn" property to the ArcGIS Enterprise site domain name.
+2. Set "ingress_fqdn" property to the ArcGIS Enterprise domain name.
 3. Commit the changes to the `main` branch and push the branch to GitHub.
 
-## Step 5: Provision Core AWS Resources for the Site
+## Step 5: Provision Core AWS Resources for the ArcGIS Enterprise
 
-This step runs GitHub Actions workflows to provision core AWS resources for the ArcGIS Enterprise site.
+This step runs GitHub Actions workflows to provision core AWS resources for the ArcGIS Enterprise.
 
-### 5.1 Run site-core-aws workflow
+### 5.1 Run arcgis-enterprise-core-aws workflow
 
-Run GitHub Actions workflow site-core-aws to create networking, storage, and identity AWS resource shared across multiple deployments of an ArcGIS Enterprise site.
+Run GitHub Actions workflow enterprise-core-aws to create networking, storage, and identity AWS resource shared across multiple deployments of an ArcGIS Enterprise.
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-core-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 5.2 Run site-automation-chef-aws workflow
-
-> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
-
-Run GitHub Actions workflow site-automation-chef-aws to create resources required for ArcGIS Enterprise deployments configuration management using Chef Cookbooks for ArcGIS.
-
-Click on "Actions" tab in the repository, refresh the web page, select "site-automation-chef-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
-
-### 5.3 Run site-ingress-aws workflow
+### 5.2 Run enterprise-automation-chef-aws workflow
 
 > This step is not required for ArcGIS Enterprise on Kubernetes deployments.
 
-Run GitHub Actions workflow site-ingress-aws to create and configure an Application Load Balancer for Windows and Linux ArcGIS Enterprise deployments.
+Run GitHub Actions workflow enterprise-automation-chef-aws to create resources required for ArcGIS Enterprise deployments configuration management using Chef Cookbooks for ArcGIS.
+
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-automation-chef-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 5.3 Run enterprise-ingress-aws workflow
+
+> This step is not required for ArcGIS Enterprise on Kubernetes deployments.
+
+Run GitHub Actions workflow enterprise-ingress-aws to create and configure an Application Load Balancer for Windows and Linux ArcGIS Enterprise deployments.
 
 After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from SSM Parameter Store:
 
@@ -356,15 +358,15 @@ aws ssm get-parameter --name "/arcgis/arcgis/enterprise-ingress/alb/dns-name" --
 
 Create a CNAME record for the load balancer DNS name in the DNS server of the base ArcGIS Enterprise domain.
 
-### 5.4 Run site-k8s-cluster-aws workflow
+### 5.4 Run enterprise-k8s-cluster-aws workflow
 
 > This step is not required for ArcGIS Enterprise on Windows and Linux deployments.
 
-Run GitHub Actions workflow site-k8s-cluster-aws to deploy an Amazon EKS cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.  
+Run GitHub Actions workflow enterprise-k8s-cluster-aws to deploy an Amazon EKS cluster that meets the ArcGIS Enterprise on Kubernetes system requirements.  
 
-Click on "Actions" tab in the repository, refresh the web page, select "site-k8s-cluster-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-k8s-cluster-aws" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-| ![arcgis-site-core template workflows](images/getting-started-aws/arcgis-site-core-workflows.png "arcgis-site-core template workflows")
+| ![arcgis-enterprise-core template workflows](images/getting-started-aws/arcgis-enterprise-core-workflows.png "arcgis-enterprise-core template workflows")
 |-|
 
 ## Conclusion
@@ -378,4 +380,4 @@ Next steps:
 * [Deploy Base ArcGIS Enterprise on Kubernetes in AWS](Deploy-ArcGIS-Enterprise-on-Kubernetes-in-AWS)
 * [Deploy ArcGIS Server on Linux in AWS](Deploy-ArcGIS-Server-on-Linux-in-AWS)
 
-Follow [Destroy Site in AWS](Destroy-Site-in-AWS) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.
+Follow [Destroy Enterprise in AWS](Destroy-Enterprise-in-AWS) walkthrough to destroy the deployment and clean up the resources created during this walkthrough.

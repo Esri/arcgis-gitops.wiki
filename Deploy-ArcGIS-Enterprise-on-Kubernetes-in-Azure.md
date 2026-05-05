@@ -8,8 +8,8 @@ Duration: about 1 hour
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* The core resources for the ArcGIS Enterprise site, including the AKS cluster, must be provisioned in the Azure account.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* The core resources for the ArcGIS Enterprise, including the AKS cluster, must be provisioned in the Azure account.
 
 Refer to the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough for detailed instructions.
 
@@ -20,8 +20,8 @@ You need to have the following resources and accounts:
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
 * Authorization file for ArcGIS Enterprise on Kubernetes 12.0
-* Domain name for the ArcGIS Enterprise site
-* SSL certificate files (certificate, private key, and chain files in PEM format) for the ArcGIS Enterprise site domain name
+* Domain name for the ArcGIS Enterprise
+* SSL certificate files (certificate, private key, and chain files in PEM format) for the ArcGIS Enterprise domain name
 
 > The authorization file and Helm charts for ArcGIS Enterprise on Kubernetes can be downloaded from [My Esri](https://my.esri.com).
 
@@ -84,6 +84,12 @@ Output:
 
 ```text
 NAME                                          STATE   ID       
+enterprise-automation-chef-azure              active  204358555
+enterprise-automation-chef-azure-destroy      active  204358554
+enterprise-core-azure                         active  204358557
+enterprise-core-azure-destroy                 active  204358556
+enterprise-ingress-azure                      active  204358559
+enterprise-ingress-azure-destroy              active  204358558
 enterprise-k8s-azure-backup                   active  205780057
 enterprise-k8s-azure-destroy                  active  205780058
 enterprise-k8s-azure-image                    active  205780059
@@ -91,24 +97,17 @@ enterprise-k8s-azure-ingress                  active  205780060
 enterprise-k8s-azure-organization             active  205780061
 enterprise-k8s-azure-restore                  active  205780062
 enterprise-k8s-azure-test                     active  205780063
-site-automation-chef-azure-destroy            active  204358554
-site-automation-chef-azure                    active  204358555
-site-core-azure-destroy                       active  204358556
-site-core-azure                               active  204358557
-site-ingress-azure-destroy                    active  204358558
-site-ingress-azure                            active  204358559
-site-k8s-cluster-azure-destroy                active  204358560
-site-k8s-cluster-azure                        active  204358561
+enterprise-k8s-cluster-azure                  active  204358561
+enterprise-k8s-cluster-azure-destroy          active  204358560
 validate-settings-aws                         active  204336023
 validate-settings-azure                       active  204336024
-verify-site-config-aws                        active  204336025
-verify-site-config-azure                      active  204336026
-Copilot coding agent                          active  205030856
+verify-enterprise-config-aws                  active  204336025
+verify-enterprise-config-azure                active  204336026
 ```
 
 ## Step 3: Set Secrets and Update Config Files
 
-This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the site configuration.
+This step sets the GitHub Actions secrets, updates the configuration files used by the workflows, uploads the required software authorization file, pushes the changes to the main branch of the repository, and verifies the enterprise configuration.
 
 ### 3.1 Configure GitHub Actions secrets
 
@@ -125,7 +124,7 @@ In the EXPLORER sidebar of the codespace window, click on the "config" folder, t
 
 Click again on the "config" folder, then on "azure" subfolder, and then on "arcgis-enterprise-k8s" subfolder. Double-click on "ingress.tfvars.json" file to open it in the editor.
 
-Change "deployment_fqdn" value to the fully qualified domain name of the ArcGIS Enterprise site.
+Change "ingress_fqdn" value to the fully qualified domain name of the ArcGIS Enterprise.
 
 Replace "tls_certificate_path", "tls_private_key_path", and "ca_certificate_path" properties with the uploaded SSL certificate file paths.
 
@@ -144,9 +143,9 @@ Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in
 
 Change the "passcode" property value in backup.vars.json and restore.vars.json config files to a passcode that will be used when restoring the backup.
 
-### 3.5 Update site-index.json file
+### 3.5 Update enterprise-index.json file
 
-Replace the "deployments" property value in config/azure/site-index.json file with `["arcgis-enterprise-k8s"]`.
+Replace the "deployments" property value in config/azure/enterprise-index.json file with `["arcgis-enterprise-k8s"]`.
 
 ### 3.6 Commit and push the changes to the repository
 
@@ -162,9 +161,9 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.7 Verify the site configuration
+### 3.7 Verify the enterprise configuration
 
-Click on the "Actions" tab in the repository, select the "verify-site-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the `Run workflow` button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
+Click on the "Actions" tab in the repository, select the "verify-enterprise-config-azure" workflow on the left sidebar, click "Run workflow" on the right, and click the `Run workflow` button to run the workflow. Reload the web page and wait until the workflow run is completed. The workflow will succeed if no errors are found in the config files.
 
 ## Step 4: Deploy ArcGIS Enterprise on Kubernetes
 
@@ -178,7 +177,7 @@ Run the "enterprise-k8s-azure-image" workflow that builds Enterprise Admin CLI c
 
 Run the "enterprise-k8s-azure-ingress" workflow that creates the ingress resources for the ArcGIS Enterprise on Kubernetes deployment.
 
-After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for the load balancer in the DNS server managing the ArcGIS Enterprise site domain name.
+After the workflow run is complete, retrieve the DNS name of the load balancer created by the workflow from the workflow run log and create a CNAME record for the load balancer in the DNS server managing the ArcGIS Enterprise domain name.
 
 | ![enterprise-k8s-azure-ingress workflow log](images/arcgis-enterprise-k8s-azure/enterprise-k8s-azure-ingress-log.png "enterprise-k8s-azure-ingress workflow log")
 |-|
@@ -209,7 +208,7 @@ xxxx.fz35.alb.azure.com  eastus      enterprise-k8s  Succeeded            arcgis
 
 Run the "enterprise-k8s-azure-organization" workflow to deploy ArcGIS Enterprise on Kubernetes in the AKS cluster and create an ArcGIS Enterprise organization.
 
-After the workflow run is complete, the ArcGIS Enterprise site will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
+After the workflow run is complete, the ArcGIS Enterprise will be accessible at the deployment FQDN `https://<deployment FQDN>/arcgis/manager`.
 
 > The first run of the workflow may fail with BackoffLimitExceeded error. Run the workflow again if that happened.
 

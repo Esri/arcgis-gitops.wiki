@@ -8,8 +8,8 @@ Duration: about 15 minutes
 
 Before you begin this walkthrough:
 
-* A private GitHub repository "gitops-demo" for the site must be created and properly configured.
-* A highly available base ArcGIS Enterprise on Windows operating system must be deployed in the site using [Deploy Base ArcGIS Enterprise on Windows in AWS](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-AWS) walkthrough.
+* A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
+* A highly available base ArcGIS Enterprise on Windows operating system must be deployed in the enterprise using [Deploy Base ArcGIS Enterprise on Windows in AWS](Deploy-Base-ArcGIS-Enterprise-on-Windows-in-AWS) walkthrough.
 
 You will need the following resources and accounts:
 
@@ -82,7 +82,7 @@ This step cleans up the AWS resources used by the base ArcGIS Enterprise deploym
 
 ### 2.1 Backup the deployment
 
-Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the site's backups S3 bucket.
+Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the enterprise's backups S3 bucket.
 
 Run "enterprise-base-windows-aws-backup" workflow in the GitHub Actions tab of the repository with the main branch to back up the deployment.
 
@@ -94,13 +94,13 @@ Run "enterprise-base-windows-aws-destroy" workflow with the main branch to destr
 
 ## Step 3: Update the Configuration Files
 
-This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the site.
+This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the enterprise.
 
-### 3.1 Remove the deployment from the site index
+### 3.1 Remove the deployment from the enterprise index
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder and then on "aws" subfolder. Double-click on "site-index.json" file to open it in the editor.
+In the EXPLORER sidebar of the codespace window, click on "config" folder and then on "aws" subfolder. Double-click on "enterprise-index.json" file to open it in the editor.
 
-Remove "arcgis-enterprise-base-windows" entry from the "deployments" property array in `config/aws/site-index.json` file.
+Remove "arcgis-enterprise-base-windows" entry from the "deployments" property array in `config/aws/enterprise-index.json` file.
 
 ### 3.2 Commit and push the changes to the repository
 
@@ -109,7 +109,7 @@ git add --all
 ```
 
 ```bash
-git commit -m "Removed arcgis-enterprise-base-windows from site-index.json"
+git commit -m "Removed arcgis-enterprise-base-windows from enterprise-index.json"
 ```
 
 ```bash
