@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment of a highly available ArcGIS Notebook Server 12.0 on Ubuntu 22.04 LTS operating system in Amazon Web Services (AWS) using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment of a highly available ArcGIS Notebook Server 12.1 on Red Hat Enterprise Linux 9.5 operating system in Amazon Web Services (AWS) using GitHub Actions.
 
 The ArcGIS Notebook Server is federated with Portal for ArcGIS of base ArcGIS Enterprise deployment and uses the base deployment's load balancer.
 
@@ -20,7 +20,7 @@ Refer to the [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Software authorization file for ArcGIS Notebook Server 12.0 Standard or Advanced license.
+* Software authorization file for ArcGIS Notebook Server 12.1 Standard or Advanced license.
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -77,18 +77,18 @@ Update config/aws/arcgis-notebook-server-linux/image.vars.json config file to sp
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-notebook-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-Set "arcgis_version" value to "12.0".
+Set "arcgis_version" value to "12.1".
 
 ### 3.2 Update application.tfvars.json file
 
-Upload the ArcGIS Notebook Server 12.0 authorization file to the "config/authorization/12.0/" directory in the codespace workspace.
+Upload the ArcGIS Notebook Server 12.1 authorization file to the "config/authorization/12.1/" directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Notebook Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.1" as the folder name. Right-click on the new "12.1" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Notebook Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the editor and update the following properties:
 
-* Set "arcgis_version" value to "12.0".
-* Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file paths `"~/config/authorization/12.0/<authorization file name>"`.
+* Set "arcgis_version" value to "12.1".
+* Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file paths `"~/config/authorization/12.1/<authorization file name>"`.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
