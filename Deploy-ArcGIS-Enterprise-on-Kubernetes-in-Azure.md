@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of deploying ArcGIS Enterprise on Kubernetes 12.0 in Microsoft Azure using GitHub Actions.
+This walkthrough will guide you through the process of deploying ArcGIS Enterprise on Kubernetes 12.1 in Microsoft Azure using GitHub Actions.
 
 The walkthrough uses [azure/arcgis-enterprise-k8s](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-k8s) template.
 
@@ -19,7 +19,7 @@ You need to have the following resources and accounts:
 * A service principal in a Microsoft Azure account with the Owner role
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
-* Authorization file for ArcGIS Enterprise on Kubernetes 12.0
+* Authorization file for ArcGIS Enterprise on Kubernetes 12.1
 * Domain name for the ArcGIS Enterprise
 * SSL certificate files (certificate, private key, and chain files in PEM format) for the ArcGIS Enterprise domain name
 
@@ -130,12 +130,12 @@ Replace "tls_certificate_path", "tls_private_key_path", and "ca_certificate_path
 
 ### 3.3 Update organization.tfvars.json config file
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click the "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.1" as the folder name. Right-click on the new "12.1" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click the "Open" button to upload the file to the workspace.
 
 Open the `"config/azure/arcgis-enterprise-k8s/organization.tfvars.json"` file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "12.0".
-* Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/12.0/<authorization file name>"`.
+* Change "arcgis_version" value to "12.1".
+* Replace the "authorization_file_path" property with the uploaded authorization file path `"~/config/authorization/12.1/<authorization file name>"`.
 * Set "admin_first_name", "admin_last_name", "security_question_index", and "security_question_answer" to the ArcGIS Enterprise primary administrator account properties.
 * If the Docker Hub image registry is not "esridocker", replace "image_repository_prefix" property value with `"docker-hub/<docker-hub-username>"`.
 

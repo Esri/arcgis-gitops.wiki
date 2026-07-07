@@ -17,7 +17,7 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 * Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
-* Software authorization files for ArcGIS Enterprise on Kubernetes 12.0
+* Software authorization files for ArcGIS Enterprise on Kubernetes 12.1
 * Domain name for the ArcGIS Enterprise
 * SSL/TLS certificate for the ArcGIS Enterprise domain name
 
@@ -160,14 +160,14 @@ Open config/aws/arcgis-enterprise-k8s/ingress.tfvars.json file in the editor and
 
 ### 3.4 Update organization.tfvars.json config file
 
-Upload the ArcGIS Enterprise on Kubernetes 12.0 authorization file to the `"config/authorization/12.0/"` directory in the codespace workspace.
+Upload the ArcGIS Enterprise on Kubernetes 12.1 authorization file to the `"config/authorization/12.1/"` directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.0" as the folder name. Right-click on the new "12.0" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.1" as the folder name. Right-click on the new "12.1" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the ArcGIS Enterprise on Kubernetes authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/aws/arcgis-enterprise-k8s/organization.tfvars.json file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "12.0".
-* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.0/<authorization file name>"`.
+* Change "arcgis_version" value to "12.1".
+* Replace the "authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.1/<authorization file name>"`.
 * Replace the "admin_first_name", "admin_last_name", "security_question_index", and "security_question_answer" values with the ArcGIS Enterprise primary administrator account properties.
 * If the Docker Hub image registry is not "esridocker", replace "image_repository_prefix" property value with `"docker-hub/<docker-hub-username>"`.
 
