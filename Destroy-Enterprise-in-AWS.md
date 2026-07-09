@@ -96,13 +96,19 @@ Click on "Actions" tab in the repository, refresh the web page, select "enterpri
 
 > This step is not required if the EKS cluster was not created.
 
-### 2.2 Run enterprise-automation-chef-aws-destroy workflow
+### 2.2 Run enterprise-ingress-aws-destroy workflow
+
+Run GitHub Actions workflow enterprise-ingress-aws-destroy to destroy the AWS resources created by enterprise-ingress-aws workflow.  
+
+Click on "Actions" tab in the repository, refresh the web page, select "enterprise-ingress-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
+
+### 2.3 Run enterprise-automation-chef-aws-destroy workflow
 
 Run GitHub Actions workflow enterprise-automation-chef-aws-destroy to destroy the AWS resources created by enterprise-automation-chef-aws workflow.  
 
 Click on "Actions" tab in the repository, refresh the web page, select "enterprise-automation-chef-aws-destroy" workflow on the left sidebar, click "Run workflow" on the right, and click "Run workflow" button.
 
-### 2.3 Run enterprise-core-aws-destroy workflow
+### 2.4 Run enterprise-core-aws-destroy workflow
 
 Run GitHub Actions workflow enterprise-core-aws-destroy to destroy the AWS resources created by enterprise-core-aws workflow.  
 
