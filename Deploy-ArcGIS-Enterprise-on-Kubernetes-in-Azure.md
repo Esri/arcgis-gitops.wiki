@@ -193,7 +193,7 @@ az extension add --name alb
 List the frontends child resources of "arcgis" ALB:
 
 ```bash
-az network alb frontend list --resource-group arcgis-k8s-cluster --alb-name arcgis -o table
+az network alb frontend list --resource-group arcgis-k8s-cluster --alb-name arcgis-enterprise-k8s -o table
 ```
 
 Sample output:
