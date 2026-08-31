@@ -190,7 +190,7 @@ Make sure you have the CLI extension for ALB (Application Gateway for Containers
 az extension add --name alb
 ```
 
-List the frontends child resources of "arcgis" ALB:
+List the frontends child resources of "arcgis-enterprise-k8s" ALB in "arcgis-k8s-cluster" resource group:
 
 ```bash
 az network alb frontend list --resource-group arcgis-k8s-cluster --alb-name arcgis-enterprise-k8s -o table
