@@ -201,7 +201,7 @@ Create an EC2 key pair to be used by the workflows to create EC2 instances. The 
 Run the following command replacing `<key name>` with the name of the key pair:
 
 ```bash
-aws ec2 create-key-pair --key-name <key name> --query 'KeyMaterial' --output text > /workspaces/gitops-demo/aws/config/certificates/<key name>.pem
+aws ec2 create-key-pair --key-name <key name> --query 'KeyMaterial' --output text > /workspaces/gitops-demo/config/certificates/<key name>.pem
 ```
 
 ## Step 3: Configure GitHub Repository Settings
