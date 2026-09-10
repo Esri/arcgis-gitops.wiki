@@ -16,7 +16,7 @@ Refer to the [Create Enterprise Core in AWS](Create-Enterprise-Core-in-AWS) walk
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to update IAM users(IAMFullAccess)
+* Access keys of an AWS user with permissions to update IAM users (IAMFullAccess)
 * Software authorization file for ArcGIS Server 12.1
 
 ## Step 1: Create and Configure a Codespace Workspace
