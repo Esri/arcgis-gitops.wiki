@@ -16,10 +16,12 @@ Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for de
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
+* Access keys of an administrative AWS user with permissions to create and update IAM users, TLS/SSL certificates, S3 buckets, and SSM parameters (IAMFullAccess, AWSCertificateManagerFullAccess, AmazonS3FullAccess, and AmazonSSMFullAccess AWS managed IAM policies)
 * Software authorization files for ArcGIS Enterprise on Kubernetes 12.1
 * Domain name for the ArcGIS Enterprise
 * SSL/TLS certificate for the ArcGIS Enterprise domain name
+
+> Note that "gitops-demo" IAM user used by the GitHub Actions workflows was created and the user's access keys were set in the GitHub Actions secrets of the "gitops-demo" repository by the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -66,7 +68,7 @@ You can now run: /usr/local/bin/aws --version
 
 ### 1.4 Configure the AWS CLI
 
-Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
+Run the following commands and enter the administrative AWS account user's access keys and the default AWS region ID when prompted:
 
 ```bash
 aws configure

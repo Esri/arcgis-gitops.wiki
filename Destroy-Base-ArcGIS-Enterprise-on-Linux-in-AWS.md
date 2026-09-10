@@ -16,7 +16,7 @@ You will need the following resources and accounts:
 * GitHub.com user account
 * Access keys of an administrative AWS user with permissions to update IAM users (IAMFullAccess AWS managed IAM policy)
 
-> Note that "gitops-demo" IAM user was created and the user's access keys were set in the GitHub Actions secrets of the "gitops-demo" repository by the [Deploy Base ArcGIS Enterprise on Linux in AWS](Deploy-Base-ArcGIS-Enterprise-on-Linux-in-AWS) walkthrough.
+> Note that "gitops-demo" IAM user used by the GitHub Actions workflows was created and the user's access keys were set in the GitHub Actions secrets of the "gitops-demo" repository by the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ## Step 1: Create and Configure a Codespace Workspace
 

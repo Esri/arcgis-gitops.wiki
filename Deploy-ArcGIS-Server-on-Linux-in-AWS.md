@@ -11,13 +11,15 @@ Before you begin this walkthrough:
 * A private GitHub repository "gitops-demo" for the ArcGIS Enterprise must be created and properly configured.
 * The core resources for the ArcGIS Enterprise must be provisioned in the AWS account.
 
-Refer to the [Create Enterprise Core in AWS](Create-Enterprise-Core-in-AWS) walkthrough for detailed instructions.
+Refer to the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough for detailed instructions.
 
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Access keys of an AWS user with permissions to update IAM users (IAMFullAccess)
+* Access keys of an administrative AWS user with permissions to update IAM users (IAMFullAccess)
 * Software authorization file for ArcGIS Server 12.1
+
+> Note that "gitops-demo" IAM user used by the GitHub Actions workflows was created and the user's access keys were set in the GitHub Actions secrets of the "gitops-demo" repository by the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -64,7 +66,7 @@ You can now run: /usr/local/bin/aws --version
 
 ### 1.4 Configure the AWS CLI
 
-Run the following commands and enter the AWS account user's access keys and the default AWS region ID when prompted:
+Run the following commands and enter the administrative AWS account user's access keys and the default AWS region ID when prompted:
 
 ```bash
 aws configure
