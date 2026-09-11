@@ -13,7 +13,7 @@ Duration: about 30 minutes
 
 Before you begin this walkthrough:
 
-* Destroy the all the deployments in the ArcGIS Enterprise enterprise.
+* Destroy all deployments in the ArcGIS Enterprise enterprise.
 
 You will need the following resources and accounts:
 
@@ -124,7 +124,7 @@ This step will delete the IAM user, IAM policies, and S3 bucket for Terraform ba
 
 Delete the IAM user gitops-demo created in [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
-First, attempting access keys and policies attached to the user.
+First, remove the access keys and policies attached to the user.
 
 List policies attached to gitops-demo user:
 
@@ -170,7 +170,7 @@ Add execution permission to the scripts in the directory:
 chmod +x *.sh
 ```
 
-Run create-iam-policies script:
+Run delete-iam-policies script:
 
 ```bash
 ./delete-iam-policies.sh
