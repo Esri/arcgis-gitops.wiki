@@ -16,7 +16,7 @@ Duration: about 30 minutes
 Before you begin, you need to have the following resources and accounts:
 
 * GitHub.com user account
-* Service principal in Microsoft Azure account with Owner role
+* Service principal in Microsoft Azure account with Contributor and User Access Administrator roles at the subscription scope
 * SSL/TLS certificate in PKCS12 (.pfx) format for the ArcGIS Enterprise domain name
 * ArcGIS Online user account to download ArcGIS Enterprise installation media from [MyEsri](https://my.esri.com)
 * (For Kubernetes platform) Docker Hub account that has access to private repositories with ArcGIS Enterprise on Kubernetes container images

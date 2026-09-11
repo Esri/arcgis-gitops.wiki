@@ -16,7 +16,7 @@ Refer to the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough fo
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Service principal in Microsoft Azure account with Owner role
+* Service principal in Microsoft Azure account with Contributor and User Access Administrator roles at the subscription scope
 * Software authorization files for ArcGIS Server and Portal for ArcGIS 12.1
 
 ## Step 1: Create and Configure a Codespace

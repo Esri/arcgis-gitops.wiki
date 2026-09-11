@@ -14,7 +14,7 @@ Before you begin this walkthrough:
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* A service principal in Microsoft Azure account with the Owner role
+* Service principal in Microsoft Azure account with Contributor and User Access Administrator roles at the subscription scope
 
 ## Step 1: Create and Configure a Codespace
 

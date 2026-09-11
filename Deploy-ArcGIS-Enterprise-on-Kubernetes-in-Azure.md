@@ -16,7 +16,7 @@ Refer to the [Getting Started in Azure](Getting-Started-in-Azure) walkthrough fo
 You need to have the following resources and accounts:
 
 * GitHub.com user account
-* A service principal in a Microsoft Azure account with the Owner role
+* Service principal in Microsoft Azure account with Contributor and User Access Administrator roles at the subscription scope
 * Microsoft Azure user account to administer Azure Managed Grafana
 * Docker Hub account that has access to the private repositories with ArcGIS Enterprise on Kubernetes container images
 * Authorization file for ArcGIS Enterprise on Kubernetes 12.1
