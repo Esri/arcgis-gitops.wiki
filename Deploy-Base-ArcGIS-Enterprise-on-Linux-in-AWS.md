@@ -224,6 +224,8 @@ Run "enterprise-base-linux-aws-test" workflow.
 
 To log in to the EC2 instances of the deployment, you can use AWS Systems Manager (SSM) Session Manager.
 
+> SSM login requires an interactive terminal; it cannot be done through a non-interactive shell or script.
+
 List the EC2 instances of the deployment:
 
 ```bash
