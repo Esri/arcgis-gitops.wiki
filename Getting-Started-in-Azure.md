@@ -93,7 +93,7 @@ Output:
 
 Note "subscriptionId" value of the subscription you want to use.
 
-Check that the service principal is in the Owner role in the subscription:
+Check that the service principal is in the "Contributor" and "User Access Administrator" roles in the subscription:
 
 ```bash
 az role assignment list  --all --assignee <client id> --query "[].{roleDefinitionName:roleDefinitionName scope:scope}" --output tsv
@@ -102,7 +102,8 @@ az role assignment list  --all --assignee <client id> --query "[].{roleDefinitio
 Output:
 
 ```text
-Owner   /subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+Contributor   /subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
+User Access Administrator   /subscriptions/XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX
 ```
 
 Set the current subscription:
