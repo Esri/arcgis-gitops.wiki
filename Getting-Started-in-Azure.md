@@ -142,8 +142,6 @@ Replace `<client id>`, `<subscription id>`, and `<storage account name>` with th
 az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
 ```
 
-> NOTE: Azure RBAC changes may take several minutes to propagate. If authentication succeeds but blob access returns `AuthorizationPermissionMismatch`, wait a few minutes and retry the operation.
-
 ## Step 3: Configure GitHub Repository Settings
 
 This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve Azure, ArcGIS Online, and Docker Hub credentials and other configuration properties.
@@ -182,6 +180,8 @@ Click on "Actions" tab in the repository, select "validate-settings-azure" workf
 
 | ![Run validate-settings-azure workflow](images/getting-started-azure/run-validate-settings-azure.png "Run validate-settings-azure workflow")
 |-|
+
+> NOTE: Azure RBAC changes may take several minutes to propagate. If you see `AuthorizationPermissionMismatch` during validation, wait a few minutes and rerun the validation workflow.
 
 ## Step 4: Provision Core Azure Resources for the ArcGIS Enterprise
 
