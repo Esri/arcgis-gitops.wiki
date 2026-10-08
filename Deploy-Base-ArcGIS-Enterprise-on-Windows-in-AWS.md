@@ -200,9 +200,9 @@ Click on "Actions" tab in the repository, select "verify-enterprise-config-aws" 
 
 This step runs the workflows [build base ArcGIS Enterprise AMI](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows/image), [provision AWS resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows/infrastructure), [configure base ArcGIS Enterprise](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/aws/arcgis-enterprise-base-windows/backup) the deployment.
 
-### 4.1 Build base ArcGIS Enterprise AMI
+### 4.1 Build base ArcGIS Enterprise AMIs
 
-Run "enterprise-base-windows-aws-image" workflow that creates EC2 AMI for the base ArcGIS Enterprise deployment.
+Run "enterprise-base-windows-aws-image" workflow that creates EC2 AMIs for the base ArcGIS Enterprise deployment.
 
 Wait for the workflow run to complete.
 

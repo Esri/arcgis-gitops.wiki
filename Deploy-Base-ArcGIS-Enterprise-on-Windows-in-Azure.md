@@ -149,9 +149,9 @@ Click on "Actions" tab in the repository, select "verify-enterprise-config-azure
 
 This step runs the workflows [build base ArcGIS Enterprise Images](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/image), [provision Azure resources for the deployment](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/infrastructure), [configure base ArcGIS Enterprise](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/application), test and [backup](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows/backup) the deployment.
 
-### 4.1 Build base ArcGIS Enterprise Image
+### 4.1 Build base ArcGIS Enterprise Images
 
-Run "enterprise-base-windows-azure-image" workflow that creates Azure VM image for the base ArcGIS Enterprise deployment.
+Run "enterprise-base-windows-azure-image" workflow that creates Azure VM images for the base ArcGIS Enterprise deployment.
 
 Wait for the workflow run to complete.
 
