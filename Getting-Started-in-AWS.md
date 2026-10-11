@@ -110,7 +110,7 @@ Output:
 
 ### 2.5 Create access keys for gitops-demo IAM user
 
-Run the following command to create access keys for the gitops-demo IAM user. The access keys will be used by the workflows to authenticate with AWS.
+Run the following command in the codespace to create access keys for the gitops-demo IAM user. The access keys will be used by the workflows to authenticate with AWS.
 
 ```bash
 aws iam create-access-key --user-name gitops-demo
