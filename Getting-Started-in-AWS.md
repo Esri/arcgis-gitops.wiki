@@ -198,7 +198,7 @@ Create an EC2 key pair to be used by the workflows to create EC2 instances. The 
 
 > The key pair is not required to connect to the EC2 instances using SSM Session Manager.
 
-Run the following command replacing `<key name>` with the name of the key pair:
+Run the following command in the codespace replacing `<key name>` with the name of the key pair:
 
 ```bash
 mkdir -p ~/.ssh
