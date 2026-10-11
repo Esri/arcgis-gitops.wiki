@@ -241,7 +241,7 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 
 ## Step 4: Provision Core AWS Resources for the ArcGIS Enterprise
 
-This step runs "arcgis-enterprise-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise.
+This step runs "enterprise-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise.
 
 ### 4.1 Enable the required workflows
 
