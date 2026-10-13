@@ -142,6 +142,14 @@ Replace `<client id>`, `<subscription id>`, and `<storage account name>` with th
 az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
 ```
 
+Check that the service principal has been granted the required access to the blob container by running the following command:
+
+```bash
+az role assignment list --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
+```
+
+Wait for the role assignment to propagate, which may take a few minutes.
+
 ## Step 3: Configure GitHub Repository Settings
 
 This step configures and validates secrets and variables in the repository settings used by the GitHub Actions workflows to retrieve Azure, ArcGIS Online, and Docker Hub credentials and other configuration properties.
