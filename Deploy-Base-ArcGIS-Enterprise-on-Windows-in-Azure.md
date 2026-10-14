@@ -2,7 +2,7 @@ This walkthrough will guide you through the process of initial deployment of bas
 
 The walkthrough uses [azure/arcgis-enterprise-base-windows](https://github.com/Esri/arcgis-gitops/tree/main/azure/arcgis-enterprise-base-windows) template.
 
-Duration: about 4 hours
+Duration: about 5 hours
 
 ## Prerequisites
 
