@@ -82,14 +82,6 @@ aws iam attach-user-policy --policy-arn arn:aws:iam::$AWS_ACCOUNT_ID:policy/ArcG
 
 This step cleans up the AWS resources used by the base ArcGIS Enterprise deployment.
 
-### 2.1 Backup the deployment
-
-Before destroying the deployment, it is recommended to create a backup of the deployment. The backup will be stored in the enterprise's backups S3 bucket.
-
-Run "enterprise-base-linux-aws-backup" workflow in the GitHub Actions tab of the repository with the main branch to back up the deployment.
-
-### 2.2 Destroy the deployment
-
 Run "enterprise-base-linux-aws-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
 > The workflow does not destroy the deployment's backups.
@@ -98,13 +90,11 @@ Run "enterprise-base-linux-aws-destroy" workflow with the main branch to destroy
 
 This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the enterprise.
 
-### 3.1 Remove the deployment from the enterprise index
-
 In the EXPLORER sidebar of the codespace window, click on "config" folder and then on "aws" subfolder. Double-click on "enterprise-index.json" file to open it in the editor.
 
 Remove "arcgis-enterprise-base-linux" entry from the "deployments" property array in `config/aws/enterprise-index.json` file.
 
-### 3.2 Commit and push the changes to the repository
+Commit and push the changes to the repository:
 
 ```bash
 git add --all

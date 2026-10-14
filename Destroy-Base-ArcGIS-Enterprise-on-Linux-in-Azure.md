@@ -34,14 +34,6 @@ In the "gitops-demo" repository, click the green `<> Code` button, switch to the
 
 This step cleans up the Azure resources used by the base ArcGIS Enterprise deployment.
 
-### 2.1 Back up the deployment
-
-Before destroying the deployment, it is recommended to create a backup of the deployment.
-
-Run the "enterprise-base-linux-azure-backup" workflow in the GitHub Actions tab of the repository with the main branch to back up the deployment.
-
-### 2.2 Destroy the deployment
-
 Run the "enterprise-base-linux-azure-destroy" workflow with the main branch to destroy the base ArcGIS Enterprise deployment.
 
 > The workflow does not destroy the deployment's backups.
@@ -50,11 +42,11 @@ Run the "enterprise-base-linux-azure-destroy" workflow with the main branch to d
 
 This step updates the configuration files in the "gitops-demo" repository to remove the base ArcGIS Enterprise deployment from the enterprise.
 
-### 3.1 Remove the deployment from the enterprise index
-
 In the EXPLORER sidebar of the codespace window, click on the "config" folder and then on the "azure" subfolder. Double-click on "enterprise-index.json" file to open it in the editor.
 
 Remove the "arcgis-enterprise-base-linux" entry from the "deployments" property array in `config/azure/enterprise-index.json` file.
+
+Commit and push the changes to the repository:
 
 ```bash
 git add --all
