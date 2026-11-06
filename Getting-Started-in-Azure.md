@@ -117,7 +117,7 @@ az account set --subscription <subscription id>
 Create a resource group for the Azure storage account in East US region by running the following command:
 
 ```bash
-az group create --name arcgis-gitops --location eastus
+az group create --name gitops-demo --location eastus
 ```
 
 > Names and display names of the available Azure locations can be listed by running `az account list-locations --query "[].{name:name displayName:displayName}" --output tsv` command.
@@ -125,7 +125,7 @@ az group create --name arcgis-gitops --location eastus
 Run the following command replacing `<storage account name>` with a globally unique name:
 
 ```bash
-az storage account create --name <storage account name> --resource-group arcgis-gitops
+az storage account create --name <storage account name> --resource-group gitops-demo
 ```
 
 > NOTE: Storage account name must be between 3 and 24 characters in length and use numbers and lower-case letters only.
@@ -139,13 +139,13 @@ az storage container create --name tfbackend --account-name <storage account nam
 Replace `<client id>`, `<subscription id>`, and `<storage account name>` with the service principal client ID, subscription ID, and the storage account name in the following command and run the command to grant the service principal required access to the blob container:
 
 ```bash
-az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
+az role assignment create --role "Storage Blob Data Owner" --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/gitops-demo/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
 ```
 
 Check that the service principal has been granted the required access to the blob container by running the following command:
 
 ```bash
-az role assignment list --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/arcgis-gitops/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
+az role assignment list --assignee <client id> --scope /subscriptions/<subscription id>/resourceGroups/gitops-demo/providers/Microsoft.Storage/storageAccounts/<storage account name>/blobServices/default/containers/tfbackend
 ```
 
 Wait for the role assignment to propagate, which may take a few minutes.
