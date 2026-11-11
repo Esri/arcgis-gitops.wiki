@@ -239,9 +239,9 @@ Click on "Actions" tab in the repository, select "validate-settings-aws" workflo
 | ![Run validate-settings-aws workflow](images/getting-started-aws/run-validate-settings-aws.png "Run validate-settings-aws workflow")
 |-|
 
-## Step 4: Provision Core AWS Resources for the ArcGIS Enterprise
+## Step 4: Enable and Configure Workflows
 
-This step runs "enterprise-core-aws" workflow to provision the core AWS resources for an ArcGIS Enterprise.
+This step enables and configures the workflows that provision core AWS resources for an ArcGIS Enterprise deployments.
 
 ### 4.1 Enable the required workflows
 
