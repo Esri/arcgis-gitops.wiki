@@ -267,7 +267,7 @@ Get the Key Vault name created by "enterprise-core-azure" workflow by running th
 az keyvault list --query "[?tags.ArcGISEnterpriseID=='<enterprise_id>']" -o table
 ```
 
-> Replace `<enterprise_id>` with the ArcGIS Enterprise ID used in your deployment. 
+> Replace `<enterprise_id>` with the ArcGIS Enterprise ID used in your deployment.
 > The default value of `<enterprise_id>` is `arcgis`.
   
 Import SSL certificate for the ArcGIS Enterprise domain name in the enterprise's Key Vault:
@@ -337,7 +337,7 @@ Click on "Actions" tab in the repository, select "enterprise-k8s-cluster-azure" 
 Once the workflow run is complete, run the following command in the codespace terminal to list the created Azure resources:
 
 ```bash
-az resource list --resource-group arcgis-k8s-cluster --query "[].{type:type name:name}" --output tsv
+az resource list --resource-group <enterprise_id>-k8s-cluster --query "[].{type:type name:name}" --output tsv
 ```
 
 Output:
@@ -362,7 +362,7 @@ Microsoft.ServiceNetworking/trafficControllers/associations     arcgis/arcgis
 Retrieve the AKS cluster access credentials into the .kube/config file so kubectl can use them:
 
 ```bash
-az aks get-credentials --resource-group arcgis-k8s-cluster --name <enterprise_id> --overwrite-existing
+az aks get-credentials --resource-group <enterprise_id>-k8s-cluster --name <enterprise_id> --overwrite-existing
 ```
 
 Test connection to the AKS cluster:
@@ -385,7 +385,7 @@ aks-default-21074325-vmss000004   Ready    <none>   13m   v1.35.3
 Replace `<user object id>` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "<enterprise_id>" Azure Managed Grafana instance:
 
 ```bash
-az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/<enterprise_id>"
+az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/<enterprise_id>-k8s-cluster/providers/Microsoft.Dashboard/grafana/<enterprise_id>"
 ```
 
 > If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of object ID with `--assignee` parameter.
@@ -393,7 +393,7 @@ az role assignment create --assignee-object-id "<user object id>" --assignee-pri
 Retrieve the Grafana endpoint URL from the workflow run log or from the output of the following command:
 
 ```bash
-az grafana show --resource-group arcgis-k8s-cluster --name <enterprise_id>
+az grafana show --resource-group <enterprise_id>-k8s-cluster --name <enterprise_id>
 ```
 
 Open the URL in a web browser and log in to Grafana with the Microsoft Entra ID user.
