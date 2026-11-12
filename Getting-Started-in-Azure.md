@@ -264,9 +264,12 @@ Upload the SSL certificate file to the `/workspaces/gitops-demo/config/certifica
 Get the Key Vault name created by "enterprise-core-azure" workflow by running the following command.
 
 ```bash
-az keyvault list --query "[?tags.ArcGISEnterpriseID=='arcgis']" -o table
+az keyvault list --query "[?tags.ArcGISEnterpriseID=='<enterprise_id>']" -o table
 ```
 
+> Replace `<enterprise_id>` with the ArcGIS Enterprise ID used in your deployment. 
+> The default value of `<enterprise_id>` is `arcgis`.
+  
 Import SSL certificate for the ArcGIS Enterprise domain name in the enterprise's Key Vault:
 
 ```bash
@@ -300,7 +303,7 @@ Click on "Actions" tab in the repository, select "enterprise-ingress-azure" work
 After the workflow run is complete, retrieve the public IP address of Application Gateway load balancer of the ingress deployment from the workflow outputs "public_ip_address" in the log or by running the following command:
 
 ```bash
-az network public-ip list --query "[?tags.ArcGISEnterpriseID=='arcgis' && tags.ArcGISIngressID=='enterprise-ingress']"
+az network public-ip list --query "[?tags.ArcGISEnterpriseID=='<enterprise_id>' && tags.ArcGISIngressID=='enterprise-ingress']"
 ```
 
 Create an A record for the load balancer's public IP address in the DNS server managing the base ArcGIS Enterprise domain name.
@@ -359,7 +362,7 @@ Microsoft.ServiceNetworking/trafficControllers/associations     arcgis/arcgis
 Retrieve the AKS cluster access credentials into the .kube/config file so kubectl can use them:
 
 ```bash
-az aks get-credentials --resource-group arcgis-k8s-cluster --name arcgis --overwrite-existing
+az aks get-credentials --resource-group arcgis-k8s-cluster --name <enterprise_id> --overwrite-existing
 ```
 
 Test connection to the AKS cluster:
@@ -379,10 +382,10 @@ aks-default-21074325-vmss000003   Ready    <none>   13m   v1.35.3
 aks-default-21074325-vmss000004   Ready    <none>   13m   v1.35.3
 ```
 
-Replace `<user object id>` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "arcgis" Azure Managed Grafana instance:
+Replace `<user object id>` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "<enterprise_id>" Azure Managed Grafana instance:
 
 ```bash
-az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/arcgis"
+az role assignment create --assignee-object-id "<user object id>" --assignee-principal-type user --role "Grafana Admin" --scope "/subscriptions/<subscription id>/resourceGroups/arcgis-k8s-cluster/providers/Microsoft.Dashboard/grafana/<enterprise_id>"
 ```
 
 > If the service principal has permissions to query Microsoft Entra ID, you also can use the user's sign-in name instead of object ID with `--assignee` parameter.
@@ -390,7 +393,7 @@ az role assignment create --assignee-object-id "<user object id>" --assignee-pri
 Retrieve the Grafana endpoint URL from the workflow run log or from the output of the following command:
 
 ```bash
-az grafana show --resource-group arcgis-k8s-cluster --name arcgis
+az grafana show --resource-group arcgis-k8s-cluster --name <enterprise_id>
 ```
 
 Open the URL in a web browser and log in to Grafana with the Microsoft Entra ID user.

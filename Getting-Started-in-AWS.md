@@ -309,6 +309,8 @@ cd /workspaces/gitops-demo/config/certificates
 aws acm import-certificate --certificate fileb://arcgis-enterprise.crt --private-key fileb://arcgis-enterprise.key --certificate-chain fileb://arcgis-enterprise.ca-bundle --tags Key=ArcGISEnterpriseID,Value=arcgis
 ```
 
+> Replace the ArcGISEnterpriseID tag value `arcgis` with the ArcGIS Enterprise ID used in your deployment if it is different from the default value `arcgis`.
+
 Output:
 
 ```json
@@ -356,6 +358,8 @@ After the workflow run is complete, retrieve the DNS name of the load balancer c
 ```bash
 aws ssm get-parameter --name "/arcgis/arcgis/enterprise-ingress/alb/dns-name" --query "Parameter.Value" --output text
 ```
+
+> Use "/arcgis/<enterprise_id>/enterprise-ingress/alb/dns-name" parameter name if your ArcGIS Enterprise ID is different from the default value `arcgis`.
 
 Create a CNAME record for the load balancer DNS name in the DNS server of the base ArcGIS Enterprise domain.
 
