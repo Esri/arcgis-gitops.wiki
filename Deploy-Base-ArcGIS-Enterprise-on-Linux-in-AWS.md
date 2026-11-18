@@ -232,6 +232,8 @@ List the EC2 instances of the deployment:
 aws ec2 describe-instances --filters "Name=tag:ArcGISEnterpriseID,Values=arcgis"  --filters "Name=tag:ArcGISDeploymentID,Values=enterprise-base-linux" --query "Reservations[*].Instances[*].{Instance:InstanceId,Name:Tags[?Key=='Name']|[0].Value}"
 ```
 
+> Replace the `arcgis` tag value with the actual enterprise ID if the default enterprise ID is not used.
+
 Start an SSM session with the "arcgis/enterprise-base-linux/primary" EC2 instance using Session Manager:
 
 ```bash
