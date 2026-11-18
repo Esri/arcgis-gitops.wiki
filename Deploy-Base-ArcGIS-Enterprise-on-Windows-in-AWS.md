@@ -263,6 +263,8 @@ Run "enterprise-base-windows-aws-backup" workflow.
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-enterprise-base-windows in a web browser.
 
+> The dashboard name is `<enterprise ID>-enterprise-base-windows`. Replace `<enterprise ID>` with the actual enterprise ID used in your deployment if the default enterprise ID is not used.
+
 ## Conclusion
 
 The walkthrough demonstrates only the basic capabilities of ArcGIS Automation using GitHub Actions. Check instructions of the templates and workflows for more advanced features and options.
