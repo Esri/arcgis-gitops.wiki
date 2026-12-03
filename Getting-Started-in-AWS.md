@@ -142,6 +142,8 @@ Run the following command replacing `<bucket name>` with a globally unique name 
 aws s3api create-bucket --acl private --bucket <bucket name> --create-bucket-configuration LocationConstraint=<region ID>
 ```
 
+> Note: omit `LocationConstraint` when creating the bucket in `us-east-1`.
+
 Output:
 
 ```json
@@ -293,6 +295,8 @@ verify-enterprise-config-aws            active  134673787
 verify-enterprise-config-azure          active  134673788
 ```
 
+> Note: newly pushed workflows may take a short time to appear in GitHub Actions.
+
 ### 4.2 Import the SSL/TLS certificate for ArcGIS Enterprise domain name to AWS Certificate Manager
 
 Upload the SSL certificate files to the /workspaces/gitops-demo/config/certificates directory in the workspace.
@@ -362,6 +366,8 @@ aws ssm get-parameter --name "/arcgis/arcgis/enterprise-ingress/alb/dns-name" --
 > Use "/arcgis/<enterprise_id>/enterprise-ingress/alb/dns-name" parameter name if your ArcGIS Enterprise ID is different from the default value `arcgis`.
 
 Create a CNAME record for the load balancer DNS name in the DNS server of the base ArcGIS Enterprise domain.
+
+> Note: check for an existing CNAME before replacing it, to avoid disrupting or redirecting a live deployment.
 
 ### 5.4 Run enterprise-k8s-cluster-aws workflow
 
