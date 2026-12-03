@@ -17,7 +17,7 @@ You will need the following resources and accounts:
 
 * GitHub.com user account
 ** Access keys of an administrative AWS user with permissions to update IAM users and create SSM sessions (IAMFullAccess and AmazonSSMFullAccess AWS managed IAM policies)
-* Software authorization files for ArcGIS Server and Portal for ArcGIS 12.1
+* Software authorization files for ArcGIS Server and Portal for ArcGIS 12.2
 
 > Note that "gitops-demo" IAM user used by the GitHub Actions workflows was created and the user's access keys were set in the GitHub Actions secrets of the "gitops-demo" repository by the [Getting Started in AWS](Getting-Started-in-AWS) walkthrough.
 
@@ -155,19 +155,19 @@ Update config/aws/arcgis-enterprise-base-windows/image.vars.json config file to 
 
 In EXPLORER sidebar of the codespace window, click on "config" folder, then on "aws" subfolder, and then on "arcgis-enterprise-base-windows" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-* Change "arcgis_version" value to "12.1".
+* Change "arcgis_version" value to "12.2".
 
 ### 3.3 Update application.tfvars.json file
 
-Upload the ArcGIS Server and Portal for ArcGIS 12.1 authorization files to the "config/authorization/12.1/" directory in the codespace workspace.
+Upload the ArcGIS Server and Portal for ArcGIS 12.2 authorization files to the "config/authorization/12.2/" directory in the codespace workspace.
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.1" as the folder name. Right-click on the new "12.1" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.2" as the folder name. Right-click on the new "12.2" folder, and select "Upload..." from the context menu. In the file selector dialog window navigate to the authorization files location, select the files, and click "Open" button to upload the files to the workspace.
 
 Open config/aws/arcgis-enterprise-base-windows/application.tfvars.json file in the editor and update the following properties:
 
-* Change "arcgis_version" value to "12.1".
-* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.1/<portal authorization file name>"`.
-* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.1/<server authorization file name>"`.
+* Change "arcgis_version" value to "12.2".
+* Replace "portal_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.2/<portal authorization file name>"`.
+* Replace "server_authorization_file_path" property with the uploaded authorization file paths `"~/config/authorization/12.2/<server authorization file name>"`.
 * Replace "admin_full_name", "admin_description", "security_question_index", and "security_question_answer" with the initial ArcGIS Enterprise administrator account properties.
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.

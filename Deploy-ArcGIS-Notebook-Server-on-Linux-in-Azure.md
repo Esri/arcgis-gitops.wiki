@@ -1,4 +1,4 @@
-This walkthrough will guide you through the process of initial deployment of a highly available ArcGIS Notebook Server 12.1 on Red Hat Enterprise Linux 9.5 operating system in Microsoft Azure using GitHub Actions.
+This walkthrough will guide you through the process of initial deployment of a highly available ArcGIS Notebook Server 12.2 on Red Hat Enterprise Linux 9.5 operating system in Microsoft Azure using GitHub Actions.
 
 The ArcGIS Notebook Server is federated with Portal for ArcGIS of the base ArcGIS Enterprise deployment and uses the base deployment's Application Gateway.
 
@@ -18,7 +18,7 @@ Refer to the [Deploy Base ArcGIS Enterprise on Windows in Azure](Deploy-Base-Arc
 You will need the following resources and accounts:
 
 * GitHub.com user account
-* Software authorization file for ArcGIS Notebook Server 12.1 Standard or Advanced license
+* Software authorization file for ArcGIS Notebook Server 12.2 Standard or Advanced license
 
 ## Step 1: Create and Configure a Codespace Workspace
 
@@ -75,7 +75,7 @@ Update config/azure/arcgis-notebook-server-linux/image.vars.json config file to 
 
 In the EXPLORER sidebar of the codespace window, click on "config" folder, then on "azure" subfolder, and then on "arcgis-notebook-server-linux" subfolder. Double-click on "image.vars.json" file to open it in the editor.
 
-Set "arcgis_version" value to "12.1".
+Set "arcgis_version" value to "12.2".
 
 ### 3.2 Update infrastructure.tfvars.json file
 
@@ -84,12 +84,12 @@ change "portal_deployment_id" property in config/azure/arcgis-notebook-server-li
 
 ### 3.3 Update application.tfvars.json file
 
-In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.1" as the folder name. Right-click on the new "12.1" folder, and select "Upload..." from the context menu. In the file selector dialog window, navigate to the ArcGIS Notebook Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
+In the EXPLORER sidebar of the codespace window, click on "config" folder, then right-click on "authorization" folder, select "New Folder..." from the context menu, and enter "12.2" as the folder name. Right-click on the new "12.2" folder, and select "Upload..." from the context menu. In the file selector dialog window, navigate to the ArcGIS Notebook Server authorization file location, select the file and click "Open" button to upload the file to the workspace.
 
 Open config/azure/arcgis-notebook-server-linux/application.tfvars.json file in the editor and update the following properties:
 
-* Set "arcgis_version" value to "12.1".
-* Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file path `"~/config/authorization/12.1/<authorization file name>"`.
+* Set "arcgis_version" value to "12.2".
+* Replace "notebook_server_authorization_file_path" property value with the uploaded authorization file path `"~/config/authorization/12.2/<authorization file name>"`.
 
 > The workflows link '~/config/' path to the repository's 'config/' directory.
 
