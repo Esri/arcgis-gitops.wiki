@@ -151,6 +151,8 @@ Run "notebook-server-linux-aws-backup" workflow.
 
 Sign in to the [AWS Console](https://aws.amazon.com/console/) and open the URL https://console.aws.amazon.com/cloudwatch/home?#dashboards:name=arcgis-notebook-server-linux in a web browser.
 
+> If non-default enterprise ID was used, replace "arcgis" in the dashboard name with the enterprise ID.
+
 | ![arcgis-notebook-server-linux CloudWatch dashboard](images/arcgis-notebook-server-linux-aws/arcgis-notebook-server-linux-dashboard.png "arcgis-notebook-server-linux CloudWatch dashboard")
 |-|
 
