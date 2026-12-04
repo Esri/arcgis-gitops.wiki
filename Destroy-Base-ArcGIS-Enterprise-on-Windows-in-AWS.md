@@ -26,7 +26,7 @@ This step creates a codespace workspace in the "gitops-demo" repository, install
 
 Open the [GitHub.com](https://github.com) URL in a web browser, log in to your GitHub.com account, and select "gitops-demo" private repository from the "Your repositories" list.
 
-### 1.2 Create a codespace workspace in the new repository
+### 1.2 Create a codespace workspace in the repository
 
 In the "gitops-demo" repository, click the green `<> Code` button, switch to the "Codespaces" tab, and click the `Create codespace on main` button. The codespace will be created and opened in a new browser tab.
 
