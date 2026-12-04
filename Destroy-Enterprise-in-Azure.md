@@ -87,7 +87,7 @@ Click on "Actions" tab in the repository, refresh the web page, select "enterpri
 Run the following command replacing `<storage account name>` with the name of the storage account created in [Getting Started in Azure](Getting-Started-in-Azure) walkthrough to delete the storage account used by the Terraform backend.
 
 ```bash
-az storage account delete --name <storage account name> --resource-group arcgis-gitops
+az storage account delete --name <storage account name> --resource-group gitops-demo
 ```
 
 ## Step 3. Delete the enterprise's private GitHub repository
