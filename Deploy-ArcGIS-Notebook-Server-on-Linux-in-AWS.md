@@ -79,7 +79,12 @@ In EXPLORER sidebar of the codespace window, click on "config" folder, then on "
 
 Set "arcgis_version" value to "12.2".
 
-### 3.2 Update application.tfvars.json file
+### 3.2 Update infrastructure.tfvars.json file
+
+If the base ArcGIS Enterprise deployment was created using arcgis-enterprise-base-windows template,
+change "portal_deployment_id" property in config/aws/arcgis-notebook-server-linux/infrastructure.tfvars.json file to "enterprise-base-windows". If the base deployment was created using arcgis-enterprise-base-linux template, keep "portal_deployment_id" property value as "enterprise-base-linux".
+
+### 3.3 Update application.tfvars.json file
 
 Upload the ArcGIS Notebook Server 12.2 authorization file to the "config/authorization/12.2/" directory in the codespace workspace.
 
@@ -92,11 +97,11 @@ Open config/aws/arcgis-notebook-server-linux/application.tfvars.json file in the
 
 > The workflows link '~/config/' paths to the repository's 'config/' directory.
 
-### 3.3 Update enterprise-index.json file
+### 3.4 Update enterprise-index.json file
 
 Add "arcgis-notebook-server-linux" to "deployments" property values in config/aws/enterprise-index.json file.
 
-### 3.4 Commit and push the changes to the repository
+### 3.5 Commit and push the changes to the repository
 
 ```bash
 git add --all
@@ -110,7 +115,7 @@ git commit -m "Update config files"
 git push origin main
 ```
 
-### 3.5 Verify the configuration files
+### 3.6 Verify the configuration files
 
 Run "verify-enterprise-config-aws" workflow to verify the enterprise configuration.
 
