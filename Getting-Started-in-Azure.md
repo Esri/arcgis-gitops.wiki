@@ -375,11 +375,11 @@ Output:
 
 ```text
 NAME                              STATUS   ROLES    AGE   VERSION
-aks-default-21074325-vmss000000   Ready    <none>   13m   v1.35.3
-aks-default-21074325-vmss000001   Ready    <none>   13m   v1.35.3
-aks-default-21074325-vmss000002   Ready    <none>   13m   v1.35.3
-aks-default-21074325-vmss000003   Ready    <none>   13m   v1.35.3
-aks-default-21074325-vmss000004   Ready    <none>   13m   v1.35.3
+aks-default-21074325-vmss000000   Ready    <none>   13m   v1.36.6
+aks-default-21074325-vmss000001   Ready    <none>   13m   v1.36.6
+aks-default-21074325-vmss000002   Ready    <none>   13m   v1.36.6
+aks-default-21074325-vmss000003   Ready    <none>   13m   v1.36.6
+aks-default-21074325-vmss000004   Ready    <none>   13m   v1.36.6
 ```
 
 Replace `<user object id>` with the Azure user account object ID and `<subscription id>` with the Azure subscription ID and run the following command to assign the user "Grafana Admin" role in "<enterprise_id>" Azure Managed Grafana instance:
