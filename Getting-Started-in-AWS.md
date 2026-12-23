@@ -337,7 +337,7 @@ Open config/aws/arcgis-enterprise-core/ingress.tfvars.json file in the editor an
 
 This step runs GitHub Actions workflows to provision core AWS resources for the ArcGIS Enterprise.
 
-### 5.1 Run arcgis-enterprise-core-aws workflow
+### 5.1 Run enterprise-core-aws workflow
 
 Run GitHub Actions workflow enterprise-core-aws to create networking, storage, and identity AWS resource shared across multiple deployments of an ArcGIS Enterprise.
 
